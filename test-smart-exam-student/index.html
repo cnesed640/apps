@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>시험 볼 때 스마트기기, 이렇게 지켜요 | 학생·학부모 안내</title>
+<meta name="description" content="스마트안경·휴대전화 등 전자기기를 이용한 시험 부정행위 예방 안내. 무엇이 부정행위인지, 시험 날 지킬 일, 체크리스트를 한눈에.">
+<style>
+:root{
+  --ink:#1b2430;--sub:#4f5b6b;--line:#e3e7ec;--bg:#f6f7f9;--card:#fff;
+  --brand:#1f5fbf;--brand-soft:#e8f0fc;--warn:#c4352b;--warn-soft:#fdecea;--ok:#1e8a5a;--ok-soft:#e6f5ee;
+  --r:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--brand)}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+header.hero{background:linear-gradient(160deg,#173f80,#1f5fbf 60%,#3b7be0);color:#fff;padding:36px 0 30px}
+.hero .tag{display:inline-block;font-size:13px;font-weight:600;background:rgba(255,255,255,.18);padding:4px 10px;border-radius:99px;margin-bottom:12px}
+.hero h1{margin:0 0 10px;font-size:clamp(24px,6.6vw,32px);line-height:1.3;letter-spacing:-.02em}
+.hero p{margin:0;opacity:.92;font-size:15.5px}
+nav.toc{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+nav.toc .wrap::-webkit-scrollbar{display:none}
+nav.toc a{flex:none;text-decoration:none;color:var(--sub);font-size:14px;font-weight:600;padding:7px 12px;border-radius:99px;background:var(--bg)}
+nav.toc a:active,nav.toc a:focus{background:var(--brand-soft);color:var(--brand)}
+section{padding:28px 0 4px;scroll-margin-top:56px}
+h2{font-size:21px;margin:0 0 14px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+h2 .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;font-size:14px;display:grid;place-items:center}
+h3{font-size:17px;margin:0 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:12px}
+.alert{background:var(--warn-soft);border-color:#f3c5c0}
+.alert strong{color:var(--warn)}
+.key{display:grid;gap:10px}
+.key .card{display:flex;gap:12px;align-items:flex-start;margin:0}
+.ico{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:21px;background:var(--brand-soft)}
+.alert .ico{background:#fff}
+.key p{margin:2px 0 0;color:var(--sub);font-size:15px}
+.devices{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.devices li{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:14px}
+.case{position:relative;padding-left:18px}
+.case::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:4px;border-radius:4px;background:var(--warn)}
+.case .lab{font-size:13px;font-weight:700;color:var(--warn)}
+.case p{margin:4px 0 0}
+.result{display:flex;gap:10px;align-items:center;background:var(--ink);color:#fff;border-radius:var(--r);padding:16px 18px;font-weight:600}
+.result b{color:#ffcf5c}
+details.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;overflow:hidden}
+details.step summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;align-items:center;gap:12px;font-weight:700;font-size:16.5px}
+details.step summary::-webkit-details-marker{display:none}
+details.step summary .when{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--brand);background:var(--brand-soft);padding:3px 9px;border-radius:99px;flex:none}
+details.step summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(45deg);margin:-4px 2px 0 4px;transition:transform .2s}
+details.step[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+details.step .body{padding:0 18px 16px;border-top:1px solid var(--line)}
+details.step ul{margin:12px 0 0;padding-left:20px}
+details.step li{margin:6px 0}
+.note{font-size:14.5px;background:var(--ok-soft);color:#155c3d;border-radius:10px;padding:10px 12px;margin-top:12px}
+.term{border-bottom:1.5px dotted var(--brand);cursor:help}
+.check{list-style:none;margin:0;padding:0}
+.check li{border-bottom:1px solid var(--line)}
+.check li:last-child{border:0}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:13px 2px;cursor:pointer}
+.check input{flex:none;appearance:none;-webkit-appearance:none;width:24px;height:24px;border:2px solid #b7c0cc;border-radius:7px;margin:1px 0 0;display:grid;place-items:center;background:#fff;transition:.15s}
+.check input:checked{background:var(--ok);border-color:var(--ok)}
+.check input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.check input:checked + span{color:var(--sub);text-decoration:line-through;text-decoration-color:#9aa6b4}
+.progress{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.bar{flex:1;height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);border-radius:99px;transition:width .25s}
+.pct{font-weight:700;font-size:14px;min-width:48px;text-align:right}
+.done-msg{display:none;margin-top:10px;font-weight:700;color:var(--ok)}
+.done-msg.show{display:block}
+.btn{appearance:none;border:1px solid var(--line);background:#fff;color:var(--sub);font:inherit;font-size:14px;padding:8px 14px;border-radius:10px;cursor:pointer;margin-top:10px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:last-child{border:0}
+.faq summary{cursor:pointer;padding:14px 0;font-weight:700;list-style:none;display:flex;gap:8px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";color:var(--brand);flex:none}
+.faq details p{margin:0 0 14px;padding-left:20px;color:var(--sub)}
+.pledge ol{counter-reset:p;list-style:none;padding:0;margin:12px 0 0}
+.pledge li{counter-increment:p;position:relative;padding:10px 0 10px 34px;border-top:1px dashed var(--line)}
+.pledge li::before{content:counter(p);position:absolute;left:0;top:11px;width:24px;height:24px;border-radius:50%;background:var(--brand-soft);color:var(--brand);font-weight:700;font-size:13px;display:grid;place-items:center}
+.big-btn{display:block;width:100%;appearance:none;border:0;background:var(--brand);color:#fff;font:inherit;font-weight:700;font-size:16.5px;padding:15px;border-radius:12px;cursor:pointer;margin-top:14px}
+.big-btn[aria-pressed="true"]{background:var(--ok)}
+.gloss dl{margin:0}
+.gloss dt{font-weight:700;margin-top:10px}
+.gloss dt:first-child{margin-top:0}
+.gloss dd{margin:2px 0 0;color:var(--sub);font-size:15px}
+.muted{color:var(--sub);font-size:14.5px}
+.top{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;text-decoration:none;font-size:20px;box-shadow:0 4px 14px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:.2s}
+.top.show{opacity:.85;pointer-events:auto}
+@media print{nav.toc,.top,.btn,.big-btn{display:none}details{display:block}details>*{display:block}}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="tag">학생·학부모 안내</span>
+    <h1>시험 볼 때 스마트기기,<br>이렇게 지켜요</h1>
+    <p>스마트안경·휴대전화 같은 전자기기는 시험 전에 꼭 내야 해요. 쓰지 않았더라도 갖고만 있어도 부정행위가 됩니다.</p>
+  </div>
+</header>
+
+<nav class="toc" aria-label="바로가기">
+  <div class="wrap">
+    <a href="#key">꼭 알아야 할 3가지</a>
+    <a href="#cases">실제 사례</a>
+    <a href="#steps">시험 날 지킬 일</a>
+    <a href="#checklist">체크리스트</a>
+    <a href="#faq">자주 묻는 질문</a>
+    <a href="#pledge">나의 다짐</a>
+    <a href="#parents">학부모님께</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section id="key">
+  <h2>꼭 알아야 할 3가지</h2>
+  <div class="key">
+    <div class="card">
+      <div class="ico" aria-hidden="true">📵</div>
+      <div>
+        <h3>전자기기로 문제를 찍거나 답을 받으면 부정행위</h3>
+        <p>시험 문제를 촬영·전송하거나, 바깥에서 답(인공지능 답 포함)을 받는 행위예요.</p>
+        <ul class="devices" aria-label="해당 기기">
+          <li>스마트안경</li><li>휴대전화</li><li>스마트워치</li><li>무선이어폰</li><li>초소형 카메라·이어폰</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card alert">
+      <div class="ico" aria-hidden="true">🎒</div>
+      <div>
+        <h3><strong>안 써도</strong> 갖고 있으면 부정행위</h3>
+        <p>시험 전에 내지 않은 기기를 몸에 지니거나, 착용하거나, 안경집·가방에 넣어 두기만 해도 해당돼요.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ico" aria-hidden="true">🏫</div>
+      <div>
+        <h3>교실만이 아니라 학교 전체</h3>
+        <p>시험실(교실)은 물론 복도·화장실 등 학교 안 어디서든 똑같이 적용돼요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cases">
+  <h2>실제로 이런 일이 있었어요</h2>
+  <div class="card case">
+    <div class="lab">사례 1 · 중학교</div>
+    <p>시험 중 스마트안경을 쓰고 안경테를 자꾸 만지는 등 이상한 행동을 하다가 감독 선생님에게 적발됐어요.</p>
+  </div>
+  <div class="card case">
+    <div class="lab">사례 2 · 고등학교</div>
+    <p>시험 시작 전에는 일반 안경을 쓰고 있다가, 시험 도중 스마트안경으로 바꿔 쓰고 적발됐어요.</p>
+  </div>
+  <div class="result"><span aria-hidden="true">⚠️</span><span>두 학생 모두 해당 시험 <b>0점 처리</b>, 학칙에 따라 <b>징계</b>를 받았어요.</span></div>
+</section>
+
+<section id="steps">
+  <h2>시험 날 지킬 일</h2>
+  <p class="muted" style="margin-top:-6px">눌러서 자세히 보세요.</p>
+
+  <details class="step" open>
+    <summary>📚 미리 알아 두기<span class="when">시험 전</span></summary>
+    <div class="body"><ul>
+      <li>학교에서 하는 <b>부정행위 예방 교육</b>에 꼭 참여해요.</li>
+      <li>전자기기 반입 금지, 복장, 필기구, 입실 절차 등 <b>시험 유의사항</b>을 충분히 익혀 둬요.</li>
+      <li>기기로 문제를 찍거나 인공지능으로 답을 받는 것은 시험의 공정성을 크게 해친다는 점을 기억해요.</li>
+    </ul></div>
+  </details>
+
+  <details class="step">
+    <summary>📱 전자기기 내기·소지품 정리<span class="when">1교시 전</span></summary>
+    <div class="body"><ul>
+      <li>스마트안경·휴대전화·스마트워치·무선이어폰 등 <b>모든 전자기기의 전원을 끄고</b>, 학교가 정한 방법대로 <b>반드시 제출</b>해요.</li>
+      <li>시험 공부할 자료와 <b>검은색 연필</b>만 남기고, 나머지 소지품은 모두 가방에 넣어 학교가 정한 장소에 둬요.</li>
+      <li>책상 서랍과 사물함을 모두 비워요. 서랍의 열린 쪽은 <b>교실 앞쪽</b>을 향하게 놓고, 교실 사물함 문은 <b>모두 열어</b> 둬요.</li>
+    </ul>
+    <p class="note">♿ 장애·질병 등으로 보조기기가 꼭 필요하다면, 시험 전에 학교에 미리 알리고 따로 안내를 받으세요.</p>
+    </div>
+  </details>
+
+  <details class="step">
+    <summary>👕 시험실·복장·필기구<span class="when">시험 당일</span></summary>
+    <div class="body"><ul>
+      <li>학교가 배정한 <b>다른 반 시험실, 지정 좌석</b>에서 시험을 봐요.</li>
+      <li><span class="term" title="시험 시작 전에 곧 시작함을 알리는 종(신호)">예비령</span>이 울린 뒤 도착했다면 바로 들어가지 말고, 고사 본부나 복도 감독 선생님께 기기·복장 확인을 받은 뒤 <span class="term" title="확인을 마쳤다는 표시로 받는 종이. 이것을 보여 주고 시험실에 들어가요.">입실확인증</span>을 받아 들어가요.</li>
+      <li>옷깃·단추가 없는 <b>학교 체육복이나 평상복</b>을 입는 것이 좋아요. 목걸이·팔찌·반지·모자 같은 <b>장신구는 하지 않아요</b>.</li>
+      <li>단추 있는 옷을 입었다면 감독 선생님이 주는 <b>스티커를 붙이고</b> 확인을 받아요.</li>
+      <li>내가 가져갈 수 있는 필기구는 <b>검은색 연필뿐</b>이에요. 컴퓨터용 사인펜·볼펜은 학교에서 줘요.</li>
+      <li>수정테이프는 학교가 정한 방법대로 쓰고, 받은 물품은 <b>매 교시 끝나면 반납</b>해요.</li>
+    </ul></div>
+  </details>
+
+  <details class="step">
+    <summary>🔍 점검에 협조하기<span class="when">매 교시</span></summary>
+    <div class="body"><ul>
+      <li>시험실에 들어가기 전이나 시험 직후, <b>금속탐지기</b>로 모든 학생의 전자기기 소지 여부를 확인해요(사전 동의).</li>
+      <li>의심되는 상황이 있거나 <b>화장실을 다녀온 뒤</b> 다시 들어올 때는 한 번 더 점검받을 수 있어요.</li>
+      <li>1교시 시작 전 학교 점검 시간에 참여해요.</li>
+      <li>매 교시 시험지를 나눠 주기 전, <b>안경을 벗어 책상 위에</b> 올려 두고 확인받아요.</li>
+      <li>감독 선생님 안내에 따라 스스로 소매를 걷고, 소매·옷깃·단추·귀 주변과 소지품 확인에 협조해요.</li>
+    </ul>
+    <p class="note" style="background:var(--warn-soft);color:#8f241c">감독 선생님의 정당한 확인 요청이나 지시를 이유 없이 거부하면 <b>부정행위로 처리</b>될 수 있어요.</p>
+    </div>
+  </details>
+
+  <details class="step">
+    <summary>⚖️ 적발되면 어떻게 되나요<span class="when">처리 기준</span></summary>
+    <div class="body"><ul>
+      <li>시험실뿐 아니라 복도·화장실 등 학교 안에서 내지 않은 스마트기기를 지니거나·착용하거나·사용한 사실이 확인되면, 학교 <span class="term" title="학교마다 정해 둔 시험·성적 처리 규칙">「학업성적관리규정」</span>에 따라 성적을 처리하고 <b>학칙</b>에 따라 징계할 수 있어요.</li>
+      <li>구체적인 성적 처리와 징계 기준은 <b>학교마다 다르니</b>, 다니는 학교의 안내문이나 담임 선생님께 꼭 확인하세요.</li>
+    </ul></div>
+  </details>
+</section>
+
+<section id="checklist">
+  <h2>시험 날 아침 체크리스트</h2>
+  <div class="card">
+    <div class="progress"><div class="bar"><i id="barFill"></i></div><span class="pct" id="pct">0/8</span></div>
+    <ul class="check" id="checkList">
+      <li><label><input type="checkbox" data-k="c1"><span>스마트안경·휴대전화·스마트워치·무선이어폰 <b>전원 끄고 제출</b>했어요</span></label></li>
+      <li><label><input type="checkbox" data-k="c2"><span>가방·안경집·주머니에 <b>내지 않은 기기가 없는지</b> 확인했어요</span></label></li>
+      <li><label><input type="checkbox" data-k="c3"><span>가져갈 필기구는 <b>검은색 연필</b>만 챙겼어요</span></label></li>
+      <li><label><input type="checkbox" data-k="c4"><span>옷깃·단추 없는 <b>체육복이나 평상복</b>을 입었어요</span></label></li>
+      <li><label><input type="checkbox" data-k="c5"><span>목걸이·팔찌·반지·모자 같은 <b>장신구를 뺐어요</b></span></label></li>
+      <li><label><input type="checkbox" data-k="c6"><span>소지품은 가방에 넣어 <b>지정 장소</b>에 두었어요</span></label></li>
+      <li><label><input type="checkbox" data-k="c7"><span>책상 서랍·사물함을 <b>비우고</b>, 사물함 문을 열어 두었어요</span></label></li>
+      <li><label><input type="checkbox" data-k="c8"><span>내 <b>시험실과 좌석</b>을 확인했어요</span></label></li>
+    </ul>
+    <p class="done-msg" id="doneMsg">✅ 준비 끝! 정직하게, 자신 있게 시험 보세요.</p>
+    <button class="btn" id="resetBtn" type="button">처음부터 다시</button>
+    <p class="muted" style="margin:10px 0 0">체크한 내용은 이 휴대폰에만 남고 어디에도 보내지지 않아요.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <h2>자주 묻는 질문</h2>
+  <div class="card faq">
+    <details><summary>휴대전화를 가방에 넣어 두기만 했는데도 문제가 되나요?</summary><p>네. 시험 전에 내지 않았다면, 쓰지 않았더라도 가방·안경집 등에 보관한 것만으로 부정행위에 해당해요. 꼭 제출하세요.</p></details>
+    <details><summary>쉬는 시간에 화장실에서 잠깐 보는 건 괜찮나요?</summary><p>안 돼요. 규칙은 교실만이 아니라 복도·화장실 등 학교 전체에 적용돼요. 화장실을 다녀오면 추가 점검을 받을 수도 있어요.</p></details>
+    <details><summary>스마트안경과 일반 안경, 어떻게 확인하나요?</summary><p>매 교시 시험지를 나눠 주기 전, 안경을 벗어 책상 위에 올려 두면 감독 선생님이 확인해요. 시험 도중에 안경을 바꿔 쓰다 적발된 사례도 있어요.</p></details>
+    <details><summary>보청기 같은 보조기기가 꼭 필요해요.</summary><p>장애·질병 등으로 필요한 경우, 시험 전에 학교에 미리 알리고 별도 안내를 받으세요.</p></details>
+    <details><summary>지각하면 바로 들어가도 되나요?</summary><p>예비령 이후 도착했다면 바로 들어가지 말고, 고사 본부나 복도 감독 선생님께 기기·복장 확인을 받고 입실확인증을 받아 들어가요.</p></details>
+    <details><summary>볼펜이나 사인펜을 가져가도 되나요?</summary><p>개인이 가져갈 수 있는 건 검은색 연필뿐이에요. 컴퓨터용 사인펜과 볼펜은 학교에서 나눠 주고, 끝나면 반납해요.</p></details>
+  </div>
+</section>
+
+<section id="pledge">
+  <h2>나의 다짐</h2>
+  <div class="card pledge">
+    <p style="margin:0">나는 나의 노력으로 평가받고, 다른 친구의 노력도 존중하는 학습자입니다.</p>
+    <ol>
+      <li>시험 문제는 스스로 풀고, 기기로 문제를 찍거나 보내거나 바깥에서 답을 받지 않겠습니다.</li>
+      <li>모든 전자기기를 시험 전에 제출하고, 학교 안 어디서도 내지 않은 기기를 지니거나 쓰지 않겠습니다.</li>
+      <li>정해진 시험실과 좌석에서 시험 보고, 검은색 연필과 학교가 준 필기구만 쓰겠습니다.</li>
+      <li>복장 기준을 지키고, 매 교시 안경·복장·소지품 확인과 감독 선생님 안내에 성실히 협조하겠습니다.</li>
+    </ol>
+    <button class="big-btn" id="pledgeBtn" type="button" aria-pressed="false">✋ 다짐합니다</button>
+    <p class="muted" style="margin:10px 0 0">정식 서약서는 학교에서 따로 나눠 줄 수 있어요. 이 버튼은 스스로 다짐하는 용도이며 어디에도 기록되지 않아요.</p>
+  </div>
+</section>
+
+<section id="parents">
+  <h2>학부모님께</h2>
+  <div class="card">
+    <p style="margin:0 0 10px">최근 스마트안경 등 새로운 기기를 이용한 시험 부정행위가 적발되고 있습니다. 실제로 사용하지 않았더라도 <b>제출하지 않은 기기를 지니고만 있어도</b> 부정행위로 처리되어 성적과 징계에 영향을 줄 수 있습니다.</p>
+    <p style="margin:0">시험 전날, 자녀와 함께 이 페이지의 <a href="#checklist">체크리스트</a>를 확인해 주세요. 학교별 성적 처리·징계 기준은 학교 안내문을 참고하시고, 궁금한 점은 자녀의 학교로 문의해 주세요.</p>
+  </div>
+</section>
+
+<section id="glossary" style="padding-bottom:8px">
+  <h2>낱말 풀이</h2>
+  <div class="card gloss"><dl>
+    <dt>예비령</dt><dd>시험 시작 전에 "곧 시작합니다"라고 미리 알리는 종(신호)이에요.</dd>
+    <dt>입실확인증</dt><dd>늦게 온 학생이 기기·복장 확인을 마쳤다는 표시로 받는 종이예요. 이것을 보여 주고 시험실에 들어가요.</dd>
+    <dt>고사 본부</dt><dd>시험 운영을 맡은 선생님들이 있는 곳이에요.</dd>
+    <dt>학업성적관리규정</dt><dd>학교마다 정해 둔 시험·성적 처리 규칙이에요.</dd>
+    <dt>학칙</dt><dd>학교 생활 전반에 관한 학교의 규칙이에요. 징계 기준이 들어 있어요.</dd>
+  </dl></div>
+</section>
+
+</main>
+
+<a href="#top" class="top" id="toTop" aria-label="맨 위로">↑</a>
+
+<script>
+(function(){
+  var KEY='smartExamCheck_v1';
+  function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
+  function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+  var state=load();
+  var boxes=document.querySelectorAll('#checkList input');
+  var fill=document.getElementById('barFill'),pct=document.getElementById('pct'),msg=document.getElementById('doneMsg');
+  function render(){
+    var n=0;boxes.forEach(function(b){if(b.checked)n++});
+    fill.style.width=(n/boxes.length*100)+'%';
+    pct.textContent=n+'/'+boxes.length;
+    msg.classList.toggle('show',n===boxes.length);
+  }
+  boxes.forEach(function(b){
+    b.checked=!!state[b.dataset.k];
+    b.addEventListener('change',function(){state[b.dataset.k]=b.checked;save(state);render()});
+  });
+  document.getElementById('resetBtn').addEventListener('click',function(){
+    boxes.forEach(function(b){b.checked=false;state[b.dataset.k]=false});save(state);render();
+  });
+  render();
+  var pb=document.getElementById('pledgeBtn');
+  function setPledge(on){pb.setAttribute('aria-pressed',on?'true':'false');pb.textContent=on?'✅ 다짐했어요! 정직하게 시험 볼게요':'✋ 다짐합니다'}
+  setPledge(!!state.pledge);
+  pb.addEventListener('click',function(){state.pledge=!state.pledge;save(state);setPledge(state.pledge)});
+  var tt=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){tt.classList.toggle('show',window.scrollY>600)},{passive:true});
+})();
+</script>
+<footer data-cne-footer style="margin:48px 0 0;padding:20px 16px;border-top:1px solid #ccc;font:14px/1.6 system-ui,sans-serif;color:#555;text-align:center">
+충청남도교육청 중등교육과 · 문의 진로진학팀<br>
+이 페이지는 Claude의 도움을 받아 만들었습니다.
+</footer>
+</body>
+</html>
