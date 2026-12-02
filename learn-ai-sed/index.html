@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI로 배우는 AI — 중등교육과 3주 가이드</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --navy:#1f3a68;--navy2:#2c4f8a;--sky:#eaf1fb;--orange:#e8772e;--orange2:#fff2e8;
+  --green:#2f8f5b;--green2:#e9f6ef;--red:#c0392b;--red2:#fdecea;
+  --ink:#1d2330;--sub:#5b6474;--line:#e2e6ee;--bg:#f7f8fb;--card:#fff;
+  --r:14px;--sh:0 1px 2px rgba(20,30,60,.06),0 6px 20px rgba(20,30,60,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);font-size:17px;line-height:1.75;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:var(--navy2)}
+/* layout */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px 16px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .brand{font-weight:800;color:var(--navy);font-size:16px;text-decoration:none;white-space:nowrap}
+.top .brand small{font-weight:600;color:var(--sub);margin-left:6px}
+.menu-btn{display:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;font:inherit;font-size:15px;cursor:pointer}
+.prog{flex:1;height:6px;background:var(--line);border-radius:99px;overflow:hidden;max-width:260px;margin-left:auto}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),#f4a261);transition:width .4s}
+.prog-label{font-size:13px;color:var(--sub);white-space:nowrap}
+.wrap{display:grid;grid-template-columns:270px 1fr;max-width:1180px;margin:0 auto}
+nav.toc{position:sticky;top:57px;height:calc(100vh - 57px);overflow:auto;padding:22px 14px 40px;border-right:1px solid var(--line)}
+nav.toc .grp{font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.04em;margin:18px 8px 6px}
+nav.toc a{display:flex;gap:8px;align-items:flex-start;padding:7px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.45}
+nav.toc a .n{flex:0 0 26px;font-weight:700;color:var(--sub)}
+nav.toc a:hover{background:#eef1f7}
+nav.toc a.on{background:var(--navy);color:#fff}
+nav.toc a.on .n{color:#cfe0ff}
+nav.toc a .now{margin-left:auto;font-size:11px;font-weight:700;background:var(--orange);color:#fff;border-radius:99px;padding:1px 7px;white-space:nowrap}
+main{padding:28px 28px 80px;min-width:0}
+.page{display:none;max-width:780px;margin:0 auto;animation:fade .25s}
+.page.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* type */
+h1{font-size:34px;line-height:1.3;margin:6px 0 10px;letter-spacing:-.02em;color:var(--navy)}
+h2{font-size:24px;line-height:1.4;margin:44px 0 12px;letter-spacing:-.01em;color:var(--navy)}
+h3{font-size:19px;margin:28px 0 8px}
+p{margin:10px 0}
+.kicker{display:inline-block;font-size:13px;font-weight:700;color:var(--orange);background:var(--orange2);border-radius:99px;padding:3px 12px}
+.lead{font-size:19px;color:#333b4a}
+.muted{color:var(--sub)}
+ul,ol{padding-left:1.3em}
+li{margin:4px 0}
+figure{margin:22px 0}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:14px;color:var(--sub);text-align:center;margin-top:6px}
+/* blocks */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:20px 22px;margin:16px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.box{border-radius:var(--r);padding:16px 18px;margin:16px 0}
+.box.tip{background:var(--sky);border-left:5px solid var(--navy2)}
+.box.warn{background:var(--red2);border-left:5px solid var(--red)}
+.box.ok{background:var(--green2);border-left:5px solid var(--green)}
+.box.now{background:var(--orange2);border-left:5px solid var(--orange)}
+.box b.t{display:block;margin-bottom:4px}
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;vertical-align:middle}
+.chip.past{background:#e6e9ef;color:#555}
+.chip.cur{background:var(--orange);color:#fff}
+.chip.next{background:var(--sky);color:var(--navy2)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0}
+.steps>li{counter-increment:s;position:relative;padding:12px 14px 12px 58px;margin:10px 0;background:#fff;border:1px solid var(--line);border-radius:12px}
+.steps>li:before{content:counter(s);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;display:grid;place-items:center;font-size:15px}
+.steps>li b{display:block}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15.5px;background:#fff;border-radius:12px;overflow:hidden;box-shadow:var(--sh)}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--navy);color:#fff;font-weight:700}
+tr:last-child td{border-bottom:0}
+.tbl-wrap{overflow-x:auto}
+/* prompt */
+.prompt{position:relative;background:#14213d;color:#eef3ff;border-radius:12px;padding:16px 18px 14px;margin:12px 0 18px;font-size:15.5px;line-height:1.7;white-space:pre-wrap}
+.prompt .lbl{display:block;font-size:12px;font-weight:700;color:#9fb6e6;margin-bottom:6px}
+.prompt .bl{background:#f4a261;color:#2a1600;border-radius:4px;padding:0 4px;font-weight:600}
+.prompt .tail{color:#9fb6e6}
+.copy{position:absolute;top:10px;right:10px;border:0;border-radius:8px;background:#f4a261;color:#2a1600;font:inherit;font-size:13px;font-weight:700;padding:5px 12px;cursor:pointer}
+.copy.done{background:#7bd88f}
+/* chat mock */
+.chat{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);overflow:hidden;margin:16px 0}
+.chat .bar{display:flex;align-items:center;gap:6px;padding:9px 14px;background:#f1f3f7;border-bottom:1px solid var(--line);font-size:13px;color:var(--sub)}
+.chat .bar i{width:10px;height:10px;border-radius:50%;background:#d9dde5;display:inline-block}
+.chat .body{padding:14px 16px}
+.msg{display:flex;gap:10px;margin:10px 0}
+.msg .av{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff}
+.msg.me{flex-direction:row-reverse}
+.msg.me .av{background:var(--navy2)}
+.msg.ai .av{background:#c96a3d}
+.msg .bub{max-width:85%;padding:10px 14px;border-radius:14px;font-size:15px;line-height:1.65}
+.msg.me .bub{background:var(--sky);border-top-right-radius:4px}
+.msg.ai .bub{background:#f7f4ef;border-top-left-radius:4px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cmp .bad .bar{background:#fbecea}
+.cmp .good .bar{background:#e8f5ee}
+/* skill cards */
+.sk{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0}
+.sk .card{margin:0;padding:16px 18px}
+.sk .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;margin-bottom:8px}
+.sk h4{margin:0 0 4px;font-size:16.5px}
+.sk code{font-size:12.5px;background:#eef1f7;border-radius:6px;padding:1px 6px;color:var(--navy)}
+.sk .say{font-size:14.5px;color:#333;background:#faf7f2;border-radius:8px;padding:8px 10px;margin-top:8px}
+/* checklist */
+.chk{list-style:none;padding:0}
+.chk li{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;cursor:pointer;user-select:none}
+.chk li .bx{flex:0 0 24px;height:24px;border-radius:7px;border:2px solid #b9c1d0;display:grid;place-items:center;font-weight:900;color:#fff;margin-top:2px}
+.chk li.done{background:var(--green2);border-color:#bfe3cd}
+.chk li.done .bx{background:var(--green);border-color:var(--green)}
+.chk li .due{margin-left:auto;font-size:13px;color:var(--sub);white-space:nowrap;padding-left:8px}
+/* hero & today */
+.hero{background:linear-gradient(135deg,#1f3a68,#2c4f8a 60%,#3d68b0);color:#fff;border-radius:20px;padding:30px 28px;position:relative;overflow:hidden;margin-bottom:18px}
+.hero h1{color:#fff;font-size:36px;margin:8px 0 6px}
+.hero p{color:#dfe8fb;margin:6px 0}
+.hero .kicker{background:rgba(255,255,255,.16);color:#ffd2b0}
+.hero svg{position:absolute;right:-10px;bottom:-10px;width:260px;opacity:.9}
+.today{background:#fff;border:2px solid var(--orange);border-radius:18px;padding:18px 20px;box-shadow:var(--sh);margin:18px 0}
+.today .h{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.today .h b{font-size:19px;color:var(--navy)}
+.today .dd{margin-left:auto;font-weight:800;color:var(--orange);font-size:18px}
+.today ul{margin:10px 0 6px}
+.btn{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;border-radius:10px;padding:9px 16px;font-weight:700;font-size:15px;border:0;cursor:pointer}
+.btn.o{background:var(--orange)}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn.dis{background:#c5cbd6;cursor:default}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:18px;border-top:1px solid var(--line)}
+.pager a{flex:1;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 16px;color:var(--ink)}
+.pager a small{display:block;color:var(--sub);font-size:13px}
+.pager a.nx{text-align:right}
+/* cases */
+.cases{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.case{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--sh)}
+.case .meta{font-size:13px;color:var(--sub)}
+.case h4{margin:4px 0 6px;font-size:16.5px}
+.case .pr{font-size:13.5px;background:#f3f5f9;border-radius:8px;padding:8px 10px;margin-top:8px;white-space:pre-wrap}
+.case.sample{border-style:dashed;opacity:.85}
+.case.sample .meta:after{content:" · 견본";color:var(--orange);font-weight:700}
+.empty{border:2px dashed #cfd6e3;border-radius:14px;padding:18px;text-align:center;color:var(--sub);background:#fbfcfe}
+.foot-note{font-size:14px;color:var(--sub)}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:#eef1f7;color:var(--navy);margin-right:4px}
+@media (max-width:960px){
+  .wrap{grid-template-columns:1fr}
+  nav.toc{position:fixed;top:57px;left:0;width:84%;max-width:320px;background:#fff;z-index:30;transform:translateX(-105%);transition:transform .25s;box-shadow:8px 0 30px rgba(0,0,0,.12)}
+  nav.toc.open{transform:none}
+  .menu-btn{display:inline-block}
+  main{padding:18px 16px 70px}
+  .prog{max-width:120px}
+}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  h1{font-size:27px}.hero h1{font-size:28px}
+  h2{font-size:21px}
+  .grid2,.grid3,.cmp,.sk,.cases{grid-template-columns:1fr}
+  .hero svg{width:170px;opacity:.35}
+  .prog-label{display:none}
+  .top .brand small{display:none}
+}
+@media print{.top,nav.toc,.pager,.copy{display:none}.page{display:block!important}.wrap{display:block}}
+</style>
+<meta name="robots" content="noindex">
+</head>
+<body>
+
+<header class="top">
+  <button class="menu-btn" id="menuBtn" aria-label="목차 열기">☰ 목차</button>
+  <a class="brand" href="#home">AI로 배우는 AI <small>중등교육과 3주 가이드</small></a>
+  <div class="prog" title="내 진도"><i id="progBar"></i></div>
+  <span class="prog-label" id="progLabel">내 진도 0/4</span>
+</header>
+
+<div class="wrap">
+<nav class="toc" id="toc">
+  <div class="grp">시작</div>
+  <a href="#home" data-p="home"><span class="n">·</span>표지와 오늘 할 일</a>
+  <a href="#roadmap" data-p="roadmap"><span class="n">1</span>3주 로드맵</a>
+  <a href="#before" data-p="before"><span class="n">2</span>시작 전에 꼭</a>
+  <div class="grp">주차별 미션</div>
+  <a href="#w1" data-p="w1"><span class="n">3</span>1주 · 첫 미션과 팀 과제</a>
+  <a href="#w2" data-p="w2"><span class="n">4</span>2주 · 업무 미션과 지식 저장소</a>
+  <a href="#w3" data-p="w3"><span class="n">5</span>3주 · 팀 서비스 만들고 올리기</a>
+  <div class="grp">그다음</div>
+  <a href="#daecheon" data-p="daecheon"><span class="n">6</span>대천에서: 확인과 나눔</a>
+  <a href="#after" data-p="after"><span class="n">7</span>연수 뒤: 계속 쓰기</a>
+  <div class="grp">함께 만드는 장</div>
+  <a href="#cases" data-p="cases"><span class="n">8</span>우리 과 사례집</a>
+  <a href="#help" data-p="help"><span class="n">9</span>도움받기 · 자주 묻는 질문</a>
+  <a href="#links" data-p="links"><span class="n">+</span>링크 모음 · 이 책에 대하여</a>
+</nav>
+
+<main id="main">
+
+<!-- ===================== 표지 ===================== -->
+<section class="page" id="p-home" data-title="표지와 오늘 할 일">
+  <div class="hero">
+    <span class="kicker">2026. 12. 3. ~ 12. 22. · 중등교육과 32명</span>
+    <h1>AI로 배우는 AI</h1>
+    <p style="font-size:19px">책 대신 AI와 대화하며 배우는 3주.<br>바쁜 연말, <b>하루 15분</b>이면 됩니다.</p>
+    <svg viewBox="0 0 260 200" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M10 180 C 70 170, 70 120, 130 120 S 190 70, 240 40" stroke-dasharray="2 10" opacity=".7"/></g><circle cx="10" cy="180" r="9" fill="#f4a261"/><circle cx="90" cy="135" r="9" fill="#f4a261"/><circle cx="160" cy="105" r="9" fill="#f4a261"/><circle cx="210" cy="62" r="9" fill="#f4a261"/><path d="M240 40 v-34" stroke="#fff" stroke-width="3"/><path d="M240 8 l28 10 -28 10z" fill="#ffd2b0"/></svg>
+  </div>
+
+  <div class="today" id="today"></div>
+
+  <h2>이 책은 이렇게 쓰세요</h2>
+  <div class="grid3">
+    <div class="card"><b>① 오늘 할 일만 보세요</b><p class="muted">위 주황색 상자가 날짜에 맞춰 바뀝니다. 바쁠 때는 그것만 하면 됩니다.</p></div>
+    <div class="card"><b>② 전체 길은 로드맵에서</b><p class="muted">3주 동안 무엇을 하는지 한 장으로 봅니다. 처음 한 번 읽어 두세요.</p></div>
+    <div class="card"><b>③ 끝나면 체크</b><p class="muted">미션을 끝내면 체크하세요. 이 기기에만 저장되고 누구에게도 보이지 않습니다.</p></div>
+  </div>
+
+  <h2>나의 3주 체크리스트</h2>
+  <p class="muted">네 가지만 하면 연수 목표를 다 이룹니다. 개인 미션 둘, 팀 과제 둘.</p>
+  <ul class="chk" id="mychk"></ul>
+
+  <div class="box tip"><b class="t">이 책은 함께 자랍니다</b>여러분이 미션 결과를 제출하면, 좋은 사례와 프롬프트가 이 책의 「우리 과 사례」에 실립니다. 3주가 끝나면 이 책 자체가 우리 과의 AI 활용 교재가 됩니다.</div>
+  <div class="pager" data-pager></div>
+</section>
+
+<!-- ===================== 로드맵 ===================== -->
+<section class="page" id="p-roadmap" data-title="3주 로드맵">
+  <span class="kicker">1장</span>
+  <h1>3주 로드맵</h1>
+  <p class="lead">연수 목표는 <b>12. 22.(화)까지 각자 자리에서</b> 끝냅니다. 대천 1박 2일(12. 23.~24.)에서는 결과를 확인하고 나누기만 합니다.</p>
+
+  <figure>
+  <svg viewBox="0 0 760 250" role="img" aria-label="3주 로드맵">
+    <defs><linearGradient id="rd" x1="0" x2="1"><stop offset="0" stop-color="#2c4f8a"/><stop offset="1" stop-color="#e8772e"/></linearGradient></defs>
+    <rect x="20" y="112" width="720" height="10" rx="5" fill="url(#rd)"/>
+    <g font-family="inherit" text-anchor="middle">
+      <g><circle cx="70" cy="117" r="22" fill="#fff" stroke="#2c4f8a" stroke-width="5"/><text x="70" y="124" font-size="18" font-weight="800" fill="#2c4f8a">1</text>
+        <text x="70" y="70" font-size="15" font-weight="800" fill="#1f3a68">1주</text><text x="70" y="90" font-size="13" fill="#5b6474">12. 3.~9.</text>
+        <text x="70" y="168" font-size="14" fill="#1d2330">① 첫 미션</text><text x="70" y="188" font-size="13" fill="#5b6474">팀 과제 정하기</text></g>
+      <g><circle cx="230" cy="117" r="22" fill="#fff" stroke="#3d68b0" stroke-width="5"/><text x="230" y="124" font-size="18" font-weight="800" fill="#3d68b0">2</text>
+        <text x="230" y="70" font-size="15" font-weight="800" fill="#1f3a68">2주</text><text x="230" y="90" font-size="13" fill="#5b6474">12. 10.~16.</text>
+        <text x="230" y="168" font-size="14" fill="#1d2330">② 업무 미션</text><text x="230" y="188" font-size="13" fill="#5b6474">③ 팀 지식 저장소</text></g>
+      <g><circle cx="390" cy="117" r="22" fill="#fff" stroke="#8a6bb8" stroke-width="5"/><text x="390" y="124" font-size="18" font-weight="800" fill="#8a6bb8">3</text>
+        <text x="390" y="70" font-size="15" font-weight="800" fill="#1f3a68">3주</text><text x="390" y="90" font-size="13" fill="#5b6474">12. 17.~22.</text>
+        <text x="390" y="168" font-size="14" fill="#1d2330">④ 팀 서비스</text><text x="390" y="188" font-size="13" fill="#5b6474">만들고 웹에 올리기</text></g>
+      <g><rect x="510" y="93" width="60" height="48" rx="12" fill="#e8772e"/><text x="540" y="123" font-size="15" font-weight="800" fill="#fff">대천</text>
+        <text x="540" y="70" font-size="15" font-weight="800" fill="#1f3a68">1박 2일</text><text x="540" y="90" font-size="13" fill="#5b6474">12. 23.~24.</text>
+        <text x="540" y="168" font-size="14" fill="#1d2330">확인 · 나눔</text></g>
+      <g><circle cx="680" cy="117" r="18" fill="#fff" stroke="#e8772e" stroke-width="4"/><text x="680" y="123" font-size="14" font-weight="800" fill="#e8772e">+</text>
+        <text x="680" y="70" font-size="15" font-weight="800" fill="#1f3a68">연수 뒤</text><text x="680" y="90" font-size="13" fill="#5b6474">1월 ~ 3월</text>
+        <text x="680" y="168" font-size="14" fill="#1d2330">계속 쓰기</text><text x="680" y="188" font-size="13" fill="#5b6474">사례 나눔</text></g>
+    </g>
+  </svg>
+  <figcaption>매주 할 일은 두 가지뿐입니다. 개인 미션 하나, 팀 과제 하나.</figcaption>
+  </figure>
+
+  <h2>도달 목표 네 가지</h2>
+  <div class="tbl-wrap"><table>
+    <tr><th>목표</th><th>누가</th><th>마감</th><th>확인</th></tr>
+    <tr><td><b>① 첫 미션</b><br>가이드 앱에서 내 트랙을 골라 미션 1개</td><td>개인</td><td>12. 9.(수)</td><td>제출 양식</td></tr>
+    <tr><td><b>② 업무 미션</b><br>공용 스킬로 실제 연말 업무 문서 1건</td><td>개인</td><td>12. 16.(수)</td><td>제출 양식</td></tr>
+    <tr><td><b>③ 팀 지식 저장소</b><br>팀 프로젝트에 지침·자료 넣기</td><td>팀</td><td>12. 16.(수)</td><td>팀 프로젝트</td></tr>
+    <tr><td><b>④ 팀 디지털 서비스</b><br>팀 과제 1개를 만들어 웹에 올리기</td><td>팀</td><td>12. 22.(화)</td><td>배포 현황판</td></tr>
+  </table></div>
+
+  <h2>이 3주를 지키는 네 가지 약속</h2>
+  <div class="grid2">
+    <div class="card"><b>새 일을 만들지 않습니다</b><p class="muted">미션은 어차피 해야 하는 연말 업무로 합니다. 결과 보고, 2027 계획 초안, 학교 안내문 같은 것들입니다.</p></div>
+    <div class="card"><b>한 번에 15분</b><p class="muted">미션은 15분 안에 끝나는 크기입니다. 길어지면 팀 도우미에게 넘기세요.</p></div>
+    <div class="card"><b>개인 몫은 둘뿐</b><p class="muted">①②만 개인 몫입니다. ③④는 팀 도우미가 이끌고 모두 조금씩 거듭니다.</p></div>
+    <div class="card"><b>대천에서는 배우지 않습니다</b><p class="muted">그날은 3주의 결과를 보고 나누는 자리입니다. 새로 배우는 시간은 없습니다.</p></div>
+  </div>
+
+  <h2>한 주의 리듬</h2>
+  <figure>
+  <svg viewBox="0 0 760 150" role="img" aria-label="한 주의 리듬">
+    <g font-family="inherit" text-anchor="middle">
+      <rect x="10" y="20" width="170" height="110" rx="16" fill="#eaf1fb"/><text x="95" y="58" font-size="15" font-weight="800" fill="#1f3a68">목요일 아침</text><text x="95" y="84" font-size="14" fill="#1d2330">이번 주 안내 메시지</text><text x="95" y="106" font-size="13" fill="#5b6474">할 일 2개 · 링크</text>
+      <rect x="200" y="20" width="170" height="110" rx="16" fill="#fff2e8"/><text x="285" y="58" font-size="15" font-weight="800" fill="#c45f1c">틈날 때 15분</text><text x="285" y="84" font-size="14" fill="#1d2330">미션 하기</text><text x="285" y="106" font-size="13" fill="#5b6474">이 책 보며 따라 하기</text>
+      <rect x="390" y="20" width="170" height="110" rx="16" fill="#e9f6ef"/><text x="475" y="58" font-size="15" font-weight="800" fill="#2f8f5b">화·목 점심 뒤</text><text x="475" y="84" font-size="14" fill="#1d2330">15분 클리닉</text><text x="475" y="106" font-size="13" fill="#5b6474">노트북 들고 담당자 자리</text>
+      <rect x="580" y="20" width="170" height="110" rx="16" fill="#f1edf8"/><text x="665" y="58" font-size="15" font-weight="800" fill="#6b4d9b">금요일</text><text x="665" y="84" font-size="14" fill="#1d2330">팀별 진도 공유</text><text x="665" y="106" font-size="13" fill="#5b6474">잘 된 질문 이 책에 반영</text>
+      <path d="M182 75 h14M372 75 h14M562 75 h14" stroke="#b9c1d0" stroke-width="3"/>
+    </g>
+  </svg>
+  </figure>
+  <div class="pager" data-pager></div>
+</section>
+
+<!-- ===================== 시작 전에 ===================== -->
+<section class="page" id="p-before" data-title="시작 전에 꼭">
+  <span class="kicker">2장</span>
+  <h1>시작 전에 꼭</h1>
+  <p class="lead">세 가지만 확인하면 바로 시작할 수 있습니다. 5분이면 됩니다.</p>
+
+  <h2>1. 팀 계정으로 들어와 있나요?</h2>
+  <p>Claude 화면 왼쪽 아래 이름을 눌렀을 때 <b>중등교육과 조직</b>이 선택되어 있어야 공용 스킬과 팀 프로젝트가 보입니다. 데스크톱 앱을 쓰면 편합니다. 이 책은 Claude 옆에 띄워 두고 보세요.</p>
+  <div class="box warn"><b class="t">개인 구독을 따로 쓰고 있다면</b>초대를 받아들일 때 <b>「Keep both accounts」</b>를 고르세요. 개인 계정을 그대로 두고 팀 계정도 함께 쓸 수 있습니다. <b>「Start fresh」</b>는 기존 계정을 닫고 되돌릴 수 없으니 고르지 마세요.</div>
+
+  <h2>2. 넣지 말 것, 넣어도 되는 것</h2>
+  <div class="grid2">
+    <div class="card" style="border-top:5px solid var(--red)"><b style="color:var(--red)">✕ 넣지 마세요</b>
+      <ul><li>학생 이름·성적·상담 내용</li><li>학부모·교원 연락처</li><li>비공개 내부결재 문서, 민원 원문</li><li>비밀번호, 관리자 코드</li></ul></div>
+    <div class="card" style="border-top:5px solid var(--green)"><b style="color:var(--green)">○ 넣어도 됩니다</b>
+      <ul><li>이미 공개된 공문·지침·안내문</li><li>이름·학교를 지운 통계 자료</li><li>내가 쓴 초안, 회의 메모(개인정보 제외)</li><li>집행지침 같은 공개 기준 문서</li></ul></div>
+  </div>
+  <p class="muted">헷갈리면 넣기 전에 Claude에게 물어보세요. "이 자료에 개인정보가 있는지 먼저 확인해 줘"라고 하면 됩니다.</p>
+
+  <h2>3. 업무 하나 = 프로젝트 하나</h2>
+  <figure>
+  <svg viewBox="0 0 760 210" role="img" aria-label="업무 하나에 프로젝트 하나">
+    <g font-family="inherit">
+      <rect x="20" y="20" width="330" height="170" rx="18" fill="#fff" stroke="#2c4f8a" stroke-width="3"/>
+      <rect x="20" y="20" width="330" height="40" rx="18" fill="#2c4f8a"/><rect x="20" y="42" width="330" height="18" fill="#2c4f8a"/>
+      <text x="40" y="47" font-size="15" font-weight="800" fill="#fff">📁 프로젝트: 국제교류 학교 지원</text>
+      <rect x="40" y="76" width="140" height="44" rx="10" fill="#eaf1fb"/><text x="110" y="103" text-anchor="middle" font-size="14" fill="#1f3a68">지침(말투·서식)</text>
+      <rect x="190" y="76" width="140" height="44" rx="10" fill="#fff2e8"/><text x="260" y="103" text-anchor="middle" font-size="14" fill="#c45f1c">자료(계획·지침)</text>
+      <rect x="40" y="130" width="290" height="44" rx="10" fill="#f3f5f9"/><text x="185" y="157" text-anchor="middle" font-size="14" fill="#1d2330">대화들: 안내문 · 결과보고 · 질의 답변 …</text>
+      <path d="M370 105 h70" stroke="#e8772e" stroke-width="4" marker-end="url(#ar)"/>
+      <defs><marker id="ar" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#e8772e"/></marker></defs>
+      <rect x="460" y="45" width="280" height="120" rx="18" fill="#e9f6ef"/>
+      <text x="600" y="85" text-anchor="middle" font-size="16" font-weight="800" fill="#2f8f5b">전보 가도 그대로</text>
+      <text x="600" y="112" text-anchor="middle" font-size="14" fill="#1d2330">후임자에게 공유하면</text>
+      <text x="600" y="134" text-anchor="middle" font-size="14" fill="#1d2330">곧 인수인계 자료</text>
+    </g>
+  </svg>
+  <figcaption>설명을 매번 다시 하지 않아도 되고, 사람이 바뀌어도 일이 이어집니다.</figcaption>
+  </figure>
+  <div class="pager" data-pager></div>
+</section>
+
+<!-- ===================== 1주 ===================== -->
+<section class="page" id="p-w1" data-title="1주 · 첫 미션과 팀 과제" data-week="1">
+  <span class="kicker">3장 · 1주</span> <span class="chip" data-wchip="1"></span>
+  <h1>첫 미션과 팀 과제</h1>
+  <p class="lead">12. 3.(목) ~ 12. 9.(수) · 개인은 <b>① 첫 미션</b>, 팀은 <b>도우미와 팀 과제</b>를 정합니다.</p>
+
+  <div class="box now"><b class="t">이번 주 할 일</b>
+    <b>개인</b> 가이드 앱에서 내 트랙을 골라 미션 1개를 끝내고 제출하기 (15분)<br>
+    <b>팀</b> 도우미 1~2명, 저장소 관리 담당 1명 정하기 · 팀 과제 카드 내기 (12. 9.까지)</div>
+
+  <h2>① 첫 미션: 내 트랙 고르기</h2>
+  <p>「AI로 배우는 AI」는 순서대로 듣는 강의가 아닙니다. <b>내 수준에 맞는 트랙</b>에서 시작합니다. 아래 질문 하나로 고르세요.</p>
+  <figure>
+  <svg viewBox="0 0 760 300" role="img" aria-label="트랙 고르기">
+    <g font-family="inherit">
+      <rect x="250" y="10" width="260" height="52" rx="26" fill="#1f3a68"/><text x="380" y="42" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">AI를 얼마나 써 봤나요?</text>
+      <g stroke="#b9c1d0" stroke-width="3" fill="none"><path d="M380 62 V90"/><path d="M76 90 H684"/><path d="M76 90 V116M228 90 V116M380 90 V116M532 90 V116M684 90 V116"/></g>
+      <g text-anchor="middle">
+        <rect x="10" y="116" width="132" height="170" rx="16" fill="#eaf1fb"/><text x="76" y="148" font-size="14" font-weight="800" fill="#2c4f8a">트랙 0</text><text x="76" y="172" font-size="15" font-weight="800" fill="#1d2330">처음 만나기</text><text x="76" y="204" font-size="13" fill="#5b6474">거의 안 써 봤어요</text><text x="76" y="250" font-size="12.5" fill="#2c4f8a">0-1 뭘 할 수</text><text x="76" y="268" font-size="12.5" fill="#2c4f8a">있는지 묻기</text>
+        <rect x="162" y="116" width="132" height="170" rx="16" fill="#e8f1fb"/><text x="228" y="148" font-size="14" font-weight="800" fill="#2c4f8a">트랙 1</text><text x="228" y="172" font-size="15" font-weight="800" fill="#1d2330">말 걸기</text><text x="228" y="204" font-size="13" fill="#5b6474">계정은 있는데</text><text x="228" y="222" font-size="13" fill="#5b6474">잘 안 써요</text><text x="228" y="250" font-size="12.5" fill="#2c4f8a">1-2 맥락 주고</text><text x="228" y="268" font-size="12.5" fill="#2c4f8a">다시 묻기</text>
+        <rect x="314" y="116" width="132" height="170" rx="16" fill="#fff2e8"/><text x="380" y="148" font-size="14" font-weight="800" fill="#c45f1c">트랙 2</text><text x="380" y="172" font-size="15" font-weight="800" fill="#1d2330">내 업무 파헤치기</text><text x="380" y="204" font-size="13" fill="#5b6474">가끔 물어보는</text><text x="380" y="222" font-size="13" fill="#5b6474">정도예요</text><text x="380" y="250" font-size="12.5" fill="#c45f1c">2-3 AI가 도울</text><text x="380" y="268" font-size="12.5" fill="#c45f1c">지점 찾기</text>
+        <rect x="466" y="116" width="132" height="170" rx="16" fill="#e9f6ef"/><text x="532" y="148" font-size="14" font-weight="800" fill="#2f8f5b">트랙 3</text><text x="532" y="172" font-size="15" font-weight="800" fill="#1d2330">반복 없애기</text><text x="532" y="204" font-size="13" fill="#5b6474">업무에 쓰기</text><text x="532" y="222" font-size="13" fill="#5b6474">시작했어요</text><text x="532" y="250" font-size="12.5" fill="#2f8f5b">3-1 매번 쓰는</text><text x="532" y="268" font-size="12.5" fill="#2f8f5b">문서를 서식으로</text>
+        <rect x="618" y="116" width="132" height="170" rx="16" fill="#f1edf8"/><text x="684" y="148" font-size="14" font-weight="800" fill="#6b4d9b">트랙 4</text><text x="684" y="172" font-size="15" font-weight="800" fill="#1d2330">직접 만들기</text><text x="684" y="204" font-size="13" fill="#5b6474">도구를 만들어</text><text x="684" y="222" font-size="13" fill="#5b6474">보고 싶어요</text><text x="684" y="250" font-size="12.5" fill="#6b4d9b">4-1 뭘 만들지</text><text x="684" y="268" font-size="12.5" fill="#6b4d9b">부터 정하기</text>
+      </g>
+    </g>
+  </svg>
+  <figcaption>아래쪽 미션이 그 트랙의 추천 첫 미션입니다. 다른 미션을 골라도 됩니다.</figcaption>
+  </figure>
+
+  <ol class="steps">
+    <li><b>가이드 앱을 엽니다</b>Claude 옆에 띄워 두세요. <a href="https://cnehighsupport.github.io/learnAI_withAI_forSED/" target="_blank" rel="noopener">가이드 앱 열기 ↗</a></li>
+    <li><b>트랙을 고르고 미션 카드의 「프롬프트 복사」를 누릅니다</b>[  ] 빈칸만 내 업무로 바꿉니다.</li>
+    <li><b>Claude에 붙여 넣고 대화합니다</b>답이 마음에 안 들면 되물으세요. 그게 정상적인 사용법입니다.</li>
+    <li><b>제출 양식에 결과를 냅니다</b>캡처 한 장과 한 줄 설명이면 충분합니다. <span data-submit></span></li>
+  </ol>
+
+  <h3>예시: 트랙 1의 핵심 장면</h3>
+  <p>같은 질문도 상황을 알려 주면 답이 달라집니다. 이 차이를 직접 보는 것이 트랙 1의 목표입니다.</p>
+  <div class="cmp">
+    <div class="chat bad"><div class="bar"><i></i><i></i><i></i> 맥락 없이</div><div class="body">
+      <div class="msg me"><div class="av">나</div><div class="bub">학교에 보낼 안내 공문을 써야 해. 어떻게 하면 좋을까?</div></div>
+      <div class="msg ai"><div class="av">AI</div><div class="bub">공문은 보통 제목, 관련, 본문, 붙임으로 구성됩니다. 목적을 분명히 하고… <span class="muted">(누구에게, 무엇을 위한 것인지 몰라 두루뭉술한 답)</span></div></div>
+    </div></div>
+    <div class="chat good"><div class="bar"><i></i><i></i><i></i> 맥락을 주고</div><div class="body">
+      <div class="msg me"><div class="av">나</div><div class="bub">나는 도교육청 국제교육 담당이야. 받는 사람은 도내 중학교 담당 교사, 목적은 2027 한국어교육 교류 신청 안내. A4 한 장, 딱딱하지 않게.</div></div>
+      <div class="msg ai"><div class="av">AI</div><div class="bub">제목: 2027학년도 한국어교육 기반 국제교류 참여 학교 신청 안내<br>1. 관련: …<br>2. 신청 기간·방법·문의를 표로 정리하면… <span class="muted">(바로 쓸 수 있는 초안)</span></div></div>
+    </div></div>
+  </div>
+
+  <h3>바로 쓰는 프롬프트: 트랙 0 · 0-1</h3>
+  <div class="prompt" data-copy><span class="lbl">복사해서 Claude에 붙여 넣으세요</span>나는 AI를 거의 써본 적이 없는 사람이야.
+
+나는 <span class="bl">[내가 하는 일 — 예: 도교육청에서 고등학교 교육과정 업무를 맡고 있어]</span>.
+
+네가 어떤 일을 잘하고 어떤 일은 잘 못하는지 알려줘.
+그리고 나 같은 사람이 처음에 시켜보면 좋을 일 세 가지를 추천해줘.
+
+어려운 용어는 빼고 설명해줘. 모르는 말이 나오면 내가 바로 물어볼게.
+<span class="tail">내가 중간에 막히면 다시 물어볼 수 있게, 한 번에 한 단계씩 안내해줘.</span></div>
+
+  <h3>바로 쓰는 프롬프트: 트랙 2 · 2-3</h3>
+  <div class="prompt" data-copy><span class="lbl">2-1, 2-2를 먼저 한 뒤 이어서</span>방금 만든 단계 표를 다시 보자. 각 단계를 이렇게 셋으로 분류해줘.
+
+- AI가 대신할 수 있는 것
+- AI가 도와주면 빨라지는 것
+- 사람이 직접 해야 하는 것
+
+분류할 때 왜 그렇게 봤는지 한 줄씩 이유를 붙여줘.
+그리고 그중에서 내가 제일 먼저 시도해보면 좋을 것 하나를 골라줘.
+<span class="tail">내가 중간에 막히면 다시 물어볼 수 있게, 한 번에 한 단계씩 안내해줘.</span></div>
+
+  <h2>팀 과제: 도우미와 팀 과제 카드</h2>
+  <p>팀마다 세 가지를 정해 12. 9.(수)까지 담당자에게 알려 주세요.</p>
+  <div class="grid3">
+    <div class="card"><b>도우미 1~2명</b><p class="muted">팀원의 첫 질문을 받고, 3주 차 팀 서비스 제작을 이끕니다. 담당자와 30분 사전 연습을 합니다.</p></div>
+    <div class="card"><b>저장소 관리 담당 1명</b><p class="muted">2주 차에 팀 프로젝트를 만들고, 자료를 정리합니다.</p></div>
+    <div class="card"><b>팀 과제 1개</b><p class="muted">3주 차에 만들어 웹에 올릴 서비스입니다. 아래 카드에 맞춰 정합니다.</p></div>
+  </div>
+
+  <h3>팀 과제 카드</h3>
+  <div class="card">
+    <div class="tbl-wrap"><table style="box-shadow:none">
+      <tr><th style="width:32%">칸</th><th>예시 (중등교육팀)</th></tr>
+      <tr><td>누가 쓰나요?</td><td>도내 고등학교 교육과정 담당 교사</td></tr>
+      <tr><td>무엇이 불편한가요?</td><td>2027 편제표 제출 일정과 서식을 매번 전화로 물어봄</td></tr>
+      <tr><td>한 화면에 무엇이 보이나요?</td><td>제출 일정 달력, 서식 내려받기 링크, 자주 묻는 질문 5개</td></tr>
+      <tr><td>공개해도 되나요?</td><td>예 — 이미 공문으로 안내한 내용만 담음</td></tr>
+    </table></div>
+  </div>
+  <div class="grid2">
+    <div class="box ok"><b class="t">○ 알맞은 크기 (두 시간이면 끝)</b>
+      · 행사·신청 안내 한 페이지<br>· 학교별 나이스 코드로 여는 열람 페이지<br>· 일정 달력, 자주 묻는 질문 모음<br>· 간단한 계산기(예: 학점·기간 계산)</div>
+    <div class="box warn"><b class="t">✕ 너무 큼 (3주로 부족)</b>
+      · 로그인하는 신청·접수 시스템<br>· 학생 개인정보를 받는 양식<br>· 여러 부서 자료를 매일 연동하는 대시보드<br>· 앱 설치가 필요한 것</div>
+  </div>
+  <p class="muted">어떤 크기가 알맞을지 헷갈리면 트랙 4의 4-1 미션 프롬프트로 Claude와 먼저 정해 보세요.</p>
+
+  <h2>우리 과 사례 · 1주</h2>
+  <div data-cases="1"></div>
+  <div class="pager" data-pager></div>
+</section>
+
+<!-- ===================== 2주 ===================== -->
+<section class="page" id="p-w2" data-title="2주 · 업무 미션과 지식 저장소" data-week="2">
+  <span class="kicker">4장 · 2주</span> <span class="chip" data-wchip="2"></span>
+  <h1>업무 미션과 지식 저장소</h1>
+  <p class="lead">12. 10.(목) ~ 12. 16.(수) · 개인은 <b>② 공용 스킬로 실제 업무 문서 1건</b>, 팀은 <b>③ 팀 지식 저장소</b>를 만듭니다.</p>
+
+  <div class="box now"><b class="t">이번 주 할 일</b>
+    <b>개인</b> 지금 써야 하는 연말 문서 하나를 공용 스킬로 만들고 제출하기 (15~30분)<br>
+    <b>팀</b> 저장소 관리 담당이 팀 프로젝트를 만들고, 모두 자료를 하나씩 넣기 (12. 16.까지)</div>
+
+  <h2>② 업무 미션: 공용 스킬로 문서 하나</h2>
+  <p>공용 스킬은 우리 과가 미리 만들어 둔 <b>업무 요령 꾸러미</b>입니다. 따로 켤 필요 없이, 평소처럼 말하면 Claude가 알아서 꺼내 씁니다.</p>
+
+  <div class="sk">
+    <div class="card"><div class="ic" style="background:#2c4f8a">계획</div><h4>표준 보고서·계획서 hwpx</h4><code>cne-plan-hwpx</code><p class="muted">교육청 표준 양식으로 계획서·결과 보고·검토 보고를 hwpx로.</p><div class="say">"2026 국제교류 운영 결과 보고서를 표준 보고서 양식으로 만들어 줘"</div></div>
+    <div class="card"><div class="ic" style="background:#3d68b0">보고</div><h4>업무보고 1~2쪽 hwpx</h4><code>work-report-hwpx</code><p class="muted">과장님·국장님 보고용 짧은 업무보고. 결재란 이름·내선은 물어봅니다.</p><div class="say">"이 내용으로 업무보고 서식 만들어 줘"</div></div>
+    <div class="card"><div class="ic" style="background:#2f8f5b">학교</div><h4>충남 중·고 318교 정보</h4><code>cn-school-directory</code><p class="muted">나이스 코드, 대표전화, 주소, 에듀파인 수신그룹 엑셀까지.</p><div class="say">"이 학교 명단으로 에듀파인 개인수신그룹 일괄등록 파일 만들어 줘"</div></div>
+    <div class="card"><div class="ic" style="background:#c45f1c">예산</div><h4>2026 세출예산 집행지침</h4><code>cne-budget-execution</code><p class="muted">"이거 집행돼?", "강사료 얼마?"에 지침 쪽수까지 답합니다.</p><div class="say">"협의회 식비는 어느 과목으로 잡아야 해?"</div></div>
+    <div class="card"><div class="ic" style="background:#8a6bb8">열람</div><h4>학교별 열람 페이지</h4><code>school-code-portal</code><p class="muted">학교가 나이스 코드를 넣으면 자기 학교 자료만 보는 페이지.</p><div class="say">"학교별로 배정 결과를 나이스 코드로 열람하게 해 줘"</div></div>
+    <div class="card"><div class="ic" style="background:#1f3a68">배포</div><h4>웹 배포</h4><code>cne-publish</code><p class="muted">만든 페이지를 점검하고 웹 주소로 올립니다. 3주 차에 씁니다.</p><div class="say">"이 페이지 배포해 줘"</div></div>
+    <div class="card"><div class="ic" style="background:#e8772e">디자인</div><h4>온마당 디자인</h4><code>onmadang-design-system</code><p class="muted">웹페이지를 고교학점제 포털 「온마당」과 같은 모양으로. 웹 작업자용.</p><div class="say">"온마당 디자인으로 안내 페이지 만들어 줘"</div></div>
+    <div class="card" style="background:#fbfcfe"><div class="ic" style="background:#9aa3b2">+</div><h4>우리 팀 스킬</h4><p class="muted">「이건 매번 하는 일인데」 싶은 것이 있으면 팀 스킬 후보로 적어 두세요. 검토 뒤 조직 스킬로 등록합니다.</p></div>
+  </div>
+
+  <h3>팀별로 이런 문서를 해 보세요</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>팀</th><th>연말 업무 예시</th><th>쓸 스킬</th></tr>
+    <tr><td>중등교육팀</td><td>2026 사업 결과 보고, 2027 사업 계획 초안, 과장님 업무보고</td><td>cne-plan-hwpx, work-report-hwpx</td></tr>
+    <tr><td>국제교육팀</td><td>국제교류 성과 결과 보고, 2027 참여 학교 신청 안내, 연수 여비 기준 확인</td><td>cne-plan-hwpx, cne-budget-execution</td></tr>
+    <tr><td>진로진학팀</td><td>진로 행사 참여 학교 수신그룹, 학교별 결과 열람, 2027 계획 초안</td><td>cn-school-directory, school-code-portal</td></tr>
+  </table></div>
+
+  <div class="chat"><div class="bar"><i></i><i></i><i></i> 업무 미션 예시 대화</div><div class="body">
+    <div class="msg me"><div class="av">나</div><div class="bub">아래 메모로 「2026 한국어교육 기반 국제교류 운영 결과 보고」를 표준 보고서 양식 hwpx로 만들어 줘. 참여 학교 수와 주요 성과는 메모에 있어. 결재란 이름은 비워 둬.</div></div>
+    <div class="msg ai"><div class="av">AI</div><div class="bub">표준 보고서 양식으로 만들겠습니다. 요지 상자에는 결과 요지 3줄, 구역은 개요 · 추진 결과 · 성과 및 시사점 · 향후 계획으로 잡겠습니다. 팀장님 성함과 내선을 알려 주시면 머리줄에 넣겠습니다. <span class="muted">→ 결과보고_….hwpx</span></div></div>
+  </div></div>
+
+  <div class="box tip"><b class="t">제출은 캡처와 한 줄이면 됩니다</b>업무 문서 원문은 내지 않습니다. 결과 화면 캡처 한 장, 어떤 문서인지 한 줄, 쓴 요청 문장만 제출 양식에 넣어 주세요. <span data-submit></span></div>
+
+  <h2>③ 팀 지식 저장소: 팀 프로젝트 만들기</h2>
+  <p>팀 프로젝트는 <b>팀의 지침과 자료를 담아 두는 곳</b>입니다. 팀원 누구나 그 안에서 대화를 시작하면 Claude가 팀의 사정을 이미 알고 답합니다. 저장소 관리 담당이 만들고, 팀원은 자료를 넣습니다.</p>
+  <ol class="steps">
+    <li><b>왼쪽 메뉴 「프로젝트」 → 오른쪽 위 「+ 새 프로젝트」</b>이름 예: 「국제교육팀 지식 저장소」. 표시 설정은 <b>비공개</b>로 두고 팀원만 초대합니다.</li>
+    <li><b>프로젝트 지침을 씁니다</b>아래 예시를 붙여 넣고 팀에 맞게 고칩니다.</li>
+    <li><b>자료를 올립니다</b>업무분장, 이미 공개된 계획·지침, 자주 쓰는 서식, 2027 업무계획 협의 자료.</li>
+    <li><b>「공유」로 팀원을 추가합니다</b>프로젝트 이름 오른쪽 공유 버튼 → 이름이나 이메일로 팀원 추가 → 편집 권한.</li>
+  </ol>
+  <div class="prompt" data-copy><span class="lbl">프로젝트 지침 예시</span>이 프로젝트는 충청남도교육청 중등교육과 <span class="bl">[팀 이름]</span>의 업무 지식 저장소다.
+- 우리 팀이 맡는 일: <span class="bl">[업무 3~5개]</span>
+- 문서 말투: 공문체가 아닌 쉬운 존댓말, 보고서는 개조식 명사형 종결
+- 공문·계획서는 공용 스킬(cne-plan-hwpx 등)을 우선 쓴다
+- 올라온 자료에 없는 수치나 날짜는 지어내지 말고 확인할 곳을 알려 준다
+- 학생·교원 개인정보가 보이면 바로 알려 준다</div>
+  <div class="box warn"><b class="t">저장소에 넣지 않습니다</b>학생·교원 개인정보, 비공개 내부결재 문서, 민원 원문. 공개된 자료와 우리 팀이 쓴 초안만 넣습니다.</div>
+  <div class="box tip"><b class="t">대천에서 바로 씁니다</b>24일 오전 팀별 2027 업무계획 협의 때 이 프로젝트를 열어 놓고 이야기하고, 협의 결과를 Claude로 정리해 여기에 남깁니다.</div>
+
+  <h2>우리 과 사례 · 2주</h2>
+  <div data-cases="2"></div>
+  <div class="pager" data-pager></div>
+</section>
+
+<!-- ===================== 3주 ===================== -->
+<section class="page" id="p-w3" data-title="3주 · 팀 서비스 만들고 올리기" data-week="3">
+  <span class="kicker">5장 · 3주</span> <span class="chip" data-wchip="3"></span>
+  <h1>팀 서비스 만들고 올리기</h1>
+  <p class="lead">12. 17.(목) ~ 12. 22.(화) · 1주 차에 정한 팀 과제를 <b>④ 만들어서 웹에 올립니다</b>. 도우미가 이끌고, 모두 한 가지씩 맡습니다.</p>
+
+  <div class="box now"><b class="t">이번 주 할 일</b>
+    <b>팀</b> 팀 서비스 만들기 → 「배포해 줘」로 접수 → 현황판에서 주소 확인 (<b>12. 22.(화) 17시까지 접수</b>)<br>
+    <b>개인</b> 팀 서비스에서 한 가지 역할 맡기</div>
+
+  <h2>한 가지씩 나눠 맡기</h2>
+  <figure>
+  <svg viewBox="0 0 760 170" role="img" aria-label="팀 역할 나누기">
+    <g font-family="inherit" text-anchor="middle">
+      <circle cx="95" cy="70" r="50" fill="#eaf1fb"/><text x="95" y="66" font-size="15" font-weight="800" fill="#1f3a68">정하기</text><text x="95" y="88" font-size="13" fill="#5b6474">도우미</text><text x="95" y="148" font-size="13.5" fill="#1d2330">무엇을 한 화면에</text>
+      <circle cx="285" cy="70" r="50" fill="#fff2e8"/><text x="285" y="66" font-size="15" font-weight="800" fill="#c45f1c">내용 쓰기</text><text x="285" y="88" font-size="13" fill="#5b6474">팀원 1~2명</text><text x="285" y="148" font-size="13.5" fill="#1d2330">안내문·자주 묻는 질문</text>
+      <circle cx="475" cy="70" r="50" fill="#f1edf8"/><text x="475" y="66" font-size="15" font-weight="800" fill="#6b4d9b">만들기</text><text x="475" y="88" font-size="13" fill="#5b6474">도우미 + 1명</text><text x="475" y="148" font-size="13.5" fill="#1d2330">Claude에게 페이지로</text>
+      <circle cx="665" cy="70" r="50" fill="#e9f6ef"/><text x="665" y="66" font-size="15" font-weight="800" fill="#2f8f5b">써 보기</text><text x="665" y="88" font-size="13" fill="#5b6474">나머지 모두</text><text x="665" y="148" font-size="13.5" fill="#1d2330">학교 입장에서 눌러 보기</text>
+      <path d="M150 70 h80M340 70 h80M530 70 h80" stroke="#b9c1d0" stroke-width="3" stroke-dasharray="6 6"/>
+    </g>
+  </svg>
+  </figure>
+
+  <h2>만들기: 세 번의 대화</h2>
+  <ol class="steps">
+    <li><b>범위 정하기 (4-1)</b>팀 과제 카드를 붙여 넣고 "두 시간 안에 끝낼 크기로 줄여 줘, 개인정보는 다루지 않아"라고 합니다.</li>
+    <li><b>한 화면 만들기 (4-2)</b>"핵심 기능 하나만 먼저, 파일 하나로 만들어 줘." 우리 과 모양을 원하면 "온마당 디자인으로"를 붙입니다.</li>
+    <li><b>써 보고 고치기 (4-3)</b>팀원이 학교 담당자처럼 써 보고 헷갈린 점을 그대로 전합니다. "꼭 고칠 것과 나중에 할 것을 나눠 줘."</li>
+  </ol>
+  <div class="prompt" data-copy><span class="lbl">만들기 시작 프롬프트</span>우리 팀이 학교에 공개할 작은 웹페이지를 만들려고 해. 아래 팀 과제 카드를 보고 시작해 줘.
+
+- 누가 쓰나: <span class="bl">[예: 도내 고등학교 교육과정 담당 교사]</span>
+- 불편한 점: <span class="bl">[적기]</span>
+- 한 화면에 보일 것: <span class="bl">[적기]</span>
+- 들어갈 자료: <span class="bl">[이미 공개한 공문·안내 내용 붙여 넣기]</span>
+
+조건: 파일 하나, 휴대전화에서도 보기 좋게, 개인정보·연락처 수집 없음.
+가장 핵심 기능 하나만 먼저 만들고, 내가 확인할 방법을 알려 줘.
+<span class="tail">내가 중간에 막히면 다시 물어볼 수 있게, 한 번에 한 단계씩 안내해줘.</span></div>
+
+  <h2>올리기: "배포해 줘" 한마디</h2>
+  <figure>
+  <svg viewBox="0 0 760 190" role="img" aria-label="배포 흐름">
+    <defs><marker id="ar2" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#8a94a6"/></marker></defs>
+    <g font-family="inherit" text-anchor="middle">
+      <rect x="8" y="30" width="132" height="96" rx="14" fill="#eaf1fb"/><text x="74" y="68" font-size="15" font-weight="800" fill="#1f3a68">"배포해 줘"</text><text x="74" y="92" font-size="12.5" fill="#5b6474">만든 대화에서</text>
+      <rect x="160" y="30" width="132" height="96" rx="14" fill="#fff2e8"/><text x="226" y="68" font-size="15" font-weight="800" fill="#c45f1c">자동 점검</text><text x="226" y="92" font-size="12.5" fill="#5b6474">개인정보·크기</text>
+      <rect x="312" y="30" width="132" height="96" rx="14" fill="#f1edf8"/><text x="378" y="68" font-size="15" font-weight="800" fill="#6b4d9b">"접수할까요?"</text><text x="378" y="92" font-size="12.5" fill="#5b6474">확인 4가지 → 네</text>
+      <rect x="464" y="30" width="132" height="96" rx="14" fill="#e9f6ef"/><text x="530" y="68" font-size="15" font-weight="800" fill="#2f8f5b">매시 정각</text><text x="530" y="92" font-size="12.5" fill="#5b6474">자동 게시</text>
+      <rect x="616" y="30" width="136" height="96" rx="14" fill="#1f3a68"/><text x="684" y="68" font-size="15" font-weight="800" fill="#fff">웹 주소</text><text x="684" y="92" font-size="12" fill="#cfe0ff">현황판에서 확인</text>
+      <path d="M142 78 h14M294 78 h14M446 78 h14M598 78 h14" stroke="#8a94a6" stroke-width="3" marker-end="url(#ar2)"/>
+      <text x="380" y="166" font-size="13.5" fill="#5b6474">GitHub나 서버를 몰라도 됩니다. 보통 1시간 안에 게시됩니다.</text>
+    </g>
+  </svg>
+  </figure>
+  <div class="box warn"><b class="t">올리기 전에 꼭</b>웹에 올라간 페이지는 <b>주소를 아는 누구나</b> 볼 수 있습니다. 학생·교원 개인정보, 휴대전화 번호, 공문 원문, 과 내부 자료는 넣지 않습니다. 휴대전화 번호 형태의 숫자가 있으면 자동 게시가 멈춥니다.</div>
+  <div class="box tip"><b class="t">고치기·내리기도 말로</b>"○○ 페이지 고쳐서 다시 배포해 줘", "○○ 페이지 내려 줘"라고 하면 됩니다. 「배포 신청함」의 「내가 올린 페이지」에서 버튼으로 해도 됩니다.</div>
+
+  <h3>3주 차 체크리스트</h3>
+  <ul>
+    <li>팀 과제 크기가 두 시간 안에 끝나는가</li>
+    <li>휴대전화에서 열어도 깨지지 않는가</li>
+    <li>개인정보·내부 자료가 없는가</li>
+    <li>12. 22.(화) 17시 전에 접수했는가 → 퇴근 전 현황판에서 주소 확인</li>
+  </ul>
+
+  <h2>우리 과 사례 · 3주</h2>
+  <div data-cases="3"></div>
+  <div class="pager" data-pager></div>
+</section>
+
+<!-- ===================== 대천 ===================== -->
+<section class="page" id="p-daecheon" data-title="대천에서: 확인과 나눔">
+  <span class="kicker">6장</span>
+  <h1>대천에서: 확인과 나눔</h1>
+  <p class="lead">12. 23.(수) ~ 24.(목) 대천 한화 파로스. AI 시간은 <b>가르치는 시간이 아니라 보여 주는 시간</b>입니다.</p>
+  <div class="grid2">
+    <div class="card" style="border-top:5px solid var(--navy2)"><span class="badge">첫날 오후</span><h3 style="margin-top:6px">3주 돌아보기</h3><p class="muted">과 전체 진도판과 배포 현황판을 함께 봅니다. 개인 미션 중 좋은 사례 2~3건을 그 사람이 직접 소개합니다.</p></div>
+    <div class="card" style="border-top:5px solid var(--orange)"><span class="badge">둘째 날 아침</span><h3 style="margin-top:6px">팀 서비스 시연</h3><p class="muted">팀당 5분. 배포한 실제 주소를 열고, 가장 잘 먹힌 프롬프트 하나를 소개합니다.</p></div>
+    <div class="card" style="border-top:5px solid var(--green)"><span class="badge">첫날 저녁 · 선택</span><h3 style="margin-top:6px">마무리 클리닉</h3><p class="muted">아직 못 끝낸 사람만 도우미와 함께 마무리합니다. 다 끝낸 사람은 오지 않아도 됩니다.</p></div>
+    <div class="card" style="border-top:5px solid #8a6bb8"><span class="badge">둘째 날 오전</span><h3 style="margin-top:6px">팀 프로젝트로 업무 협의</h3><p class="muted">2027 업무계획 협의를 팀 프로젝트를 열어 놓고 하고, 결과를 Claude로 정리해 남깁니다.</p></div>
+  </div>
+  <div class="box tip"><b class="t">준비물</b>노트북과 충전기, 로그인된 Claude 데스크톱 앱. 세부 시간은 연수 일정표를 따릅니다.</div>
+  <div class="pager" data-pager></div>
+</section>
+
+<!-- ===================== 연수 뒤 ===================== -->
+<section class="page" id="p-after" data-title="연수 뒤: 계속 쓰기">
+  <span class="kicker">7장</span>
+  <h1>연수 뒤: 계속 쓰기</h1>
+  <p class="lead">3주는 시작입니다. 한 달, 석 달 뒤에 한 번씩 무엇을 만들었는지 모읍니다.</p>
+  <div class="tbl-wrap"><table>
+    <tr><th>언제</th><th>무엇을</th><th>어떻게</th></tr>
+    <tr><td>2027. 1. 14.(목)</td><td>「이번 달 만든 것 하나」</td><td>같은 제출 양식, 캡처와 한 줄</td></tr>
+    <tr><td>2027. 1월</td><td>팀별 AI 활용 사례 나눔, 팀 스킬 후보 검토·등록</td><td>좋은 사례는 스킬이나 팀 프로젝트로 남김</td></tr>
+    <tr><td>2027. 3월</td><td>3개월 차 점검</td><td>짧은 설문, 현황판·사례집 집계</td></tr>
+  </table></div>
+  <div class="box ok"><b class="t">여러분의 제출이 이 책을 키웁니다</b>제출한 사례 가운데 공개해도 되는 것은 「우리 과 사례집」과 각 주차의 「우리 과 사례」에 실립니다. 다음에 들어올 동료에게는 이 책이 가장 좋은 교재가 됩니다.</div>
+  <div class="pager" data-pager></div>
+</section>
+
+<!-- ===================== 사례집 ===================== -->
+<section class="page" id="p-cases" data-title="우리 과 사례집">
+  <span class="kicker">8장 · 함께 만드는 장</span>
+  <h1>우리 과 사례집</h1>
+  <p class="lead">동료가 실제로 해 본 미션과 그때 쓴 프롬프트입니다. 마음에 드는 프롬프트는 가져가서 내 업무에 바꿔 쓰세요.</p>
+  <figure>
+  <svg viewBox="0 0 760 140" role="img" aria-label="이 책이 자라는 방식">
+    <defs><marker id="ar3" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#e8772e"/></marker></defs>
+    <g font-family="inherit" text-anchor="middle">
+      <rect x="10" y="30" width="160" height="70" rx="35" fill="#eaf1fb"/><text x="90" y="71" font-size="15" font-weight="800" fill="#1f3a68">미션 하기</text>
+      <rect x="205" y="30" width="160" height="70" rx="35" fill="#fff2e8"/><text x="285" y="71" font-size="15" font-weight="800" fill="#c45f1c">제출 양식</text>
+      <rect x="400" y="30" width="160" height="70" rx="35" fill="#e9f6ef"/><text x="480" y="62" font-size="15" font-weight="800" fill="#2f8f5b">담당자 검토</text><text x="480" y="84" font-size="12.5" fill="#5b6474">공개 동의분만</text>
+      <rect x="595" y="30" width="155" height="70" rx="35" fill="#1f3a68"/><text x="672" y="71" font-size="15" font-weight="800" fill="#fff">이 책에 실림</text>
+      <path d="M172 65 h28M367 65 h28M562 65 h28" stroke="#e8772e" stroke-width="3" marker-end="url(#ar3)"/>
+    </g>
+  </svg>
+  </figure>
+  <div id="allcases"></div>
+  <p class="foot-note">사례는 제출 양식에서 「공개해도 됨」을 고른 것만, 업무 자료가 보이지 않게 다듬어 싣습니다. 이름 대신 팀으로만 표시합니다.</p>
+  <div class="pager" data-pager></div>
+</section>
+
+<!-- ===================== 도움 ===================== -->
+<section class="page" id="p-help" data-title="도움받기 · 자주 묻는 질문">
+  <span class="kicker">9장</span>
+  <h1>도움받기 · 자주 묻는 질문</h1>
+  <h2>막히면 이 순서로</h2>
+  <ol class="steps">
+    <li><b>Claude에게 되묻기</b>"내 화면에는 그게 안 보이는데?", "더 쉽게 다시 알려 줘." 대부분 여기서 풀립니다.</li>
+    <li><b>팀 도우미에게</b>같은 팀 도우미가 첫 번째 창구입니다.</li>
+    <li><b>화·목 점심 뒤 15분 클리닉</b>노트북을 들고 담당자 자리로 오세요. 예약은 없습니다.</li>
+  </ol>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="card"><b>정말 시간이 없어요. 최소한 무엇을 하면 되나요?</b><p>두 가지입니다. 1주에 0-1 미션(5분), 2주에 지금 쓰는 문서 하나를 공용 스킬로 만들기. 팀 과제는 역할 하나만 맡으면 됩니다.</p></div>
+  <div class="card"><b>답이 틀린 것 같아요.</b><p>틀릴 수 있습니다. "이 부분은 사실과 달라, 근거를 다시 확인해 줘"라고 되물으세요. 수치·날짜·법령은 원문과 맞춰 보는 습관이 가장 중요합니다.</p></div>
+  <div class="card"><b>어제 한 대화를 다시 찾고 싶어요.</b><p>왼쪽 목록의 「최근」이나 검색에서 찾을 수 있습니다. 업무별로 프로젝트를 만들어 두면 그 안에 모입니다.</p></div>
+  <div class="card"><b>사용량 한도에 걸렸어요.</b><p>잠시 뒤 다시 쓸 수 있습니다. 긴 대화는 새 대화로 나눠 시작하면 덜 걸립니다. 자주 걸리면 담당자에게 알려 주세요.</p></div>
+  <div class="card"><b>hwp로 받고 싶어요.</b><p>"표준 보고서 양식 hwpx로"라고 하면 공용 스킬이 한글 파일로 만들어 줍니다. 한글에서 열어 쪽 넘김만 한 번 확인하세요.</p></div>
+  <div class="card"><b>잘못 올린 페이지를 내리고 싶어요.</b><p>"○○ 페이지 내려 줘"라고 하거나 배포 신청함 「내가 올린 페이지」의 「내리기」를 누르세요. 본인이 올린 페이지만 내릴 수 있습니다.</p></div>
+  <div class="card"><b>개인 구독을 따로 쓰고 있어요.</b><p>팀 계정 초대를 받을 때 「Keep both accounts」를 고르면 둘 다 쓸 수 있습니다. 공용 스킬과 팀 프로젝트는 팀 계정에서만 보입니다.</p></div>
+  <div class="pager" data-pager></div>
+</section>
+
+<!-- ===================== 링크 ===================== -->
+<section class="page" id="p-links" data-title="링크 모음 · 이 책에 대하여">
+  <span class="kicker">부록</span>
+  <h1>링크 모음 · 이 책에 대하여</h1>
+  <div class="tbl-wrap"><table>
+    <tr><th>무엇</th><th>바로 가기</th></tr>
+    <tr><td>가이드 앱 「AI로 배우는 AI」 (트랙·미션 전체)</td><td><a href="https://cnehighsupport.github.io/learnAI_withAI_forSED/" target="_blank" rel="noopener">열기 ↗</a></td></tr>
+    <tr><td>결과물 갤러리</td><td><a href="https://cnehighsupport.github.io/learnAI_withAI_forSED/gallery/" target="_blank" rel="noopener">열기 ↗</a></td></tr>
+    <tr><td>미션 제출 양식</td><td><span data-submit></span></td></tr>
+    <tr><td>배포 신청함·현황판 (Claude 로그인 필요)</td><td><a href="https://claude.ai/artifact/ErcLbZPGhkPR6qaMKdsBfS" target="_blank" rel="noopener">신청함 ↗</a> · <a href="https://claude.ai/artifact/ErcLbZPGhkPR6qaMKdsBfS#board" target="_blank" rel="noopener">현황판 ↗</a></td></tr>
+    <tr><td>Claude 프로젝트 도움말(공식)</td><td><a href="https://support.claude.com/ko/articles/9519177" target="_blank" rel="noopener">열기 ↗</a></td></tr>
+  </table></div>
+  <h2>이 책에 대하여</h2>
+  <p>이 책은 충청남도교육청 중등교육과 「2026 중등교육과 역량 강화 연수」의 AI 부분을 연수 전 3주 동안 각자 해 나가도록 만든 안내서입니다. 책 대신 AI와 대화하며 배운다는 생각으로, 이 책도 짧게 만들고 미션과 프롬프트를 가져가는 곳으로 두었습니다.</p>
+  <p>이 책은 계속 고쳐집니다. 여러분의 사례가 들어오면 새 판으로 바뀝니다. <span class="muted" id="edition"></span></p>
+  <div class="pager" data-pager></div>
+</section>
+
+</main>
+</div>
+
+<script>
+/* ============ 설정: 여기만 고치면 됩니다 ============ */
+var CONFIG = {
+  submitUrl: "",            // 제출 양식(Tally) 주소. 비어 있으면 '준비 중'으로 보임
+  edition: "2026. 12. 2. 초판"
+};
+/* 사례 목록: 제출 양식에서 '공개해도 됨'으로 받은 것을 다듬어 추가.
+   week: 1·2·3, sample:true는 견본(실제 사례가 들어오면 지움) */
+var CASES = [
+  {week:1, sample:true, team:"중등교육팀", track:"트랙 2", title:"편제표 수합 업무를 절차로 쪼개 보기",
+   desc:"2-2·2-3으로 편제표 수합을 7단계로 나누고, 학교 안내문과 누락 학교 확인을 AI에 맡기기로 함.",
+   prompt:"방금 만든 단계 표를 다시 보자. 각 단계를 AI가 대신할 수 있는 것 / 도와주면 빨라지는 것 / 사람이 해야 하는 것으로 나눠 줘."},
+  {week:2, sample:true, team:"국제교육팀", track:"업무 미션", title:"국제교류 운영 결과 보고서 초안",
+   desc:"메모 10줄로 표준 보고서 양식 hwpx 3쪽 초안을 만들고, 요지 상자만 손봐서 사용.",
+   prompt:"아래 메모로 2026 국제교류 운영 결과 보고를 표준 보고서 양식 hwpx로 만들어 줘. 결재란 이름은 비워 둬."},
+  {week:3, sample:true, team:"진로진학팀", track:"팀 서비스", title:"진로 박람회 참가 안내 페이지",
+   desc:"일정·장소·자주 묻는 질문을 한 화면에 담아 웹에 올림. 학교 문의 전화가 줄어듦.",
+   prompt:"우리 팀이 학교에 공개할 작은 웹페이지를 만들려고 해. 한 화면에 일정, 장소, 자주 묻는 질문 5개."}
+];
+/* ================================================= */
+
+var WEEKS = [
+  {w:1, s:"2026-12-03", e:"2026-12-09", page:"w1", due:"12. 9.(수)",
+   todo:["가이드 앱에서 내 트랙 고르고 미션 1개 끝내기 (15분)","팀: 도우미·저장소 관리 담당 정하고 팀 과제 카드 내기"]},
+  {w:2, s:"2026-12-10", e:"2026-12-16", page:"w2", due:"12. 16.(수)",
+   todo:["지금 쓰는 연말 문서 하나를 공용 스킬로 만들기 (15~30분)","팀: 팀 프로젝트 만들고 자료 하나씩 넣기"]},
+  {w:3, s:"2026-12-17", e:"2026-12-22", page:"w3", due:"12. 22.(화) 17시",
+   todo:["팀 서비스에서 내 역할 하나 하기","팀: 「배포해 줘」로 접수하고 현황판에서 주소 확인"]}
+];
+var GOALS = [
+  {id:"g1", t:"① 첫 미션: 내 트랙 미션 1개 끝내고 제출", due:"12. 9."},
+  {id:"g2", t:"② 업무 미션: 공용 스킬로 연말 문서 1건 만들고 제출", due:"12. 16."},
+  {id:"g3", t:"③ 팀 지식 저장소에 자료 하나 넣기", due:"12. 16."},
+  {id:"g4", t:"④ 팀 서비스에서 내 역할 하고, 웹 주소 확인", due:"12. 22."}
+];
+var PAGES = ["home","roadmap","before","w1","w2","w3","daecheon","after","cases","help","links"];
+
+function kstToday(){var d=new Date(Date.now()+9*3600e3);return d.toISOString().slice(0,10);}
+function dayDiff(a,b){return Math.round((Date.parse(b)-Date.parse(a))/864e5);}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v));}catch(e){return null;}}
+
+/* 오늘 할 일 */
+function renderToday(){
+  var t=kstToday(),box=document.getElementById("today"),cur=null,i;
+  for(i=0;i<WEEKS.length;i++){if(t>=WEEKS[i].s&&t<=WEEKS[i].e)cur=WEEKS[i];}
+  var h="";
+  if(t<WEEKS[0].s){
+    h='<div class="h"><span class="chip cur">곧 시작</span><b>12. 3.(목)부터 1주 차가 시작됩니다</b></div><ul><li>로드맵을 한 번 훑어보세요 (3분)</li><li>팀 계정으로 들어와 있는지 확인하세요</li></ul><a class="btn" href="#roadmap">3주 로드맵 보기</a>';
+  }else if(cur){
+    var d=dayDiff(t,cur.e);
+    h='<div class="h"><span class="chip cur">지금 '+cur.w+'주 차</span><b>오늘 할 일</b><span class="dd">마감 '+cur.due+(d>0?' · D-'+d:' · 오늘 마감')+'</span></div><ul>'+cur.todo.map(function(x){return"<li>"+x+"</li>";}).join("")+'</ul><a class="btn o" href="#'+cur.page+'">'+cur.w+'주 차 미션 펼치기</a> <a class="btn ghost" href="#roadmap">전체 로드맵</a>';
+  }else if(t<="2026-12-24"){
+    h='<div class="h"><span class="chip cur">대천 연수</span><b>오늘은 확인하고 나누는 날</b></div><ul><li>노트북·충전기, 로그인된 Claude 앱 챙기기</li><li>못 끝낸 것은 첫날 저녁 마무리 클리닉에서</li></ul><a class="btn o" href="#daecheon">대천 일정 보기</a>';
+  }else{
+    h='<div class="h"><span class="chip cur">연수 뒤</span><b>계속 쓰기</b></div><ul><li>2027. 1. 14.(목) 「이번 달 만든 것 하나」 제출</li><li>동료 사례집에서 프롬프트 가져가기</li></ul><a class="btn o" href="#after">연수 뒤 일정</a> <a class="btn ghost" href="#cases">사례집</a>';
+  }
+  box.innerHTML=h;
+  /* 주차 칩, 목차 '지금' 표시 */
+  document.querySelectorAll("[data-wchip]").forEach(function(el){
+    var w=WEEKS[+el.dataset.wchip-1];
+    if(t>w.e){el.className="chip past";el.textContent="지난 주";}
+    else if(t>=w.s){el.className="chip cur";el.textContent="이번 주";}
+    else{el.className="chip next";el.textContent=(+w.s.slice(5,7))+". "+(+w.s.slice(8,10))+". 시작";}
+  });
+  if(cur){var a=document.querySelector('nav.toc a[data-p="'+cur.page+'"]');if(a&&!a.querySelector(".now"))a.insertAdjacentHTML("beforeend",'<span class="now">지금</span>');}
+}
+
+/* 체크리스트 */
+function renderChecks(){
+  var st=store("aiguide-goals")||{},ul=document.getElementById("mychk");
+  ul.innerHTML=GOALS.map(function(g){return'<li data-g="'+g.id+'" class="'+(st[g.id]?"done":"")+'"><span class="bx">'+(st[g.id]?"✓":"")+'</span><span>'+g.t+'</span><span class="due">'+g.due+'</span></li>';}).join("");
+  ul.querySelectorAll("li").forEach(function(li){li.onclick=function(){st[li.dataset.g]=!st[li.dataset.g];store("aiguide-goals",st);renderChecks();};});
+  var n=GOALS.filter(function(g){return st[g.id];}).length;
+  document.getElementById("progBar").style.width=(n/GOALS.length*100)+"%";
+  document.getElementById("progLabel").textContent="내 진도 "+n+"/"+GOALS.length;
+}
+
+/* 사례 */
+function caseHTML(c){
+  return'<div class="case'+(c.sample?" sample":"")+'"><div class="meta">'+c.team+' · '+c.track+'</div><h4>'+c.title+'</h4><div>'+c.desc+'</div>'+(c.prompt?'<div class="pr">'+c.prompt+'</div>':"")+'</div>';
+}
+function renderCases(){
+  var hasReal=function(list){return list.some(function(c){return!c.sample;});};
+  document.querySelectorAll("[data-cases]").forEach(function(el){
+    var w=+el.dataset.cases,list=CASES.filter(function(c){return c.week===w;});
+    var empty='<div class="empty">아직 이 주의 사례가 없습니다. <b>첫 사례의 주인공</b>이 되어 주세요. '+submitHTML()+'</div>';
+    el.innerHTML=(list.length?'<div class="cases">'+list.map(caseHTML).join("")+'</div>':"")+(hasReal(list)?"":empty);
+  });
+  var all=document.getElementById("allcases");
+  all.innerHTML=[1,2,3].map(function(w){var l=CASES.filter(function(c){return c.week===w;});return'<h3>'+w+'주 차</h3>'+(l.length?'<div class="cases">'+l.map(caseHTML).join("")+'</div>':'<div class="empty">사례를 기다립니다.</div>');}).join("");
+}
+function submitHTML(){
+  return CONFIG.submitUrl?'<a class="btn o" href="'+CONFIG.submitUrl+'" target="_blank" rel="noopener">제출 양식 열기 ↗</a>':'<span class="btn dis">제출 양식 준비 중</span>';
+}
+
+/* 프롬프트 복사 */
+function setupCopy(){
+  document.querySelectorAll("[data-copy]").forEach(function(box){
+    var b=document.createElement("button");b.className="copy";b.textContent="복사";
+    b.onclick=function(){
+      var c=box.cloneNode(true);c.querySelectorAll(".lbl,.copy").forEach(function(x){x.remove();});
+      var txt=c.textContent.replace(/^\s+/,"").replace(/\s+$/,"");
+      var done=function(){b.textContent="복사됨";b.classList.add("done");setTimeout(function(){b.textContent="복사";b.classList.remove("done");},1600);};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallback(txt);done();});}else{fallback(txt);done();}
+    };
+    box.appendChild(b);
+  });
+}
+function fallback(t){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");}catch(e){}a.remove();}
+
+/* 페이지 이동 */
+function show(id){
+  if(PAGES.indexOf(id)<0)id="home";
+  document.querySelectorAll(".page").forEach(function(p){p.classList.toggle("on",p.id==="p-"+id);});
+  document.querySelectorAll("nav.toc a").forEach(function(a){a.classList.toggle("on",a.dataset.p===id);});
+  document.getElementById("toc").classList.remove("open");
+  var pg=document.getElementById("p-"+id);document.title=pg.dataset.title+" — AI로 배우는 AI";
+  window.scrollTo(0,0);store("aiguide-last",id);
+}
+function setupPagers(){
+  PAGES.forEach(function(id,i){
+    var el=document.querySelector("#p-"+id+" [data-pager]");if(!el)return;
+    var prev=PAGES[i-1],next=PAGES[i+1],h="";
+    h+=prev?'<a href="#'+prev+'"><small>← 이전</small>'+document.getElementById("p-"+prev).dataset.title+'</a>':'<span style="flex:1"></span>';
+    h+=next?'<a class="nx" href="#'+next+'"><small>다음 →</small>'+document.getElementById("p-"+next).dataset.title+'</a>':'<span style="flex:1"></span>';
+    el.innerHTML=h;
+  });
+}
+document.getElementById("menuBtn").onclick=function(){document.getElementById("toc").classList.toggle("open");};
+window.addEventListener("hashchange",function(){show(location.hash.slice(1));});
+
+document.querySelectorAll("[data-submit]").forEach(function(el){el.innerHTML=submitHTML();});
+document.getElementById("edition").textContent="판: "+CONFIG.edition;
+setupPagers();setupCopy();renderToday();renderChecks();renderCases();
+show(location.hash.slice(1)||"home");
+</script>
+
+<footer data-cne-footer style="margin:48px 0 0;padding:20px 16px;border-top:1px solid #ccc;font:14px/1.6 system-ui,sans-serif;color:#555;text-align:center">
+충청남도교육청 중등교육과 · 문의 중등교육팀 · 김시형 장학사 · 041-640-7211<br>
+이 페이지는 Claude의 도움을 받아 만들었습니다.
+</footer>
+</body>
+</html>
