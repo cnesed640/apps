@@ -140,6 +140,55 @@ tr:last-child td{border-bottom:0}
 .empty{border:2px dashed #cfd6e3;border-radius:14px;padding:18px;text-align:center;color:var(--sub);background:#fbfcfe}
 .foot-note{font-size:14px;color:var(--sub)}
 .badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:#eef1f7;color:var(--navy);margin-right:4px}
+
+/* 카드뉴스 */
+.deckwrap{max-width:500px;margin:18px auto 0}
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.deck::-webkit-scrollbar{display:none}
+.slot{flex:0 0 100%;min-width:0;scroll-snap-align:center}
+.slot .sz{position:relative;overflow:hidden;border-radius:18px;box-shadow:var(--sh)}
+.slot .sz>.c{position:absolute;top:0;left:0;transform-origin:0 0}
+.decknav{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px 0}
+.decknav button{min-width:48px;min-height:44px;border:1px solid var(--line);background:#fff;border-radius:12px;font:inherit;font-weight:800;font-size:18px;cursor:pointer;color:var(--navy)}
+.decknav button:disabled{opacity:.35;cursor:default}
+.decknav .cnt{font-weight:700;color:var(--sub);min-width:64px;text-align:center}
+.dots{display:flex;justify-content:center;gap:6px}
+.dots i{width:8px;height:8px;border-radius:50%;background:#cfd6e3}
+.dots i.on{background:var(--orange);width:22px;border-radius:99px}
+.cn *{box-sizing:border-box;margin:0;padding:0}
+.cn .c{font-family:"Pretendard Variable",Pretendard,"Noto Sans CJK KR","Malgun Gothic",sans-serif;color:#1d2330;word-break:keep-all;line-height:normal}
+.cn .c{width:1080px;height:1350px;position:relative;overflow:hidden;background:#f6f7fa;padding:96px 84px 120px;display:flex;flex-direction:column}
+.cn .tag{position:absolute;top:44px;left:84px;right:84px;display:flex;justify-content:space-between;font-size:26px;font-weight:700;color:#5b6474}
+.cn .tag b{color:#e8772e}
+.cn .foot{position:absolute;bottom:44px;left:84px;right:84px;display:flex;justify-content:space-between;font-size:24px;color:#8a93a3}
+.cn .k{display:inline-block;align-self:flex-start;background:#fff2e8;color:#c45f1c;font-weight:800;font-size:30px;border-radius:99px;padding:8px 26px;margin-top:40px}
+.cn h1{font-size:76px;line-height:1.2;font-weight:900;color:#1f3a68;margin:28px 0 22px;letter-spacing:-1.5px}
+.cn h2{font-size:64px;line-height:1.22;font-weight:900;color:#1f3a68;margin:26px 0 30px;letter-spacing:-1px}
+.cn .lead{font-size:38px;line-height:1.55;color:#333b4a}
+.cn .box{background:#fff;border-radius:28px;padding:34px 38px;margin:14px 0;box-shadow:0 2px 4px rgba(20,30,60,.06),0 12px 30px rgba(20,30,60,.07)}
+.cn .box b{font-size:40px;display:block;color:#1d2330;margin-bottom:6px}
+.cn .box p{font-size:32px;line-height:1.5;color:#5b6474}
+.cn .row{display:flex;gap:28px;align-items:center}
+.cn .num{flex:none;width:78px;height:78px;border-radius:50%;background:#1f3a68;color:#fff;font-weight:900;font-size:40px;display:flex;align-items:center;justify-content:center}
+.cn .o{color:#e8772e}
+.cn .dark{background:#1f3a68;color:#fff}
+.cn .dark h1,.cn .dark h2{color:#fff}
+.cn .dark .lead{color:#dbe6fb}
+.cn .dark .tag{color:#9fb6e6}
+.cn .dark .foot{color:#8fa6d4}
+.cn .pill{display:inline-block;font-size:28px;font-weight:800;border-radius:12px;padding:4px 16px;margin-right:10px}
+.cn .due{background:#e8772e;color:#fff;border-radius:22px;padding:22px 30px;font-size:36px;font-weight:800;text-align:center;margin-top:auto}
+.cn .prompt{background:#14213d;color:#eef3ff;border-radius:24px;padding:30px 34px;font-size:30px;line-height:1.6}
+.cn .prompt span{background:#f4a261;color:#2a1600;border-radius:6px;padding:0 8px;font-weight:700}
+.cn .tight3 .box{padding:20px 34px;margin:9px 0}
+.cn .tight3 h2{margin:16px 0 14px;font-size:56px}
+.cn .tight3 .k{margin-top:28px}
+.cn .tight3 .box p{font-size:30px}
+.cn .tight6 .box{margin:7px 0;padding:16px 30px!important}
+.cn .tight6 h2{margin:18px 0 14px}
+.cn .tight6 .lead{font-size:32px}
+.cn .tight6 .box p{font-size:29px}
+.cn .cbtn{display:block;font-size:40px;font-weight:800;text-decoration:none;border-radius:24px;padding:30px 36px;background:#fff;color:#1f3a68}.cn .cbtn.o2{background:#e8772e;color:#fff}.cn .cbtn.g{background:rgba(255,255,255,.12);color:#fff}
 @media (max-width:960px){
   .wrap{grid-template-columns:1fr}
   nav.toc{position:fixed;top:57px;left:0;width:84%;max-width:320px;background:#fff;z-index:30;transform:translateX(-105%);transition:transform .25s;box-shadow:8px 0 30px rgba(0,0,0,.12)}
@@ -174,6 +223,7 @@ tr:last-child td{border-bottom:0}
 <nav class="toc" id="toc">
   <div class="grp">시작</div>
   <a href="#home" data-p="home"><span class="n">·</span>표지와 오늘 할 일</a>
+  <a href="#cards" data-p="cards"><span class="n">▶</span>이번 주 카드뉴스</a>
   <a href="#roadmap" data-p="roadmap"><span class="n">1</span>3주 로드맵</a>
   <a href="#before" data-p="before"><span class="n">2</span>시작 전에 꼭</a>
   <div class="grp">주차별 미션</div>
@@ -214,6 +264,146 @@ tr:last-child td{border-bottom:0}
   <ul class="chk" id="mychk"></ul>
 
   <div class="box tip"><b class="t">이 책은 함께 자랍니다</b>여러분이 미션 결과를 제출하면, 좋은 사례와 프롬프트가 이 책의 「우리 과 사례」에 실립니다. 3주가 끝나면 이 책 자체가 우리 과의 AI 활용 교재가 됩니다.</div>
+  <div class="pager" data-pager></div>
+</section>
+
+<!-- ===================== 이번 주 카드 ===================== -->
+<section class="page" id="p-cards" data-title="이번 주 카드뉴스">
+  <span class="kicker">카드뉴스</span>
+  <h1>이번 주 카드뉴스</h1>
+  <p class="lead">전체 안내와 1주 차 안내를 9장에 담았습니다. 옆으로 넘겨 보세요.</p>
+  <div class="deckwrap">
+    <div class="deck cn" id="deck" tabindex="0" aria-label="카드뉴스, 좌우 화살표로 넘기기">
+<div class="slot"><div class="sz">
+
+<!-- 카드  1 표지 -->
+<section class="c dark" id="cn1">
+  <div class="tag"><span>중등교육과 AI 연수</span><span>1 / 9</span></div>
+  <span class="k" style="background:rgba(255,255,255,.14);color:#ffd2b0">2026. 12. 3.(목) ~ 12. 22.(화)</span>
+  <h1 style="font-size:112px;margin-top:60px">AI로<br>배우는 AI</h1>
+  <p class="lead" style="font-size:44px">책 대신 AI와 대화하며 배우는 3주.<br>바쁜 연말, <b style="color:#ffd2b0">하루 15분</b>이면 됩니다.</p>
+  <svg viewBox="0 0 900 360" style="width:100%;margin-top:auto" aria-hidden="true">
+    <path d="M30 320 C 200 300, 230 210, 400 200 S 640 110, 840 50" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="4 22" stroke-linecap="round" opacity=".7"/>
+    <g font-size="34" font-weight="800" text-anchor="middle" font-family="Noto Sans CJK KR">
+      <circle cx="60" cy="318" r="26" fill="#f4a261"/><text x="60" y="275" fill="#fff">1주</text>
+      <circle cx="300" cy="232" r="26" fill="#f4a261"/><text x="300" y="189" fill="#fff">2주</text>
+      <circle cx="540" cy="166" r="26" fill="#f4a261"/><text x="540" y="123" fill="#fff">3주</text>
+      <rect x="740" y="40" width="150" height="70" rx="18" fill="#e8772e"/><text x="815" y="88" fill="#fff">대천</text>
+    </g>
+  </svg>
+  <div class="foot"><span>충청남도교육청 중등교육과</span><span>넘겨 보세요 →</span></div>
+</section></div></div>
+<div class="slot"><div class="sz">
+
+<!-- 카드  2 핵심 생각 -->
+<section class="c" id="cn2">
+  <div class="tag"><span>전체 안내</span><span>2 / 9</span></div>
+  <span class="k">이번 연수는 이렇게 다릅니다</span>
+  <h2>대천에서 배우지 않고,<br><span class="o">대천 전에 끝냅니다</span></h2>
+  <div class="box row"><div class="num">1</div><div><b>각자 자리에서 3주</b><p>12. 22.(화)까지 목표 네 가지를 각자 업무 중에 해 둡니다.</p></div></div>
+  <div class="box row"><div class="num">2</div><div><b>새 일을 만들지 않습니다</b><p>미션은 어차피 해야 하는 연말 업무로 합니다.</p></div></div>
+  <div class="box row"><div class="num">3</div><div><b>대천에서는 확인과 나눔</b><p>12. 23.~24.에는 결과를 보고 서로 나누기만 합니다.</p></div></div>
+  <div class="foot"><span>AI로 배우는 AI</span><span>→</span></div>
+</section></div></div>
+<div class="slot"><div class="sz">
+
+<!-- 카드  3 로드맵 -->
+<section class="c tight3" id="cn3">
+  <div class="tag"><span>전체 안내</span><span>3 / 9</span></div>
+  <span class="k">3주 로드맵</span>
+  <h2>매주 할 일은<br>딱 <span class="o">두 가지</span></h2>
+  <div class="box"><span class="pill" style="background:#eaf1fb;color:#2c4f8a">1주 · 12. 3.~9.</span><b style="margin-top:10px">① 첫 미션 + 팀 과제 정하기</b><p>가이드 앱에서 내 트랙 미션 1개</p></div>
+  <div class="box"><span class="pill" style="background:#e8f0fb;color:#3d68b0">2주 · 12. 10.~16.</span><b style="margin-top:10px">② 업무 미션 + ③ 팀 지식 저장소</b><p>공용 스킬로 연말 문서 1건 · 팀 프로젝트 만들기</p></div>
+  <div class="box"><span class="pill" style="background:#f1edf8;color:#6b4d9b">3주 · 12. 17.~22.</span><b style="margin-top:10px">④ 팀 서비스 만들고 웹에 올리기</b><p>도우미가 이끌고 모두 한 가지씩</p></div>
+  <div class="box" style="background:#fff2e8"><span class="pill" style="background:#e8772e;color:#fff">12. 23.~24. 대천</span><b style="margin-top:10px">확인 · 나눔</b></div>
+  <div class="foot"><span>AI로 배우는 AI</span><span>→</span></div>
+</section></div></div>
+<div class="slot"><div class="sz">
+
+<!-- 카드  4 시작 전에 -->
+<section class="c" id="cn4">
+  <div class="tag"><span>전체 안내</span><span>4 / 9</span></div>
+  <span class="k">시작 전에 꼭 · 5분</span>
+  <h2>세 가지만<br>확인하세요</h2>
+  <div class="box"><b>✔ 팀 계정으로 들어와 있나요?</b><p>왼쪽 아래 이름을 눌러 「중등교육과」 조직이 선택돼 있어야 공용 스킬과 팀 프로젝트가 보입니다.</p></div>
+  <div class="box" style="border-left:10px solid #c0392b"><b>✕ 넣지 마세요</b><p>학생·교원 개인정보, 비공개 내부결재 문서, 민원 원문, 비밀번호</p></div>
+  <div class="box" style="border-left:10px solid #2f8f5b"><b>업무 하나 = 프로젝트 하나</b><p>업무별로 프로젝트를 만들어 두면 설명을 반복하지 않아도 되고, 전보 때 그대로 인수인계 자료가 됩니다.</p></div>
+  <div class="foot"><span>AI로 배우는 AI</span><span>→</span></div>
+</section></div></div>
+<div class="slot"><div class="sz">
+
+<!-- 카드  5 1주차 할 일 -->
+<section class="c dark" id="cn5">
+  <div class="tag"><span>1주 차 안내</span><span>5 / 9</span></div>
+  <span class="k" style="background:#e8772e;color:#fff">1주 차 · 12. 3.(목) ~ 12. 9.(수)</span>
+  <h1 style="margin-top:40px">이번 주<br>할 일</h1>
+  <div class="box" style="background:rgba(255,255,255,.1);box-shadow:none"><span class="pill" style="background:#f4a261;color:#2a1600">개인</span><b style="color:#fff;margin-top:12px">① 첫 미션 1개 끝내고 제출</b><p style="color:#cfdcf5">가이드 앱에서 내 수준에 맞는 트랙을 골라 미션 하나. 15분이면 됩니다.</p></div>
+  <div class="box" style="background:rgba(255,255,255,.1);box-shadow:none"><span class="pill" style="background:#9fb6e6;color:#14213d">팀</span><b style="color:#fff;margin-top:12px">도우미·저장소 담당 정하고<br>팀 과제 카드 내기</b><p style="color:#cfdcf5">도우미 1~2명, 저장소 관리 담당 1명, 3주 차에 만들 팀 과제 1개</p></div>
+  <div class="due">마감 12. 9.(수)</div>
+  <div class="foot"><span>AI로 배우는 AI</span><span>→</span></div>
+</section></div></div>
+<div class="slot"><div class="sz">
+
+<!-- 카드  6 트랙 고르기 -->
+<section class="c tight6" id="cn6">
+  <div class="tag"><span>1주 차 안내</span><span>6 / 9</span></div>
+  <span class="k">① 첫 미션</span>
+  <h2>AI를 얼마나<br>써 봤나요?</h2>
+  <p class="lead" style="margin-bottom:18px">순서대로 듣는 강의가 아닙니다. 내 수준에 맞는 트랙에서 시작하세요.</p>
+  <div class="box row" style="padding:24px 34px"><span class="pill" style="background:#eaf1fb;color:#2c4f8a;min-width:150px;text-align:center">트랙 0</span><div><b style="font-size:36px">처음 만나기</b><p>거의 안 써 봤어요 → 0-1</p></div></div>
+  <div class="box row" style="padding:24px 34px"><span class="pill" style="background:#eaf1fb;color:#2c4f8a;min-width:150px;text-align:center">트랙 1</span><div><b style="font-size:36px">말 걸기</b><p>계정은 있는데 잘 안 써요 → 1-2</p></div></div>
+  <div class="box row" style="padding:24px 34px"><span class="pill" style="background:#fff2e8;color:#c45f1c;min-width:150px;text-align:center">트랙 2</span><div><b style="font-size:36px">내 업무 파헤치기</b><p>가끔 물어보는 정도예요 → 2-3</p></div></div>
+  <div class="box row" style="padding:24px 34px"><span class="pill" style="background:#e9f6ef;color:#2f8f5b;min-width:150px;text-align:center">트랙 3</span><div><b style="font-size:36px">반복 없애기</b><p>업무에 쓰기 시작했어요 → 3-1</p></div></div>
+  <div class="box row" style="padding:24px 34px"><span class="pill" style="background:#f1edf8;color:#6b4d9b;min-width:150px;text-align:center">트랙 4</span><div><b style="font-size:36px">직접 만들기</b><p>도구를 만들어 보고 싶어요 → 4-1</p></div></div>
+  <div class="foot"><span>AI로 배우는 AI</span><span>→</span></div>
+</section></div></div>
+<div class="slot"><div class="sz">
+
+<!-- 카드  7 4단계 -->
+<section class="c" id="cn7">
+  <div class="tag"><span>1주 차 안내</span><span>7 / 9</span></div>
+  <span class="k">① 첫 미션 하는 법</span>
+  <h2>네 단계면<br>끝납니다</h2>
+  <div class="box row"><div class="num">1</div><div><b>가이드 앱을 엽니다</b><p>이북 「1주」 장의 링크로. Claude 옆에 띄워 두세요.</p></div></div>
+  <div class="box row"><div class="num">2</div><div><b>「프롬프트 복사」를 누릅니다</b><p>[ ] 빈칸만 내 업무로 바꿉니다.</p></div></div>
+  <div class="box row"><div class="num">3</div><div><b>Claude에 붙여 넣고 대화합니다</b><p>답이 마음에 안 들면 되물으세요. 그게 정상입니다.</p></div></div>
+  <div class="box row"><div class="num" style="background:#e8772e">4</div><div><b>미션 제출함에 냅니다</b><p>캡처 한 장과 한 줄이면 충분합니다.</p></div></div>
+  <div class="foot"><span>AI로 배우는 AI</span><span>→</span></div>
+</section></div></div>
+<div class="slot"><div class="sz">
+
+<!-- 카드  8 팀 과제 카드 -->
+<section class="c" id="cn8">
+  <div class="tag"><span>1주 차 안내</span><span>8 / 9</span></div>
+  <span class="k">팀 과제 카드</span>
+  <h2>3주 차에 만들<br>팀 서비스 하나</h2>
+  <div class="box" style="padding:30px 38px">
+    <p style="font-size:30px;line-height:1.9;color:#1d2330"><b style="display:inline;font-size:30px;color:#1f3a68">누가 쓰나요?</b> 도내 고교 교육과정 담당 교사<br><b style="display:inline;font-size:30px;color:#1f3a68">무엇이 불편한가요?</b> 제출 일정·서식을 매번 전화로 물어봄<br><b style="display:inline;font-size:30px;color:#1f3a68">한 화면에?</b> 일정 달력, 서식 링크, 자주 묻는 질문<br><b style="display:inline;font-size:30px;color:#1f3a68">공개해도 되나요?</b> 예, 이미 공문으로 안내한 내용</p>
+  </div>
+  <div class="row" style="gap:20px;align-items:stretch">
+    <div class="box" style="flex:1;background:#e9f6ef;box-shadow:none"><b style="color:#2f8f5b">○ 알맞은 크기</b><p style="font-size:29px">행사 안내 한 페이지<br>학교별 열람 페이지<br>일정 달력·FAQ<br>간단한 계산기</p></div>
+    <div class="box" style="flex:1;background:#fdecea;box-shadow:none"><b style="color:#c0392b">✕ 너무 큼</b><p style="font-size:29px">로그인하는 시스템<br>개인정보 받는 양식<br>매일 연동 대시보드<br>앱 설치가 필요한 것</p></div>
+  </div>
+  <div class="due" style="background:#1f3a68">두 시간 안에 끝날 크기로 · 12. 9.까지</div>
+  <div class="foot"><span>AI로 배우는 AI</span><span>→</span></div>
+</section></div></div>
+<div class="slot"><div class="sz">
+
+<!-- 카드  9 링크·도움 -->
+<section class="c dark" id="cn9">
+  <div class="tag"><span>바로 가기</span><span>9 / 9</span></div>
+  <span class="k" style="background:rgba(255,255,255,.14);color:#ffd2b0">모든 안내는 이북 한 곳에</span>
+  <h1 style="margin-top:36px">다 봤다면,<br>첫 미션부터<br>가볍게 시작!</h1>
+  <div class="row" style="gap:40px;margin:18px 0 10px">
+    <div style="display:flex;flex-direction:column;gap:22px;width:100%"><a class="cbtn" href="#w1">1주 차 미션 펼치기 →</a><a class="cbtn o2" data-submit-link href="#links">미션 제출함 열기 ↗</a><a class="cbtn g" href="https://cnehighsupport.github.io/learnAI_withAI_forSED/" target="_blank" rel="noopener">가이드 앱 열기 ↗</a></div></div>
+  <div class="box" style="background:rgba(255,255,255,.1);box-shadow:none;margin-top:auto"><b style="color:#fff">막히면 이 순서로</b><p style="color:#cfdcf5">① Claude에게 되묻기 → ② 팀 도우미 → ③ 화·목 점심 뒤 15분 클리닉</p></div>
+  <div class="foot"><span>충청남도교육청 중등교육과</span><span>AI로 배우는 AI</span></div>
+</section></div></div>
+    </div>
+    <div class="decknav"><button id="dPrev" aria-label="이전 카드">←</button><span class="cnt" id="dCnt">1 / 9</span><button id="dNext" aria-label="다음 카드">→</button></div>
+    <div class="dots" id="dDots"></div>
+  </div>
+  <p class="muted" style="text-align:center;margin-top:18px">2주 차·3주 차 카드는 그 주 목요일 아침에 이 자리에 올라옵니다.</p>
   <div class="pager" data-pager></div>
 </section>
 
@@ -655,7 +845,7 @@ tr:last-child td{border-bottom:0}
 /* ============ 설정: 여기만 고치면 됩니다 ============ */
 var CONFIG = {
   submitUrl: "https://claude.ai/artifact/BQoGNZYDVCzmu9KvN3MMwy",  // 미션 제출함(Claude 팀 계정 로그인 필요)
-  edition: "2026. 12. 3. 초판"
+  edition: "2026. 12. 3. 초판 · 1주 차 카드뉴스"
 };
 /* 사례 목록: 제출 양식에서 '공개해도 됨'으로 받은 것을 다듬어 추가.
    week: 1·2·3, sample:true는 견본(실제 사례가 들어오면 지움) */
@@ -686,7 +876,7 @@ var GOALS = [
   {id:"g3", t:"③ 팀 지식 저장소에 자료 하나 넣기", due:"12. 16."},
   {id:"g4", t:"④ 팀 서비스에서 내 역할 하고, 웹 주소 확인", due:"12. 22."}
 ];
-var PAGES = ["home","roadmap","before","w1","w2","w3","daecheon","after","cases","help","links"];
+var PAGES = ["home","cards","roadmap","before","w1","w2","w3","daecheon","after","cases","help","links"];
 
 function kstToday(){var d=new Date(Date.now()+9*3600e3);return d.toISOString().slice(0,10);}
 function dayDiff(a,b){return Math.round((Date.parse(b)-Date.parse(a))/864e5);}
@@ -698,10 +888,10 @@ function renderToday(){
   for(i=0;i<WEEKS.length;i++){if(t>=WEEKS[i].s&&t<=WEEKS[i].e)cur=WEEKS[i];}
   var h="";
   if(t<WEEKS[0].s){
-    h='<div class="h"><span class="chip cur">곧 시작</span><b>12. 3.(목)부터 1주 차가 시작됩니다</b></div><ul><li>로드맵을 한 번 훑어보세요 (3분)</li><li>팀 계정으로 들어와 있는지 확인하세요</li></ul><a class="btn" href="#roadmap">3주 로드맵 보기</a>';
+    h='<div class="h"><span class="chip cur">곧 시작</span><b>12. 3.(목)부터 1주 차가 시작됩니다</b></div><ul><li>로드맵을 한 번 훑어보세요 (3분)</li><li>팀 계정으로 들어와 있는지 확인하세요</li></ul><a class="btn o" href="#cards">카드뉴스로 먼저 보기</a> <a class="btn ghost" href="#roadmap">3주 로드맵 보기</a>';
   }else if(cur){
     var d=dayDiff(t,cur.e);
-    h='<div class="h"><span class="chip cur">지금 '+cur.w+'주 차</span><b>오늘 할 일</b><span class="dd">마감 '+cur.due+(d>0?' · D-'+d:' · 오늘 마감')+'</span></div><ul>'+cur.todo.map(function(x){return"<li>"+x+"</li>";}).join("")+'</ul><a class="btn o" href="#'+cur.page+'">'+cur.w+'주 차 미션 펼치기</a> <a class="btn ghost" href="#roadmap">전체 로드맵</a>';
+    h='<div class="h"><span class="chip cur">지금 '+cur.w+'주 차</span><b>오늘 할 일</b><span class="dd">마감 '+cur.due+(d>0?' · D-'+d:' · 오늘 마감')+'</span></div><ul>'+cur.todo.map(function(x){return"<li>"+x+"</li>";}).join("")+'</ul><a class="btn o" href="#'+cur.page+'">'+cur.w+'주 차 미션 펼치기</a> <a class="btn ghost" href="#cards">이번 주 카드뉴스</a> <a class="btn ghost" href="#roadmap">전체 로드맵</a>';
   }else if(t<="2026-12-24"){
     h='<div class="h"><span class="chip cur">대천 연수</span><b>오늘은 확인하고 나누는 날</b></div><ul><li>노트북·충전기, 로그인된 Claude 앱 챙기기</li><li>못 끝낸 것은 첫날 저녁 마무리 클리닉에서</li></ul><a class="btn o" href="#daecheon">대천 일정 보기</a>';
   }else{
@@ -779,12 +969,32 @@ function setupPagers(){
     el.innerHTML=h;
   });
 }
+
+/* 카드뉴스 넘기기 */
+function setupDeck(){
+  var deck=document.getElementById("deck");if(!deck)return;
+  var slots=[].slice.call(deck.querySelectorAll(".slot")),n=slots.length,cur=0;
+  var dots=document.getElementById("dDots");dots.innerHTML=slots.map(function(){return"<i></i>";}).join("");
+  deck.querySelectorAll("[data-submit-link]").forEach(function(a){if(CONFIG.submitUrl){a.href=CONFIG.submitUrl;a.target="_blank";a.rel="noopener";}});
+  function fit(){var w=slots[0].clientWidth;if(!w)return;var k=w/1080;slots.forEach(function(sl){var c=sl.querySelector(".c");c.style.transform="scale("+k+")";sl.querySelector(".sz").style.height=(1350*k)+"px";});}
+  function mark(){var w=slots[0].clientWidth||1;cur=Math.round(deck.scrollLeft/(w+16));cur=Math.max(0,Math.min(n-1,cur));
+    document.getElementById("dCnt").textContent=(cur+1)+" / "+n;document.getElementById("dPrev").disabled=cur===0;document.getElementById("dNext").disabled=cur===n-1;
+    [].forEach.call(dots.children,function(d,i){d.className=i===cur?"on":"";});}
+  function go(i){i=Math.max(0,Math.min(n-1,i));slots[i].scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"});}
+  document.getElementById("dPrev").onclick=function(){go(cur-1);};
+  document.getElementById("dNext").onclick=function(){go(cur+1);};
+  deck.addEventListener("scroll",function(){window.requestAnimationFrame(mark);});
+  document.addEventListener("keydown",function(e){if(!document.getElementById("p-cards").classList.contains("on"))return;if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1);});
+  var ro=new ResizeObserver(function(){fit();mark();});ro.observe(deck);
+  window.addEventListener("hashchange",function(){setTimeout(function(){fit();mark();},30);});
+  fit();mark();
+}
 document.getElementById("menuBtn").onclick=function(){document.getElementById("toc").classList.toggle("open");};
 window.addEventListener("hashchange",function(){show(location.hash.slice(1));});
 
 document.querySelectorAll("[data-submit]").forEach(function(el){el.innerHTML=submitHTML();});
 document.getElementById("edition").textContent="판: "+CONFIG.edition;
-setupPagers();setupCopy();renderToday();renderChecks();renderCases();
+setupPagers();setupCopy();setupDeck();renderToday();renderChecks();renderCases();
 show(location.hash.slice(1)||"home");
 </script>
 
