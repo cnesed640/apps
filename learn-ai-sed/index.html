@@ -604,7 +604,7 @@ tr:last-child td{border-bottom:0}
   </svg>
   </figure>
   <div id="allcases"></div>
-  <p class="foot-note">사례는 제출 양식에서 「공개해도 됨」을 고른 것만, 업무 자료가 보이지 않게 다듬어 싣습니다. 이름 대신 팀으로만 표시합니다.</p>
+  <p class="foot-note">사례는 제출 양식에서 「이북에 실어도 돼요」를 고른 것만, 업무 자료가 보이지 않게 다듬어 싣습니다. 이름 대신 팀으로만 표시합니다.</p>
   <div class="pager" data-pager></div>
 </section>
 
@@ -638,7 +638,7 @@ tr:last-child td{border-bottom:0}
     <tr><th>무엇</th><th>바로 가기</th></tr>
     <tr><td>가이드 앱 「AI로 배우는 AI」 (트랙·미션 전체)</td><td><a href="https://cnehighsupport.github.io/learnAI_withAI_forSED/" target="_blank" rel="noopener">열기 ↗</a></td></tr>
     <tr><td>결과물 갤러리</td><td><a href="https://cnehighsupport.github.io/learnAI_withAI_forSED/gallery/" target="_blank" rel="noopener">열기 ↗</a></td></tr>
-    <tr><td>미션 제출 양식</td><td><span data-submit></span></td></tr>
+    <tr><td>미션 제출함 (Claude 로그인 필요)</td><td><span data-submit></span></td></tr>
     <tr><td>배포 신청함·현황판 (Claude 로그인 필요)</td><td><a href="https://claude.ai/artifact/ErcLbZPGhkPR6qaMKdsBfS" target="_blank" rel="noopener">신청함 ↗</a> · <a href="https://claude.ai/artifact/ErcLbZPGhkPR6qaMKdsBfS#board" target="_blank" rel="noopener">현황판 ↗</a></td></tr>
     <tr><td>Claude 프로젝트 도움말(공식)</td><td><a href="https://support.claude.com/ko/articles/9519177" target="_blank" rel="noopener">열기 ↗</a></td></tr>
   </table></div>
@@ -654,8 +654,8 @@ tr:last-child td{border-bottom:0}
 <script>
 /* ============ 설정: 여기만 고치면 됩니다 ============ */
 var CONFIG = {
-  submitUrl: "",            // 제출 양식(Tally) 주소. 비어 있으면 '준비 중'으로 보임
-  edition: "2026. 12. 2. 초판"
+  submitUrl: "https://claude.ai/artifact/BQoGNZYDVCzmu9KvN3MMwy",  // 미션 제출함(Claude 팀 계정 로그인 필요)
+  edition: "2026. 12. 3. 초판"
 };
 /* 사례 목록: 제출 양식에서 '공개해도 됨'으로 받은 것을 다듬어 추가.
    week: 1·2·3, sample:true는 견본(실제 사례가 들어오면 지움) */
@@ -743,7 +743,7 @@ function renderCases(){
   all.innerHTML=[1,2,3].map(function(w){var l=CASES.filter(function(c){return c.week===w;});return'<h3>'+w+'주 차</h3>'+(l.length?'<div class="cases">'+l.map(caseHTML).join("")+'</div>':'<div class="empty">사례를 기다립니다.</div>');}).join("");
 }
 function submitHTML(){
-  return CONFIG.submitUrl?'<a class="btn o" href="'+CONFIG.submitUrl+'" target="_blank" rel="noopener">제출 양식 열기 ↗</a>':'<span class="btn dis">제출 양식 준비 중</span>';
+  return CONFIG.submitUrl?'<a class="btn o" href="'+CONFIG.submitUrl+'" target="_blank" rel="noopener">미션 제출함 열기 ↗</a>':'<span class="btn dis">제출 양식 준비 중</span>';
 }
 
 /* 프롬프트 복사 */
@@ -789,7 +789,7 @@ show(location.hash.slice(1)||"home");
 </script>
 
 <footer data-cne-footer style="margin:48px 0 0;padding:20px 16px;border-top:1px solid #ccc;font:14px/1.6 system-ui,sans-serif;color:#555;text-align:center">
-충청남도교육청 중등교육과 · 문의 중등교육팀 · 김시형 장학사 · 041-640-7211<br>
+충청남도교육청 중등교육과<br>
 이 페이지는 Claude의 도움을 받아 만들었습니다.
 </footer>
 </body>

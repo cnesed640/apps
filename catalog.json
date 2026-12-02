@@ -4,18 +4,23 @@
     "title": "AI로 배우는 AI — 중등교육과 3주 가이드",
     "team": "중등교육팀",
     "owner": "김시형",
-    "ext": "041-640-7211",
+    "ext": "",
     "desc": "중등교육과 AI 연수 전 3주 로드맵·주차별 미션·우리 과 사례를 담은 온라인 이북",
     "audience": "schools",
     "until": "",
     "created": "2026-12-02T20:04:52+09:00",
-    "updated": "2026-12-02T20:04:52+09:00",
+    "updated": "2026-12-02T21:04:46+09:00",
     "uid": "u_X2Uj7o0OGWsKosxL0SzqWA",
     "history": [
       {
         "id": "mx5yibzu5ovv",
         "kind": "new",
         "at": "2026-12-02T20:04:52+09:00"
+      },
+      {
+        "id": "mx62es6mgltp",
+        "kind": "update",
+        "at": "2026-12-02T21:04:46+09:00"
       }
     ],
     "url": "https://cnesed640.github.io/apps/learn-ai-sed/"
