@@ -189,6 +189,16 @@ tr:last-child td{border-bottom:0}
 .cn .tight6 .lead{font-size:32px}
 .cn .tight6 .box p{font-size:29px}
 .cn .cbtn{display:block;font-size:40px;font-weight:800;text-decoration:none;border-radius:24px;padding:30px 36px;background:#fff;color:#1f3a68}.cn .cbtn.o2{background:#e8772e;color:#fff}.cn .cbtn.g{background:rgba(255,255,255,.12);color:#fff}
+/* 카드뉴스만 보기 (#cards) */
+body.solo{background:#e9edf3}
+body.solo .top,body.solo nav.toc,body.solo [data-cne-footer],body.solo #p-cards>.kicker,body.solo #p-cards>h1,body.solo #p-cards>.lead,body.solo #p-cards>.muted,body.solo #p-cards>.pager{display:none}
+body.solo .wrap{display:block;max-width:none}
+body.solo main{padding:0}
+body.solo #p-cards{max-width:none;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:14px 12px;animation:none}
+body.solo #p-cards.on{display:flex}
+body.solo .deckwrap{width:min(100%,calc((100vh - 150px)*.8));width:min(100%,calc((100dvh - 150px)*.8));max-width:560px;margin:0 auto}
+.solo-exit{display:none}
+body.solo .solo-exit{display:block;text-align:center;margin-top:10px;font-size:14px;color:var(--sub);text-decoration:none}
 @media (max-width:960px){
   .wrap{grid-template-columns:1fr}
   nav.toc{position:fixed;top:57px;left:0;width:84%;max-width:320px;background:#fff;z-index:30;transform:translateX(-105%);transition:transform .25s;box-shadow:8px 0 30px rgba(0,0,0,.12)}
@@ -298,7 +308,7 @@ tr:last-child td{border-bottom:0}
 <!-- 카드  2 핵심 생각 -->
 <section class="c" id="cn2">
   <div class="tag"><span>전체 안내</span><span>2 / 9</span></div>
-  <span class="k">이번 연수는 이렇게 다릅니다</span>
+  <span class="k">이번 연수는 이렇게 합니다. (다른 할 것이 많아서요 ^^;)</span>
   <h2>대천에서 배우지 않고,<br><span class="o">대천 전에 끝냅니다</span></h2>
   <div class="box row"><div class="num">1</div><div><b>각자 자리에서 3주</b><p>12. 22.(화)까지 목표 네 가지를 각자 업무 중에 해 둡니다.</p></div></div>
   <div class="box row"><div class="num">2</div><div><b>새 일을 만들지 않습니다</b><p>미션은 어차피 해야 하는 연말 업무로 합니다.</p></div></div>
@@ -402,6 +412,7 @@ tr:last-child td{border-bottom:0}
     </div>
     <div class="decknav"><button id="dPrev" aria-label="이전 카드">←</button><span class="cnt" id="dCnt">1 / 9</span><button id="dNext" aria-label="다음 카드">→</button></div>
     <div class="dots" id="dDots"></div>
+    <a class="solo-exit" href="#home">이북 전체 보기 →</a>
   </div>
   <p class="muted" style="text-align:center;margin-top:18px">2주 차·3주 차 카드는 그 주 목요일 아침에 이 자리에 올라옵니다.</p>
   <div class="pager" data-pager></div>
@@ -956,7 +967,7 @@ function show(id){
   if(PAGES.indexOf(id)<0)id="home";
   document.querySelectorAll(".page").forEach(function(p){p.classList.toggle("on",p.id==="p-"+id);});
   document.querySelectorAll("nav.toc a").forEach(function(a){a.classList.toggle("on",a.dataset.p===id);});
-  document.getElementById("toc").classList.remove("open");
+  document.getElementById("toc").classList.remove("open");document.body.classList.toggle("solo",id==="cards");
   var pg=document.getElementById("p-"+id);document.title=pg.dataset.title+" — AI로 배우는 AI";
   window.scrollTo(0,0);store("aiguide-last",id);
 }
