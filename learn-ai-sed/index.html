@@ -189,6 +189,16 @@ tr:last-child td{border-bottom:0}
 .cn .tight6 .lead{font-size:32px}
 .cn .tight6 .box p{font-size:29px}
 .cn .cbtn{display:block;font-size:40px;font-weight:800;text-decoration:none;border-radius:24px;padding:30px 36px;background:#fff;color:#1f3a68}.cn .cbtn.o2{background:#e8772e;color:#fff}.cn .cbtn.g{background:rgba(255,255,255,.12);color:#fff}
+.jump{display:flex;gap:8px;margin:0 0 12px}
+.jump button{flex:1;min-height:44px;border:1px solid var(--line);background:#fff;border-radius:12px;font:inherit;font-weight:700;font-size:15px;color:var(--navy);cursor:pointer}
+.jump button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.jump small{font-weight:500;opacity:.75;margin-left:4px}
+.act{margin:16px 0 0;background:#fff;border:2px solid var(--orange);border-radius:16px;padding:14px;display:grid;gap:8px}
+.act>b{color:var(--orange);font-size:15px}
+.act .go{display:block;text-decoration:none;border-radius:12px;padding:10px 14px;min-height:44px;background:var(--navy);color:#fff;font-weight:800;font-size:16px}
+.act .go.o{background:var(--orange)}
+.act .go.g{background:#2f8f5b}
+.act .go span{display:block;font-size:12.5px;font-weight:600;opacity:.85}
 /* 카드뉴스만 보기 (#cards) */
 body.solo{background:#e9edf3}
 body.solo .top,body.solo nav.toc,body.solo [data-cne-footer],body.solo #p-cards>.kicker,body.solo #p-cards>h1,body.solo #p-cards>.lead,body.solo #p-cards>.muted,body.solo #p-cards>.pager{display:none}
@@ -281,82 +291,118 @@ body.solo .solo-exit{display:block;text-align:center;margin-top:10px;font-size:1
 <section class="page" id="p-cards" data-title="이번 주 카드뉴스">
   <span class="kicker">카드뉴스</span>
   <h1>이번 주 카드뉴스</h1>
-  <p class="lead">전체 안내와 1주 차 안내를 9장에 담았습니다. 옆으로 넘겨 보세요.</p>
+  <p class="lead">2주 차 안내 7장과 1주 차 다시 보기 4장을 담았습니다. 할 일은 카드 아래 단추로 바로 시작하세요.</p>
   <div class="deckwrap">
+    <div class="jump" id="dJump"><button type="button" data-go="0">2주 차 안내 <small>1~7</small></button><button type="button" data-go="7">1주 차 다시 보기 <small>8~11</small></button></div>
     <div class="deck cn" id="deck" tabindex="0" aria-label="카드뉴스, 좌우 화살표로 넘기기">
 <div class="slot"><div class="sz">
 
-<!-- 카드  1 표지 -->
+<!-- 2주 차 카드 1 표지: 할 일 -->
 <section class="c dark" id="cn1">
-  <div class="tag"><span>중등교육과 AI 연수</span><span>1 / 9</span></div>
-  <span class="k" style="background:rgba(255,255,255,.14);color:#ffd2b0">2026. 12. 3.(목) ~ 12. 22.(화)</span>
-  <h1 style="font-size:112px;margin-top:60px">AI로<br>배우는 AI</h1>
-  <p class="lead" style="font-size:44px">책 대신 AI와 대화하며 배우는 3주.<br>바쁜 연말, <b style="color:#ffd2b0">하루 15분</b>이면 됩니다.</p>
-  <svg viewBox="0 0 900 360" style="width:100%;margin-top:auto" aria-hidden="true">
-    <path d="M30 320 C 200 300, 230 210, 400 200 S 640 110, 840 50" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="4 22" stroke-linecap="round" opacity=".7"/>
-    <g font-size="34" font-weight="800" text-anchor="middle" font-family="Noto Sans CJK KR">
-      <circle cx="60" cy="318" r="26" fill="#f4a261"/><text x="60" y="275" fill="#fff">1주</text>
-      <circle cx="300" cy="232" r="26" fill="#f4a261"/><text x="300" y="189" fill="#fff">2주</text>
-      <circle cx="540" cy="166" r="26" fill="#f4a261"/><text x="540" y="123" fill="#fff">3주</text>
-      <rect x="740" y="40" width="150" height="70" rx="18" fill="#e8772e"/><text x="815" y="88" fill="#fff">대천</text>
-    </g>
-  </svg>
+  <div class="tag"><span>중등교육과 AI 연수</span><span>1 / 12</span></div>
+  <span class="k" style="background:#e8772e;color:#fff">2주 차 · 12. 10.(목) ~ 12. 16.(수)</span>
+  <h1 style="font-size:92px;margin-top:44px">이번 주 할 일은<br><span style="color:#ffd2b0">딱 두 가지</span></h1>
+  <div class="box row" style="background:rgba(255,255,255,.1);box-shadow:none"><div class="num" style="background:#f4a261;color:#2a1600">②</div><div><b style="color:#fff">지금 써야 할 연말 문서 1건</b><p style="color:#cfdcf5">공용 스킬로 만들고, 캡처를 제출함에 (개인)</p></div></div>
+  <div class="box row" style="background:rgba(255,255,255,.1);box-shadow:none"><div class="num" style="background:#9fb6e6;color:#14213d">③</div><div><b style="color:#fff">팀 프로젝트 하나 만들기</b><p style="color:#cfdcf5">팀원이 자료를 하나씩 넣기 (팀)</p></div></div>
+  <p class="lead" style="font-size:32px;margin-top:18px;color:#cfdcf5">①을 아직 못 했다면 15분짜리 첫 미션부터 (8~11장)</p>
+  <div class="due">마감 12. 16.(수) · 아래 단추로 바로 시작</div>
   <div class="foot"><span>충청남도교육청 중등교육과</span><span>넘겨 보세요 →</span></div>
 </section></div></div>
 <div class="slot"><div class="sz">
 
-<!-- 카드  2 핵심 생각 -->
+<!-- 2주 차 카드 2 1주 차를 못 했다면 -->
 <section class="c" id="cn2">
-  <div class="tag"><span>전체 안내</span><span>2 / 9</span></div>
-  <span class="k">이번 연수는 이렇게 합니다. (다른 할 것이 많아서요 ^^;)</span>
-  <h2>대천에서 배우지 않고,<br><span class="o">대천 전에 끝냅니다</span></h2>
-  <div class="box row"><div class="num">1</div><div><b>각자 자리에서 3주</b><p>12. 22.(화)까지 목표 네 가지를 각자 업무 중에 해 둡니다.</p></div></div>
-  <div class="box row"><div class="num">2</div><div><b>새 일을 만들지 않습니다</b><p>미션은 어차피 해야 하는 연말 업무로 합니다.</p></div></div>
-  <div class="box row"><div class="num">3</div><div><b>대천에서는 확인과 나눔</b><p>12. 23.~24.에는 결과를 보고 서로 나누기만 합니다.</p></div></div>
+  <div class="tag"><span>2주 차 안내</span><span>2 / 12</span></div>
+  <span class="k">1주 차를 아직 못 했어도</span>
+  <h2>괜찮습니다.<br><span class="o">이번 주에 같이</span> 하세요</h2>
+  <div class="box row"><div class="num">①</div><div><b>첫 미션은 15분</b><p>8~11장에 1주 차 안내를 다시 담았습니다. ②를 하기 전에 몸풀기로 먼저.</p></div></div>
+  <div class="box row"><div class="num" style="background:#e8772e">+</div><div><b>제출은 이제부터라도</b><p>①과 ②를 한꺼번에 내도 됩니다. 미션 종류만 골라 주세요.</p></div></div>
+  <div class="box row"><div class="num">?</div><div><b>막힌 곳이 있었다면</b><p>팀 도우미에게 한 줄로 물어보세요. 혼자 30분 붙잡고 있지 않기.</p></div></div>
   <div class="foot"><span>AI로 배우는 AI</span><span>→</span></div>
 </section></div></div>
 <div class="slot"><div class="sz">
 
-<!-- 카드  3 로드맵 -->
-<section class="c tight3" id="cn3">
-  <div class="tag"><span>전체 안내</span><span>3 / 9</span></div>
-  <span class="k">3주 로드맵</span>
-  <h2>매주 할 일은<br>딱 <span class="o">두 가지</span></h2>
-  <div class="box"><span class="pill" style="background:#eaf1fb;color:#2c4f8a">1주 · 12. 3.~9.</span><b style="margin-top:10px">① 첫 미션 + 팀 과제 정하기</b><p>가이드 앱에서 내 트랙 미션 1개</p></div>
-  <div class="box"><span class="pill" style="background:#e8f0fb;color:#3d68b0">2주 · 12. 10.~16.</span><b style="margin-top:10px">② 업무 미션 + ③ 팀 지식 저장소</b><p>공용 스킬로 연말 문서 1건 · 팀 프로젝트 만들기</p></div>
-  <div class="box"><span class="pill" style="background:#f1edf8;color:#6b4d9b">3주 · 12. 17.~22.</span><b style="margin-top:10px">④ 팀 서비스 만들고 웹에 올리기</b><p>도우미가 이끌고 모두 한 가지씩</p></div>
-  <div class="box" style="background:#fff2e8"><span class="pill" style="background:#e8772e;color:#fff">12. 23.~24. 대천</span><b style="margin-top:10px">확인 · 나눔</b></div>
+<!-- 2주 차 카드 4 공용 스킬 -->
+<section class="c tight6" id="cn3">
+  <div class="tag"><span>2주 차 안내</span><span>3 / 12</span></div>
+  <span class="k">② 업무 미션</span>
+  <h2>공용 스킬은<br>따로 켜지 않습니다</h2>
+  <p class="lead" style="margin-bottom:18px">평소처럼 말하면 Claude가 알아서 꺼내 씁니다.</p>
+  <div class="box row" style="padding:24px 34px"><span class="pill" style="background:#eaf1fb;color:#2c4f8a;min-width:150px;text-align:center">계획</span><div><b style="font-size:36px">표준 보고서·계획서 hwpx</b><p>"표준 보고서 양식으로 만들어 줘"</p></div></div>
+  <div class="box row" style="padding:24px 34px"><span class="pill" style="background:#eaf1fb;color:#2c4f8a;min-width:150px;text-align:center">보고</span><div><b style="font-size:36px">업무보고 1~2쪽 hwpx</b><p>"업무보고 양식으로 만들어 줘"</p></div></div>
+  <div class="box row" style="padding:24px 34px"><span class="pill" style="background:#fff2e8;color:#c45f1c;min-width:150px;text-align:center">학교</span><div><b style="font-size:36px">충남 중·고 318교 정보</b><p>"이 명단으로 수신그룹 파일 만들어 줘"</p></div></div>
+  <div class="box row" style="padding:24px 34px"><span class="pill" style="background:#e9f6ef;color:#2f8f5b;min-width:150px;text-align:center">예산</span><div><b style="font-size:36px">세출예산 집행지침</b><p>"협의회 식비는 어느 과목이야?"</p></div></div>
+  <div class="box row" style="padding:24px 34px"><span class="pill" style="background:#f1edf8;color:#6b4d9b;min-width:150px;text-align:center">열람</span><div><b style="font-size:36px">학교별 열람 페이지</b><p>"나이스 코드로 열람하게 해 줘"</p></div></div>
   <div class="foot"><span>AI로 배우는 AI</span><span>→</span></div>
 </section></div></div>
 <div class="slot"><div class="sz">
 
-<!-- 카드  4 시작 전에 -->
-<section class="c" id="cn4">
-  <div class="tag"><span>전체 안내</span><span>4 / 9</span></div>
-  <span class="k">시작 전에 꼭 · 5분</span>
-  <h2>세 가지만<br>확인하세요</h2>
-  <div class="box"><b>✔ 팀 계정으로 들어와 있나요?</b><p>왼쪽 아래 이름을 눌러 「중등교육과」 조직이 선택돼 있어야 공용 스킬과 팀 프로젝트가 보입니다.</p></div>
-  <div class="box" style="border-left:10px solid #c0392b"><b>✕ 넣지 마세요</b><p>학생·교원 개인정보, 비공개 내부결재 문서, 민원 원문, 비밀번호</p></div>
-  <div class="box" style="border-left:10px solid #2f8f5b"><b>업무 하나 = 프로젝트 하나</b><p>업무별로 프로젝트를 만들어 두면 설명을 반복하지 않아도 되고, 전보 때 그대로 인수인계 자료가 됩니다.</p></div>
+<!-- 2주 차 카드 5 팀별 예시 -->
+<section class="c tight3" id="cn4">
+  <div class="tag"><span>2주 차 안내</span><span>4 / 12</span></div>
+  <span class="k">무엇을 만들지 모르겠다면</span>
+  <h2>팀별로 이런 문서를<br>해 보세요</h2>
+  <div class="box"><span class="pill" style="background:#eaf1fb;color:#2c4f8a">중등교육팀</span><b style="margin-top:10px">2026 결과 보고 · 2027 계획 초안</b><p>표준 보고서 hwpx, 업무보고 hwpx</p></div>
+  <div class="box"><span class="pill" style="background:#e8f0fb;color:#3d68b0">국제교육팀</span><b style="margin-top:10px">국제교류 결과 보고 · 참여 학교 안내</b><p>표준 보고서 hwpx, 집행지침(여비 기준)</p></div>
+  <div class="box"><span class="pill" style="background:#f1edf8;color:#6b4d9b">진로진학팀</span><b style="margin-top:10px">행사 수신그룹 · 학교별 결과 열람</b><p>318교 정보, 학교별 열람 페이지</p></div>
+  <div class="box" style="background:#fff2e8"><b>원문은 제출하지 않습니다</b><p>캡처 한 장, 한 줄 설명, 쓴 요청 문장이면 됩니다.</p></div>
+  <div class="foot"><span>AI로 배우는 AI</span><span>→</span></div>
+</section></div></div>
+<div class="slot"><div class="sz">
+
+<!-- 2주 차 카드 6 ② 하는 법 -->
+<section class="c" id="cn5">
+  <div class="tag"><span>2주 차 안내</span><span>5 / 12</span></div>
+  <span class="k">② 업무 미션 하는 법</span>
+  <h2>네 단계면<br>끝납니다</h2>
+  <div class="box row"><div class="num">1</div><div><b>이번 주에 쓸 문서를 고릅니다</b><p>어차피 써야 하는 것으로</p></div></div>
+  <div class="box row"><div class="num">2</div><div><b>메모를 붙이고 양식을 말합니다</b><p>"표준 보고서 양식으로 만들어 줘"</p></div></div>
+  <div class="box row"><div class="num">3</div><div><b>고칠 점을 되묻습니다</b><p>"요지를 3줄로 줄여 줘", "표로 바꿔 줘"</p></div></div>
+  <div class="box row"><div class="num" style="background:#e8772e">4</div><div><b>미션 제출함에 냅니다</b><p>미션 종류는 「② 업무 미션」</p></div></div>
+  <div class="foot"><span>AI로 배우는 AI</span><span>→</span></div>
+</section></div></div>
+<div class="slot"><div class="sz">
+
+<!-- 2주 차 카드 7 ③ 팀 저장소 만들기 -->
+<section class="c" id="cn6">
+  <div class="tag"><span>2주 차 안내</span><span>6 / 12</span></div>
+  <span class="k">③ 팀 지식 저장소</span>
+  <h2>팀 프로젝트<br>이렇게 만듭니다</h2>
+  <div class="box row"><div class="num">1</div><div><b>새 프로젝트를 만듭니다</b><p>왼쪽 메뉴 「프로젝트」에서</p></div></div>
+  <div class="box row"><div class="num">2</div><div><b>프로젝트 지침을 씁니다</b><p>다음 장 예시를 붙여 넣고 고칩니다</p></div></div>
+  <div class="box row"><div class="num">3</div><div><b>자료를 올립니다</b><p>업무분장, 공개된 계획·지침, 서식</p></div></div>
+  <div class="box row"><div class="num" style="background:#e8772e">4</div><div><b>「공유」로 팀원을 추가합니다</b><p>팀원이 자료를 하나씩 넣으면 완성</p></div></div>
+  <div class="foot"><span>AI로 배우는 AI</span><span>→</span></div>
+</section></div></div>
+<div class="slot"><div class="sz">
+
+<!-- 2주 차 카드 8 지침 예시 -->
+<section class="c" id="cn7">
+  <div class="tag"><span>2주 차 안내</span><span>7 / 12</span></div>
+  <span class="k">복사해서 쓰는 지침 예시</span>
+  <h2>[ ] 빈칸만<br>바꾸면 됩니다</h2>
+  <div class="prompt">이 프로젝트는 충남교육청 중등교육과 <span>[팀 이름]</span>의 업무 지식 저장소다.<br>- 우리 팀이 맡는 일: <span>[업무 3~5개]</span><br>- 문서는 쉬운 존댓말, 보고서는 개조식<br>- 공문·계획서는 공용 스킬을 먼저 쓴다<br>- 자료에 없는 수치·날짜는 지어내지 말고 확인할 곳을 알려 준다<br>- 개인정보가 보이면 바로 알려 준다</div>
+  <div class="box" style="border-left:10px solid #c0392b;margin-top:26px"><b>✕ 저장소에 넣지 않습니다</b><p>학생·교원 개인정보, 비공개 내부결재 문서, 민원 원문</p></div>
+  <div class="due" style="background:#1f3a68">대천 24일 협의 때 이 프로젝트를 엽니다</div>
   <div class="foot"><span>AI로 배우는 AI</span><span>→</span></div>
 </section></div></div>
 <div class="slot"><div class="sz">
 
 <!-- 카드  5 1주차 할 일 -->
-<section class="c dark" id="cn5">
-  <div class="tag"><span>1주 차 안내</span><span>5 / 9</span></div>
+<section class="c dark" id="cn8">
+  <div class="tag"><span>1주 차 다시 보기</span><span>8 / 12</span></div>
   <span class="k" style="background:#e8772e;color:#fff">1주 차 · 12. 3.(목) ~ 12. 9.(수)</span>
   <h1 style="margin-top:40px">이번 주<br>할 일</h1>
   <div class="box" style="background:rgba(255,255,255,.1);box-shadow:none"><span class="pill" style="background:#f4a261;color:#2a1600">개인</span><b style="color:#fff;margin-top:12px">① 첫 미션 1개 끝내고 제출</b><p style="color:#cfdcf5">가이드 앱에서 내 수준에 맞는 트랙을 골라 미션 하나. 15분이면 됩니다.</p></div>
   <div class="box" style="background:rgba(255,255,255,.1);box-shadow:none"><span class="pill" style="background:#9fb6e6;color:#14213d">팀</span><b style="color:#fff;margin-top:12px">도우미·저장소 담당 정하고<br>팀 과제 카드 내기</b><p style="color:#cfdcf5">도우미 1~2명, 저장소 관리 담당 1명, 3주 차에 만들 팀 과제 1개</p></div>
-  <div class="due">마감 12. 9.(수)</div>
+  <div class="due">늦어도 괜찮아요 · 12. 16.(수)까지 ②와 함께</div>
   <div class="foot"><span>AI로 배우는 AI</span><span>→</span></div>
 </section></div></div>
 <div class="slot"><div class="sz">
 
 <!-- 카드  6 트랙 고르기 -->
-<section class="c tight6" id="cn6">
-  <div class="tag"><span>1주 차 안내</span><span>6 / 9</span></div>
+<section class="c tight6" id="cn9">
+  <div class="tag"><span>1주 차 다시 보기</span><span>9 / 12</span></div>
   <span class="k">① 첫 미션</span>
   <h2>AI를 얼마나<br>써 봤나요?</h2>
   <p class="lead" style="margin-bottom:18px">순서대로 듣는 강의가 아닙니다. 내 수준에 맞는 트랙에서 시작하세요.</p>
@@ -370,11 +416,11 @@ body.solo .solo-exit{display:block;text-align:center;margin-top:10px;font-size:1
 <div class="slot"><div class="sz">
 
 <!-- 카드  7 4단계 -->
-<section class="c" id="cn7">
-  <div class="tag"><span>1주 차 안내</span><span>7 / 9</span></div>
+<section class="c" id="cn10">
+  <div class="tag"><span>1주 차 다시 보기</span><span>10 / 12</span></div>
   <span class="k">① 첫 미션 하는 법</span>
   <h2>네 단계면<br>끝납니다</h2>
-  <div class="box row"><div class="num">1</div><div><b>가이드 앱을 엽니다</b><p>이북 「1주」 장의 링크로. Claude 옆에 띄워 두세요.</p></div></div>
+  <div class="box row"><div class="num">1</div><div><b>가이드 앱을 엽니다</b><p>카드 아래 「① 첫 미션」 단추로 엽니다.</p></div></div>
   <div class="box row"><div class="num">2</div><div><b>「프롬프트 복사」를 누릅니다</b><p>[ ] 빈칸만 내 업무로 바꿉니다.</p></div></div>
   <div class="box row"><div class="num">3</div><div><b>Claude에 붙여 넣고 대화합니다</b><p>답이 마음에 안 들면 되물으세요. 그게 정상입니다.</p></div></div>
   <div class="box row"><div class="num" style="background:#e8772e">4</div><div><b>미션 제출함에 냅니다</b><p>캡처 한 장과 한 줄이면 충분합니다.</p></div></div>
@@ -383,8 +429,8 @@ body.solo .solo-exit{display:block;text-align:center;margin-top:10px;font-size:1
 <div class="slot"><div class="sz">
 
 <!-- 카드  8 팀 과제 카드 -->
-<section class="c" id="cn8">
-  <div class="tag"><span>1주 차 안내</span><span>8 / 9</span></div>
+<section class="c" id="cn11">
+  <div class="tag"><span>1주 차 다시 보기</span><span>11 / 12</span></div>
   <span class="k">팀 과제 카드</span>
   <h2>3주 차에 만들<br>팀 서비스 하나</h2>
   <div class="box" style="padding:30px 38px">
@@ -394,27 +440,33 @@ body.solo .solo-exit{display:block;text-align:center;margin-top:10px;font-size:1
     <div class="box" style="flex:1;background:#e9f6ef;box-shadow:none"><b style="color:#2f8f5b">○ 알맞은 크기</b><p style="font-size:29px">행사 안내 한 페이지<br>학교별 열람 페이지<br>일정 달력·FAQ<br>간단한 계산기</p></div>
     <div class="box" style="flex:1;background:#fdecea;box-shadow:none"><b style="color:#c0392b">✕ 너무 큼</b><p style="font-size:29px">로그인하는 시스템<br>개인정보 받는 양식<br>매일 연동 대시보드<br>앱 설치가 필요한 것</p></div>
   </div>
-  <div class="due" style="background:#1f3a68">두 시간 안에 끝날 크기로 · 12. 9.까지</div>
+  <div class="due" style="background:#1f3a68">두 시간 안에 끝날 크기로 · 12. 16.까지</div>
   <div class="foot"><span>AI로 배우는 AI</span><span>→</span></div>
 </section></div></div>
 <div class="slot"><div class="sz">
 
-<!-- 카드  9 링크·도움 -->
-<section class="c dark" id="cn9">
-  <div class="tag"><span>바로 가기</span><span>9 / 9</span></div>
-  <span class="k" style="background:rgba(255,255,255,.14);color:#ffd2b0">모든 안내는 이북 한 곳에</span>
-  <h1 style="margin-top:36px">다 봤다면,<br>첫 미션부터<br>가볍게 시작!</h1>
+<!-- 2주 차 카드 9 바로 가기 -->
+<section class="c dark" id="cn12">
+  <div class="tag"><span>바로 가기</span><span>12 / 12</span></div>
+  <span class="k" style="background:rgba(255,255,255,.14);color:#ffd2b0">다음 주 · 3주 차는 팀 서비스</span>
+  <h1 style="margin-top:36px">①이 아직이면 ①부터,<br>했다면 ②로!</h1>
   <div class="row" style="gap:40px;margin:18px 0 10px">
-    <div style="display:flex;flex-direction:column;gap:22px;width:100%"><a class="cbtn" href="#w1">1주 차 미션 펼치기 →</a><a class="cbtn o2" data-submit-link href="#links">미션 제출함 열기 ↗</a><a class="cbtn g" href="https://cnehighsupport.github.io/learnAI_withAI_forSED/" target="_blank" rel="noopener">가이드 앱 열기 ↗</a></div></div>
+    <div style="display:flex;flex-direction:column;gap:22px;width:100%"><div style="display:flex;gap:22px"><a class="cbtn" style="flex:1;text-align:center" href="#w1">1주 차 미션 →</a><a class="cbtn" style="flex:1;text-align:center" href="#w2">2주 차 미션 →</a></div><a class="cbtn o2" data-submit-link href="#links">미션 제출함 열기 ↗</a><a class="cbtn g" href="https://cnehighsupport.github.io/learnAI_withAI_forSED/" target="_blank" rel="noopener">가이드 앱 열기 ↗</a></div></div>
   <div class="box" style="background:rgba(255,255,255,.1);box-shadow:none;margin-top:auto"><b style="color:#fff">막히면 이 순서로</b><p style="color:#cfdcf5">① Claude에게 되묻기 → ② 팀 도우미 → ③ 화·목 점심 뒤 15분 클리닉</p></div>
   <div class="foot"><span>충청남도교육청 중등교육과</span><span>AI로 배우는 AI</span></div>
 </section></div></div>
     </div>
-    <div class="decknav"><button id="dPrev" aria-label="이전 카드">←</button><span class="cnt" id="dCnt">1 / 9</span><button id="dNext" aria-label="다음 카드">→</button></div>
+    <div class="decknav"><button id="dPrev" aria-label="이전 카드">←</button><span class="cnt" id="dCnt">1 / 12</span><button id="dNext" aria-label="다음 카드">→</button></div>
     <div class="dots" id="dDots"></div>
+    <div class="act">
+      <b>지금 바로 하기</b>
+      <a class="go o" href="https://cnehighsupport.github.io/learnAI_withAI_forSED/" target="_blank" rel="noopener"><span>① 아직이면</span>첫 미션 하기 (15분) ↗</a>
+      <a class="go" href="#w2"><span>② 이번 주</span>업무 미션·팀 프로젝트 방법 →</a>
+      <a class="go g" href="https://claude.ai/artifact/BQoGNZYDVCzmu9KvN3MMwy" target="_blank" rel="noopener"><span>다 했으면</span>미션 제출함에 내기 ↗</a>
+    </div>
     <a class="solo-exit" href="#home">이북 전체 보기 →</a>
   </div>
-  <p class="muted" style="text-align:center;margin-top:18px">2주 차·3주 차 카드는 그 주 목요일 아침에 이 자리에 올라옵니다.</p>
+  <p class="muted" style="text-align:center;margin-top:18px">3주 차 카드는 12. 17.(목) 아침에 이 자리에 올라옵니다.</p>
   <div class="pager" data-pager></div>
 </section>
 
@@ -990,8 +1042,10 @@ function setupDeck(){
   function fit(){var w=slots[0].clientWidth;if(!w)return;var k=w/1080;slots.forEach(function(sl){var c=sl.querySelector(".c");c.style.transform="scale("+k+")";sl.querySelector(".sz").style.height=(1350*k)+"px";});}
   function mark(){var w=slots[0].clientWidth||1;cur=Math.round(deck.scrollLeft/(w+16));cur=Math.max(0,Math.min(n-1,cur));
     document.getElementById("dCnt").textContent=(cur+1)+" / "+n;document.getElementById("dPrev").disabled=cur===0;document.getElementById("dNext").disabled=cur===n-1;
-    [].forEach.call(dots.children,function(d,i){d.className=i===cur?"on":"";});}
+    [].forEach.call(dots.children,function(d,i){d.className=i===cur?"on":"";});
+    [].forEach.call(document.querySelectorAll("#dJump [data-go]"),function(b,k){b.className=(k===1)===(cur>=7&&cur<11)?"on":"";});}
   function go(i){i=Math.max(0,Math.min(n-1,i));slots[i].scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"});}
+  [].forEach.call(document.querySelectorAll("#dJump [data-go]"),function(b){b.onclick=function(){go(+b.dataset.go);};});
   document.getElementById("dPrev").onclick=function(){go(cur-1);};
   document.getElementById("dNext").onclick=function(){go(cur+1);};
   deck.addEventListener("scroll",function(){window.requestAnimationFrame(mark);});
