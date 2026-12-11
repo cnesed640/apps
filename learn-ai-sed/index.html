@@ -193,12 +193,10 @@ tr:last-child td{border-bottom:0}
 .jump button{flex:1;min-height:44px;border:1px solid var(--line);background:#fff;border-radius:12px;font:inherit;font-weight:700;font-size:15px;color:var(--navy);cursor:pointer}
 .jump button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .jump small{font-weight:500;opacity:.75;margin-left:4px}
-.act{margin:16px 0 0;background:#fff;border:2px solid var(--orange);border-radius:16px;padding:14px;display:grid;gap:8px}
-.act>b{color:var(--orange);font-size:15px}
-.act .go{display:block;text-decoration:none;border-radius:12px;padding:10px 14px;min-height:44px;background:var(--navy);color:#fff;font-weight:800;font-size:16px}
-.act .go.o{background:var(--orange)}
-.act .go.g{background:#2f8f5b}
-.act .go span{display:block;font-size:12.5px;font-weight:600;opacity:.85}
+.cn a.lk{text-decoration:none;color:inherit;position:relative;cursor:pointer;outline:4px solid #e8772e;outline-offset:-4px;margin-top:28px}
+.cn .tap{position:absolute;top:-24px;right:26px;background:#e8772e;color:#fff;font-size:26px;font-weight:800;border-radius:99px;padding:6px 20px;box-shadow:0 4px 10px rgba(0,0,0,.2);white-space:nowrap}
+.cn .lkbtn{display:inline-block;align-self:flex-start;text-decoration:none;background:#e8772e;color:#fff;font-weight:800;font-size:32px;border-radius:99px;padding:14px 30px;margin-top:22px;cursor:pointer}
+.cn .cbtn{cursor:pointer}
 /* 카드뉴스만 보기 (#cards) */
 body.solo{background:#e9edf3}
 body.solo .top,body.solo nav.toc,body.solo [data-cne-footer],body.solo #p-cards>.kicker,body.solo #p-cards>h1,body.solo #p-cards>.lead,body.solo #p-cards>.muted,body.solo #p-cards>.pager{display:none}
@@ -291,7 +289,7 @@ body.solo .solo-exit{display:block;text-align:center;margin-top:10px;font-size:1
 <section class="page" id="p-cards" data-title="이번 주 카드뉴스">
   <span class="kicker">카드뉴스</span>
   <h1>이번 주 카드뉴스</h1>
-  <p class="lead">2주 차 안내 7장과 1주 차 다시 보기 4장을 담았습니다. 할 일은 카드 아래 단추로 바로 시작하세요.</p>
+  <p class="lead">2주 차 안내 7장과 1주 차 다시 보기 4장을 담았습니다. 카드 안 👆 표시를 누르면 바로 열립니다.</p>
   <div class="deckwrap">
     <div class="jump" id="dJump"><button type="button" data-go="0">2주 차 안내 <small>1~7</small></button><button type="button" data-go="7">1주 차 다시 보기 <small>8~11</small></button></div>
     <div class="deck cn" id="deck" tabindex="0" aria-label="카드뉴스, 좌우 화살표로 넘기기">
@@ -302,10 +300,10 @@ body.solo .solo-exit{display:block;text-align:center;margin-top:10px;font-size:1
   <div class="tag"><span>중등교육과 AI 연수</span><span>1 / 12</span></div>
   <span class="k" style="background:#e8772e;color:#fff">2주 차 · 12. 10.(목) ~ 12. 16.(수)</span>
   <h1 style="font-size:92px;margin-top:44px">이번 주 할 일은<br><span style="color:#ffd2b0">딱 두 가지</span></h1>
-  <div class="box row" style="background:rgba(255,255,255,.1);box-shadow:none"><div class="num" style="background:#f4a261;color:#2a1600">②</div><div><b style="color:#fff">지금 써야 할 연말 문서 1건</b><p style="color:#cfdcf5">공용 스킬로 만들고, 캡처를 제출함에 (개인)</p></div></div>
-  <div class="box row" style="background:rgba(255,255,255,.1);box-shadow:none"><div class="num" style="background:#9fb6e6;color:#14213d">③</div><div><b style="color:#fff">팀 프로젝트 하나 만들기</b><p style="color:#cfdcf5">팀원이 자료를 하나씩 넣기 (팀)</p></div></div>
-  <p class="lead" style="font-size:32px;margin-top:18px;color:#cfdcf5">①을 아직 못 했다면 15분짜리 첫 미션부터 (8~11장)</p>
-  <div class="due">마감 12. 16.(수) · 아래 단추로 바로 시작</div>
+  <a class="box row lk" href="#w2" style="background:rgba(255,255,255,.1);box-shadow:none"><div class="num" style="background:#f4a261;color:#2a1600">②</div><div><b style="color:#fff">지금 써야 할 연말 문서 1건</b><p style="color:#cfdcf5">공용 스킬로 만들고, 캡처를 제출함에 (개인)</p></div><span class="tap">👆 방법 보기</span></a>
+  <a class="box row lk" href="#w2" style="background:rgba(255,255,255,.1);box-shadow:none"><div class="num" style="background:#9fb6e6;color:#14213d">③</div><div><b style="color:#fff">팀 프로젝트 하나 만들기</b><p style="color:#cfdcf5">팀원이 자료를 하나씩 넣기 (팀)</p></div><span class="tap">👆 방법 보기</span></a>
+  <a class="lkbtn" href="https://cnehighsupport.github.io/learnAI_withAI_forSED/" target="_blank" rel="noopener">👆 ①이 아직이면 첫 미션부터 (15분)</a>
+  <div class="due">마감 12. 16.(수) · 👆 표시를 누르면 열려요</div>
   <div class="foot"><span>충청남도교육청 중등교육과</span><span>넘겨 보세요 →</span></div>
 </section></div></div>
 <div class="slot"><div class="sz">
@@ -315,7 +313,7 @@ body.solo .solo-exit{display:block;text-align:center;margin-top:10px;font-size:1
   <div class="tag"><span>2주 차 안내</span><span>2 / 12</span></div>
   <span class="k">1주 차를 아직 못 했어도</span>
   <h2>괜찮습니다.<br><span class="o">이번 주에 같이</span> 하세요</h2>
-  <div class="box row"><div class="num">①</div><div><b>첫 미션은 15분</b><p>8~11장에 1주 차 안내를 다시 담았습니다. ②를 하기 전에 몸풀기로 먼저.</p></div></div>
+  <a class="box row lk" href="https://cnehighsupport.github.io/learnAI_withAI_forSED/" target="_blank" rel="noopener"><div class="num">①</div><div><b>첫 미션은 15분</b><p>8~11장에 1주 차 안내를 다시 담았습니다. ②를 하기 전에 몸풀기로 먼저.</p></div><span class="tap">👆 첫 미션 열기</span></a>
   <div class="box row"><div class="num" style="background:#e8772e">+</div><div><b>제출은 이제부터라도</b><p>①과 ②를 한꺼번에 내도 됩니다. 미션 종류만 골라 주세요.</p></div></div>
   <div class="box row"><div class="num">?</div><div><b>막힌 곳이 있었다면</b><p>팀 도우미에게 한 줄로 물어보세요. 혼자 30분 붙잡고 있지 않기.</p></div></div>
   <div class="foot"><span>AI로 배우는 AI</span><span>→</span></div>
@@ -358,7 +356,7 @@ body.solo .solo-exit{display:block;text-align:center;margin-top:10px;font-size:1
   <div class="box row"><div class="num">1</div><div><b>이번 주에 쓸 문서를 고릅니다</b><p>어차피 써야 하는 것으로</p></div></div>
   <div class="box row"><div class="num">2</div><div><b>메모를 붙이고 양식을 말합니다</b><p>"표준 보고서 양식으로 만들어 줘"</p></div></div>
   <div class="box row"><div class="num">3</div><div><b>고칠 점을 되묻습니다</b><p>"요지를 3줄로 줄여 줘", "표로 바꿔 줘"</p></div></div>
-  <div class="box row"><div class="num" style="background:#e8772e">4</div><div><b>미션 제출함에 냅니다</b><p>미션 종류는 「② 업무 미션」</p></div></div>
+  <a class="box row lk" href="https://claude.ai/artifact/BQoGNZYDVCzmu9KvN3MMwy" target="_blank" rel="noopener"><div class="num" style="background:#e8772e">4</div><div><b>미션 제출함에 냅니다</b><p>미션 종류는 「② 업무 미션」</p></div><span class="tap">👆 제출함 열기</span></a>
   <div class="foot"><span>AI로 배우는 AI</span><span>→</span></div>
 </section></div></div>
 <div class="slot"><div class="sz">
@@ -368,7 +366,7 @@ body.solo .solo-exit{display:block;text-align:center;margin-top:10px;font-size:1
   <div class="tag"><span>2주 차 안내</span><span>6 / 12</span></div>
   <span class="k">③ 팀 지식 저장소</span>
   <h2>팀 프로젝트<br>이렇게 만듭니다</h2>
-  <div class="box row"><div class="num">1</div><div><b>새 프로젝트를 만듭니다</b><p>왼쪽 메뉴 「프로젝트」에서</p></div></div>
+  <a class="box row lk" href="https://claude.ai/projects" target="_blank" rel="noopener"><div class="num">1</div><div><b>새 프로젝트를 만듭니다</b><p>왼쪽 메뉴 「프로젝트」에서</p></div><span class="tap">👆 프로젝트 열기</span></a>
   <div class="box row"><div class="num">2</div><div><b>프로젝트 지침을 씁니다</b><p>다음 장 예시를 붙여 넣고 고칩니다</p></div></div>
   <div class="box row"><div class="num">3</div><div><b>자료를 올립니다</b><p>업무분장, 공개된 계획·지침, 서식</p></div></div>
   <div class="box row"><div class="num" style="background:#e8772e">4</div><div><b>「공유」로 팀원을 추가합니다</b><p>팀원이 자료를 하나씩 넣으면 완성</p></div></div>
@@ -420,10 +418,10 @@ body.solo .solo-exit{display:block;text-align:center;margin-top:10px;font-size:1
   <div class="tag"><span>1주 차 다시 보기</span><span>10 / 12</span></div>
   <span class="k">① 첫 미션 하는 법</span>
   <h2>네 단계면<br>끝납니다</h2>
-  <div class="box row"><div class="num">1</div><div><b>가이드 앱을 엽니다</b><p>카드 아래 「① 첫 미션」 단추로 엽니다.</p></div></div>
+  <a class="box row lk" href="https://cnehighsupport.github.io/learnAI_withAI_forSED/" target="_blank" rel="noopener"><div class="num">1</div><div><b>가이드 앱을 엽니다</b><p>Claude 옆에 띄워 두세요.</p></div><span class="tap">👆 가이드 앱 열기</span></a>
   <div class="box row"><div class="num">2</div><div><b>「프롬프트 복사」를 누릅니다</b><p>[ ] 빈칸만 내 업무로 바꿉니다.</p></div></div>
   <div class="box row"><div class="num">3</div><div><b>Claude에 붙여 넣고 대화합니다</b><p>답이 마음에 안 들면 되물으세요. 그게 정상입니다.</p></div></div>
-  <div class="box row"><div class="num" style="background:#e8772e">4</div><div><b>미션 제출함에 냅니다</b><p>캡처 한 장과 한 줄이면 충분합니다.</p></div></div>
+  <a class="box row lk" href="https://claude.ai/artifact/BQoGNZYDVCzmu9KvN3MMwy" target="_blank" rel="noopener"><div class="num" style="background:#e8772e">4</div><div><b>미션 제출함에 냅니다</b><p>캡처 한 장과 한 줄이면 충분합니다.</p></div><span class="tap">👆 제출함 열기</span></a>
   <div class="foot"><span>AI로 배우는 AI</span><span>→</span></div>
 </section></div></div>
 <div class="slot"><div class="sz">
@@ -451,19 +449,13 @@ body.solo .solo-exit{display:block;text-align:center;margin-top:10px;font-size:1
   <span class="k" style="background:rgba(255,255,255,.14);color:#ffd2b0">다음 주 · 3주 차는 팀 서비스</span>
   <h1 style="margin-top:36px">①이 아직이면 ①부터,<br>했다면 ②로!</h1>
   <div class="row" style="gap:40px;margin:18px 0 10px">
-    <div style="display:flex;flex-direction:column;gap:22px;width:100%"><div style="display:flex;gap:22px"><a class="cbtn" style="flex:1;text-align:center" href="#w1">1주 차 미션 →</a><a class="cbtn" style="flex:1;text-align:center" href="#w2">2주 차 미션 →</a></div><a class="cbtn o2" data-submit-link href="#links">미션 제출함 열기 ↗</a><a class="cbtn g" href="https://cnehighsupport.github.io/learnAI_withAI_forSED/" target="_blank" rel="noopener">가이드 앱 열기 ↗</a></div></div>
+    <div style="display:flex;flex-direction:column;gap:22px;width:100%"><div style="display:flex;gap:22px"><a class="cbtn" style="flex:1;text-align:center" href="#w1">👆 1주 차 미션</a><a class="cbtn" style="flex:1;text-align:center" href="#w2">👆 2주 차 미션</a></div><a class="cbtn o2" data-submit-link href="https://claude.ai/artifact/BQoGNZYDVCzmu9KvN3MMwy" target="_blank" rel="noopener">👆 미션 제출함 열기 ↗</a><a class="cbtn g" href="https://cnehighsupport.github.io/learnAI_withAI_forSED/" target="_blank" rel="noopener">👆 가이드 앱 열기 ↗</a></div></div>
   <div class="box" style="background:rgba(255,255,255,.1);box-shadow:none;margin-top:auto"><b style="color:#fff">막히면 이 순서로</b><p style="color:#cfdcf5">① Claude에게 되묻기 → ② 팀 도우미 → ③ 화·목 점심 뒤 15분 클리닉</p></div>
   <div class="foot"><span>충청남도교육청 중등교육과</span><span>AI로 배우는 AI</span></div>
 </section></div></div>
     </div>
     <div class="decknav"><button id="dPrev" aria-label="이전 카드">←</button><span class="cnt" id="dCnt">1 / 12</span><button id="dNext" aria-label="다음 카드">→</button></div>
     <div class="dots" id="dDots"></div>
-    <div class="act">
-      <b>지금 바로 하기</b>
-      <a class="go o" href="https://cnehighsupport.github.io/learnAI_withAI_forSED/" target="_blank" rel="noopener"><span>① 아직이면</span>첫 미션 하기 (15분) ↗</a>
-      <a class="go" href="#w2"><span>② 이번 주</span>업무 미션·팀 프로젝트 방법 →</a>
-      <a class="go g" href="https://claude.ai/artifact/BQoGNZYDVCzmu9KvN3MMwy" target="_blank" rel="noopener"><span>다 했으면</span>미션 제출함에 내기 ↗</a>
-    </div>
     <a class="solo-exit" href="#home">이북 전체 보기 →</a>
   </div>
   <p class="muted" style="text-align:center;margin-top:18px">3주 차 카드는 12. 17.(목) 아침에 이 자리에 올라옵니다.</p>
