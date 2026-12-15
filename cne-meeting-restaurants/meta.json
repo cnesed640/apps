@@ -1,0 +1,20 @@
+{
+  "slug": "cne-meeting-restaurants",
+  "title": "협의회 식당 지도",
+  "team": "중등교육팀",
+  "owner": "김연문",
+  "ext": "",
+  "desc": "교육청 주변 협의회 식당 153곳을 인원·룸·가격·거리로 골라 지도에서 보기",
+  "audience": "schools",
+  "until": "",
+  "created": "2026-12-15T09:36:49+09:00",
+  "updated": "2026-12-15T09:36:49+09:00",
+  "uid": "u_X2Uj7o0OGWsKosxL0SzqWA",
+  "history": [
+    {
+      "id": "mxnyx7mwib0t",
+      "kind": "new",
+      "at": "2026-12-15T09:36:49+09:00"
+    }
+  ]
+}
