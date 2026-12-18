@@ -46,6 +46,15 @@ DIR_EXT = {".html", ".htm", ".css", ".js", ".mjs", ".json", ".csv", ".txt", ".md
 TEXT_EXT = {".html", ".htm", ".js", ".mjs", ".json", ".csv", ".txt", ".md", ".xml", ".svg"}
 
 
+CLAUDE_USE = re.compile(r"claude\.use\(|window\.claude")
+CLAUDE_GUARD = re.compile(r"typeof\s+window\.claude|window\.claude\s*&&|window\.claude\s*\?\.|!!\s*\(?\s*window\.claude")
+
+
+def claude_only(text):
+    """Claude 기능을 쓰는데, 없을 때를 대비한 확인(window.claude && … 등)이 없으면 True."""
+    return bool(CLAUDE_USE.search(text)) and not CLAUDE_GUARD.search(text)
+
+
 def check_dir(root):
     root = Path(root)
     if not root.is_dir():
@@ -67,7 +76,7 @@ def check_dir(root):
         total += size
         if f.suffix.lower() in TEXT_EXT:
             text = f.read_text(encoding="utf-8", errors="ignore")
-            if re.search(r"claude\.use\(|window\.claude", text):
+            if claude_only(text):
                 return f"Claude 안에서만 되는 기능(claude.use)을 씀 — 밖에서는 작동하지 않음 ({f.relative_to(root)})"
             for rx, label in BLOCK:
                 if rx.search(text):
@@ -115,7 +124,7 @@ def check(it):
             return "HTML 문서가 아님"
         if len(page.encode()) > MAX:
             return "240KB 초과"
-        if re.search(r"claude\.use\(|window\.claude", page):
+        if claude_only(page):
             return "Claude 안에서만 되는 기능(claude.use)을 씀 — 밖에서는 작동하지 않음"
         for rx, label in BLOCK:
             if rx.search(page):
