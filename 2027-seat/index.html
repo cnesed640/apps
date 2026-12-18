@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>중등교육팀 자리 배치</title>
+<style>
+:root{color-scheme:light;--top:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--pri:#00463c;--bg:#fff;--ink:#10201b;--mute:#5a6b65;--rule:#dde5e1;--card:#fff;--f:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",sans-serif;--ft:var(--f)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--top:#03231e;--pri:#1d6a5b;--bg:#0c1512;--ink:#e6eeea;--mute:#98aba4;--rule:#22312c;--card:#e4ede8}}
+:root[data-theme=dark]{color-scheme:dark;--top:#03231e;--pri:#1d6a5b;--bg:#0c1512;--ink:#e6eeea;--mute:#98aba4;--rule:#22312c;--card:#e4ede8}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--top);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<meta name="robots" content="noindex">
+</head>
+<body>
+<style>
+.app{display:grid;grid-template-columns:minmax(0,1fr);min-height:100vh}
+.left{padding:10px 16px 22px;color:#fff;display:flex;flex-direction:column;gap:12px}
+@media (min-width:1000px){.app{grid-template-columns:minmax(0,1fr) 380px}.left{position:sticky;top:0;align-self:start;min-height:100vh;padding:14px 28px 24px}}
+claude-header{display:flex;flex-wrap:wrap;align-items:center;gap:8px;--claude-color:#fff;--claude-background:rgba(255,255,255,.08);--claude-radius:10px;--claude-height:44px;--claude-font-family:var(--f)}
+.tb{min-height:44px;min-width:44px;padding:0 14px;border-radius:10px;border:1px solid rgba(230,245,200,.3);background:rgba(255,255,255,.08);color:#fff;font-weight:600;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.tb:hover:not(:disabled){background:rgba(255,255,255,.16)}
+.tb:disabled{opacity:.35;cursor:default}
+.tb svg{width:18px;height:18px;flex:none}
+@media (max-width:480px){.tb .lb{display:none}.tb.ic{padding:0}}
+</style>
+<div class="app">
+<div class="left">
+<claude-header>
+<button class="tb ic" id="undo" type="button" disabled aria-label="되돌리기" title="되돌리기 (Ctrl+Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span class="lb">되돌리기</span></button>
+<button class="tb ic" id="redo" type="button" disabled aria-label="다시 하기" title="다시 하기 (Ctrl+Shift+Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg><span class="lb">다시</span></button>
+<button class="tb" id="reset" type="button">처음 배치로</button>
+<button class="tb" id="view" type="button"><span>팀 자리 크게</span></button>
+</claude-header>
+
+<style>
+.board{--vx:0;--vy:0;--vw:800;--vh:690;width:100%;margin-inline:auto;display:flex;flex-direction:column;gap:12px}
+@media (max-width:640px){.board:not([data-view=full]){--vx:268;--vy:22;--vw:500;--vh:664}}
+.board[data-view=team]{--vx:268;--vy:22;--vw:500;--vh:664}
+@media (min-width:1000px){.board{width:min(100%,max(440px,calc((100vh - 300px)*var(--vw)/var(--vh))));width:min(100%,max(440px,calc((100svh - 300px)*var(--vw)/var(--vh))))}}
+.head h1{font:700 clamp(32px,4.4vw,46px)/1.05 var(--ft);letter-spacing:-.02em;margin:6px 0 8px;color:#fff}
+.head p{margin:0;font-size:15px;line-height:1.5;color:rgba(230,245,200,.9);max-width:62ch}
+.head .touch{display:none}
+@media (pointer:coarse){.head .touch{display:inline}}
+#plan{position:relative;width:100%;aspect-ratio:var(--vw)/var(--vh);overflow:hidden;border-radius:14px;background:rgba(0,0,0,.14)}
+#stage{position:absolute;container-type:inline-size;--u:calc(100cqw/800);width:calc(80000%/var(--vw));aspect-ratio:800/690;left:calc(var(--vx)*-100%/var(--vw));top:calc(var(--vy)*-100%/var(--vh))}
+.it{position:absolute;left:calc(var(--x)*100%/800);top:calc(var(--y)*100%/690);width:calc(var(--w)*100%/800);height:calc(var(--h)*100%/690)}
+.room{border:calc(2*var(--u)) solid rgba(230,245,200,.42);border-radius:calc(12*var(--u))}
+.wall{background:rgba(230,245,200,.2);border-radius:calc(3*var(--u))}
+.fx{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:calc(1.5*var(--u)) solid rgba(230,245,200,.42);border-radius:calc(7*var(--u));color:rgba(230,245,200,.9);font-size:calc(13*var(--u));line-height:1.3}
+.fx>*{display:block}
+.fx b{font-size:1.3em;color:#fff}
+.fx.sm{font-size:calc(11.5*var(--u))}
+.fx.table{background:rgba(230,245,200,.1)}
+.fx.door{background:var(--lime);border-color:var(--lime);color:#00463c;font-weight:700}
+.ttl{display:flex;align-items:center;justify-content:center;white-space:nowrap;font:700 calc(25*var(--u))/1 var(--ft);color:#fff}
+.seat{background:rgba(255,255,255,.06);border:calc(1*var(--u)) solid rgba(230,245,200,.2);border-radius:calc(8*var(--u))}
+.code{position:absolute;left:calc(6*var(--u));top:calc(1*var(--u));font:600 calc(10.5*var(--u))/calc(14*var(--u)) var(--f);color:rgba(230,245,200,.72);pointer-events:none;white-space:nowrap}
+.slot,.seat .card{position:absolute;left:calc(4*var(--u));right:calc(4*var(--u));top:calc(15*var(--u));bottom:calc(4*var(--u))}
+.slot{padding:0;border:calc(1.5*var(--u)) dashed rgba(230,245,200,.5);border-radius:calc(6*var(--u));background:none;color:rgba(230,245,200,.85);font-size:calc(13*var(--u))}
+.picking .seat.empty .slot{border-style:solid;background:rgba(230,245,200,.16);animation:glow 1s ease-in-out infinite alternate}
+@keyframes glow{to{background:rgba(230,245,200,.36)}}
+.seat.over .slot{background:var(--lime);color:#00463c;font-weight:700;animation:none}
+.seat.over .card{outline:calc(3*var(--u)) solid var(--lime);outline-offset:calc(2*var(--u))}
+.card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1em;padding:.2em .1em;border:0;border-radius:.4em;background:var(--card);color:#10201b;line-height:1.15;text-align:center;box-shadow:0 .12em .4em rgba(0,0,0,.28);cursor:grab;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.seat .card{font-size:calc(15.5*var(--u))}
+.seat.big .card{font-size:calc(20*var(--u))}
+.card .rk,.card .ex{font-size:.8em;color:#4d5f59}
+.card .nm{font-size:1.2em;font-weight:700;letter-spacing:-.03em;white-space:nowrap}
+.card.long .nm{font-size:.98em;line-height:1.1;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+.card .ex{font-variant-numeric:tabular-nums}
+.card .fr{font-size:.72em;font-weight:700;color:#00463c}
+.card span:empty{display:none}
+.card.mv{background:var(--lime)}
+.card.sel{outline:.2em solid var(--lime);outline-offset:.15em;box-shadow:0 .5em 1.2em rgba(0,0,0,.45)}
+.card.lifted{opacity:.28}
+.ghost{position:fixed!important;left:0!important;top:0!important;right:auto!important;bottom:auto!important;z-index:60;margin:0;pointer-events:none;box-shadow:0 .9em 2em rgba(0,0,0,.42)!important}
+.dragging,.dragging *{cursor:grabbing!important}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(230,245,200,.32)}
+.figs div{padding-top:10px}
+.figs b{display:block;font:700 clamp(26px,4vw,36px)/1.1 var(--ft);color:#fff;font-variant-numeric:tabular-nums}
+.figs span{font-size:13px;color:rgba(230,245,200,.85)}
+.figs .hot b{color:var(--lime)}
+</style>
+<div class="board" id="board">
+<div class="head"><h1>중등교육팀 자리 배치</h1><p>이름 칸을 끌어 빈자리에 놓거나, 눌러서 고른 뒤 옮길 자리를 누르세요. 사람 위에 놓으면 서로 자리가 바뀝니다.<span class="touch"> 휴대폰에서는 칸을 잠깐 누르고 있다가 끌면 됩니다.</span></p></div>
+<div id="plan"><div id="stage">
+<div class="it room" style="--x:20;--y:14;--w:762;--h:650"></div>
+<div class="it fx boss" style="--x:62;--y:62;--w:162;--h:88"><span>중등교육과장</span><b>윤표중</b><span>7200</span></div>
+<div class="it fx sm" style="--x:62;--y:150;--w:92;--h:40"><span>공기청정기</span></div>
+<div class="it fx table" style="--x:96;--y:214;--w:70;--h:216"><span>회의</span><span>테이블</span></div>
+<div class="it wall" style="--x:248;--y:30;--w:14;--h:430"></div>
+<div class="it wall" style="--x:40;--y:514;--w:222;--h:14"></div>
+<div class="it fx" style="--x:40;--y:528;--w:222;--h:52"><span>탕비실</span></div>
+<div class="it fx sm" style="--x:664;--y:28;--w:94;--h:36"><span>공기청정기</span></div>
+<div class="it ttl" style="--x:280;--y:34;--w:304;--h:46">중등교육팀 (<span id="cnt">17</span>명)</div>
+<div class="it wall" style="--x:346;--y:92;--w:14;--h:488"></div>
+<div class="it wall" style="--x:440;--y:268;--w:144;--h:18"></div>
+<div class="it wall" style="--x:505;--y:286;--w:14;--h:294"></div>
+<div class="it wall" style="--x:677;--y:186;--w:14;--h:394"></div>
+<div class="it fx sm" style="--x:496;--y:628;--w:68;--h:30"><span>파쇄기</span></div>
+<div class="it fx sm" style="--x:564;--y:628;--w:70;--h:30"><span>복합기</span></div>
+<div class="it fx door" style="--x:382;--y:640;--w:108;--h:40"><span>출입구</span></div>
+<div class="it seat" data-seat="A1" style="--x:280;--y:92;--w:66;--h:122"><i class="code">A-1</i><button class="slot" type="button">빈자리</button></div>
+<div class="it seat" data-seat="A2" style="--x:360;--y:92;--w:66;--h:122"><i class="code">A-2</i><button class="slot" type="button">빈자리</button></div>
+<div class="it seat" data-seat="A3" style="--x:280;--y:214;--w:66;--h:122"><i class="code">A-3</i><button class="slot" type="button">빈자리</button></div>
+<div class="it seat" data-seat="A4" style="--x:360;--y:214;--w:66;--h:122"><i class="code">A-4</i><button class="slot" type="button">빈자리</button></div>
+<div class="it seat" data-seat="A5" style="--x:280;--y:336;--w:66;--h:122"><i class="code">A-5</i><button class="slot" type="button">빈자리</button></div>
+<div class="it seat" data-seat="A6" style="--x:360;--y:336;--w:66;--h:122"><i class="code">A-6</i><button class="slot" type="button">빈자리</button></div>
+<div class="it seat" data-seat="A7" style="--x:280;--y:458;--w:66;--h:122"><i class="code">A-7</i><button class="slot" type="button">빈자리</button></div>
+<div class="it seat" data-seat="A8" style="--x:360;--y:458;--w:66;--h:122"><i class="code">A-8</i><button class="slot" type="button">빈자리</button></div>
+<div class="it seat big" data-seat="B0" style="--x:440;--y:92;--w:144;--h:176"><i class="code">팀장석</i><button class="slot" type="button">빈자리</button></div>
+<div class="it seat" data-seat="B1" style="--x:440;--y:286;--w:65;--h:147"><i class="code">B-1</i><button class="slot" type="button">빈자리</button></div>
+<div class="it seat" data-seat="B2" style="--x:519;--y:286;--w:65;--h:147"><i class="code">B-2</i><button class="slot" type="button">빈자리</button></div>
+<div class="it seat" data-seat="B3" style="--x:440;--y:433;--w:65;--h:147"><i class="code">B-3</i><button class="slot" type="button">빈자리</button></div>
+<div class="it seat" data-seat="B4" style="--x:519;--y:433;--w:65;--h:147"><i class="code">B-4</i><button class="slot" type="button">빈자리</button></div>
+<div class="it seat" data-seat="C1" style="--x:612;--y:186;--w:65;--h:131"><i class="code">C-1</i><button class="slot" type="button">빈자리</button></div>
+<div class="it seat" data-seat="C2" style="--x:691;--y:186;--w:65;--h:131"><i class="code">C-2</i><button class="slot" type="button">빈자리</button></div>
+<div class="it seat" data-seat="C3" style="--x:612;--y:317;--w:65;--h:131"><i class="code">C-3</i><button class="slot" type="button">빈자리</button></div>
+<div class="it seat" data-seat="C4" style="--x:691;--y:317;--w:65;--h:131"><i class="code">C-4</i><button class="slot" type="button">빈자리</button></div>
+<div class="it seat" data-seat="C5" style="--x:612;--y:448;--w:65;--h:132"><i class="code">C-5</i><button class="slot" type="button">빈자리</button></div>
+<div class="it seat" data-seat="C6" style="--x:691;--y:448;--w:65;--h:132"><i class="code">C-6</i><button class="slot" type="button">빈자리</button></div>
+</div></div>
+<div class="figs"><div><b id="f-ppl">17</b><span>팀원</span></div><div><b id="f-seat">19</b><span>자리</span></div><div><b id="f-empty">2</b><span>빈자리</span></div><div id="fm"><b id="f-moved">0</b><span>옮긴 사람</span></div></div>
+</div>
+</div>
+
+<style>
+.side{background:var(--bg);color:var(--ink);padding:6px 20px 140px}
+.sec{padding:22px 0;border-bottom:1px solid var(--rule)}
+.sec:last-child{border-bottom:0}
+.sh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sh h2{margin:0;font:700 22px/1.2 var(--ft);letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.cnt{min-width:28px;height:28px;padding:0 8px;border-radius:99px;background:var(--pri);color:#fff;font:700 15px/28px var(--f);text-align:center}
+.note{margin:6px 0 12px;color:var(--mute);font-size:14px;line-height:1.5}
+.btn{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--rule);background:none;color:var(--ink);font-weight:600;font-size:15px}
+.btn:hover{border-color:var(--mute)}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn.warn{color:var(--coral);border-color:var(--coral)}
+.bench{display:flex;flex-wrap:wrap;align-content:flex-start;gap:10px;min-height:124px;padding:12px;border:2px dashed var(--rule);border-radius:14px}
+.bench .card{position:relative;width:92px;min-height:96px;font-size:15px;border:1px solid var(--rule);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.bench .card.sel{outline-color:var(--pri)}
+.picking .bench,.bench.over{border-color:var(--pri)}
+.bench.over{background:color-mix(in srgb,var(--pri) 9%,transparent)}
+.bench:empty::before{content:"비어 있어요. 잠시 자리에서 뺄 사람을 여기로 끌어 놓으세요.";align-self:center;padding:4px;color:var(--mute);font-size:14px}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{border-top:1px solid var(--rule)}
+.rows .nil{padding:12px 0;color:var(--mute);font-size:15px}
+.row{width:100%;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 2px;border:0;background:none;text-align:left}
+.row small{color:var(--mute);font-size:13px}
+.row:disabled{cursor:default}
+.mvv{display:flex;align-items:center;gap:6px;white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+.mvv i{font-style:normal;color:var(--mute)}
+.plans li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 0}
+.pi{display:flex;flex-direction:column;flex:1 1 160px}
+.pi span{font-size:13px;color:var(--mute)}
+.pa{display:flex;gap:6px}
+.saveform{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
+.saveform input{flex:1 1 180px;min-height:44px;padding:0 12px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);font-size:16px}
+</style>
+<aside class="side">
+<section class="sec" id="benchsec">
+<div class="sh"><h2>대기석</h2><button class="btn" id="add" type="button">사람 추가</button></div>
+<p class="note">자리에서 잠시 빼 둔 사람과 새로 올 사람이 여기 머뭅니다. 여기서 끌어 빈자리에 놓으세요.</p>
+<div id="bench" class="bench"></div>
+</section>
+<section class="sec">
+<div class="sh"><h2>바뀐 자리 <span id="chn" class="cnt">0</span></h2><button class="btn" id="copy" type="button">글로 복사</button></div>
+<p class="note">처음 배치와 비교합니다. 줄을 누르면 배치도에서 그 사람을 골라 줍니다.</p>
+<ol id="changes" class="rows"></ol>
+</section>
+<section class="sec">
+<div class="sh"><h2>배치안</h2><button class="btn" id="png" type="button">그림으로 저장</button></div>
+<form id="saveform" class="saveform"><input id="planname" type="text" maxlength="40" autocomplete="off" placeholder="이름 (예: 1안 주무관 모아 앉기)" aria-label="배치안 이름"><button class="btn pri" type="submit">지금 배치 저장</button></form>
+<ul id="plans" class="rows plans"></ul>
+<p id="planst" class="note"></p>
+</section>
+</aside>
+</div>
+
+<style>
+#selbar{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:40;max-width:640px;margin-inline:auto;display:flex;align-items:center;gap:8px;padding:10px 10px 10px 16px;border-radius:16px;background:var(--lime);color:#10201b;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+@media (min-width:1000px){#selbar{right:404px}}
+#selbar .who{flex:1;line-height:1.3}
+#selbar .who b{font-size:17px}
+#selbar .who span{font-size:14px;color:#3d514b}
+#selbar small{display:block;font-size:13px;color:#2c4640}
+#selbar .acts{display:flex;gap:6px}
+#selbar button{min-height:44px;padding:0 11px;border-radius:10px;border:1px solid rgba(0,70,60,.3);background:#fff;color:#00463c;font-weight:700;font-size:15px}
+#toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));z-index:70;transform:translate(-50%,10px);max-width:calc(100vw - 32px);padding:10px 16px;border-radius:12px;background:#10201b;color:#fff;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.picking #toast{bottom:96px}
+.modal{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.45)}
+.sheet{width:min(100%,420px);max-height:calc(100vh - 32px);overflow:auto;padding:20px;border-radius:16px;background:var(--bg);color:var(--ink);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.sheet h3{margin:0 0 8px;font:700 22px/1.2 var(--ft)}
+.sheet label{display:block;margin:12px 0 4px;font-size:14px;font-weight:600}
+.sheet input[type=text],.sheet textarea{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);font-size:16px}
+.sheet textarea{font-size:14px;line-height:1.5}
+.err{margin:8px 0 0;color:var(--coral);font-size:14px}
+.mact{display:flex;align-items:center;gap:8px;margin-top:18px}
+.mact span{flex:1}
+</style>
+<div id="selbar" hidden>
+<div class="who"><b id="selwho"></b> <span id="selrk"></span><small id="selwhere"></small></div>
+<div class="acts"><button type="button" id="tobench">대기석</button><button type="button" id="edit">수정</button><button type="button" id="unsel">취소</button></div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="modal" class="modal" hidden>
+<form id="pform" class="sheet" novalidate>
+<h3 id="mtitle">정보 수정</h3>
+<label for="f-name">이름</label><input id="f-name" type="text" maxlength="20" autocomplete="off">
+<label for="f-rank">직급</label><input id="f-rank" type="text" maxlength="20" list="ranks" autocomplete="off">
+<datalist id="ranks"><option value="장학관"><option value="장학사"><option value="교육연구관"><option value="교육연구사"><option value="교사"><option value="주무관"></datalist>
+<label for="f-ext">내선번호</label><input id="f-ext" type="text" inputmode="numeric" maxlength="12" autocomplete="off">
+<p id="f-err" class="err" hidden>이름을 적어 주세요.</p>
+<div class="mact"><button type="button" class="btn warn" id="f-del">명단에서 빼기</button><span></span><button type="button" class="btn" id="f-cancel">취소</button><button type="submit" class="btn pri">저장</button></div>
+</form>
+</div>
+<div id="tmodal" class="modal" hidden>
+<div class="sheet"><h3>배치 내용</h3><p class="note">복사가 막혀 있어 글을 여기 띄웠어요. 길게 눌러 전체 선택 후 복사하세요.</p><textarea id="ttext" rows="12" readonly aria-label="배치 내용"></textarea><div class="mact"><span></span><button type="button" class="btn pri" id="tclose">닫기</button></div></div>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const stage = $('stage'), board = $('board'), benchEl = $('bench');
+const RM = matchMedia('(prefers-reduced-motion: reduce)'), NARROW = matchMedia('(max-width: 640px)');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
+const clone = o => JSON.parse(JSON.stringify(o));
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const KEY = 'jdt-seat-draft-pub-v1', PKEY = 'jdt-seat-plans-pub-v1';
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const pad = n => String(n).padStart(2, '0');
+const dot = () => { const d = new Date(); return `${d.getFullYear()}. ${d.getMonth() + 1}. ${d.getDate()}.`; };
+const ymd = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+const fmt = ms => { if (!ms) return ''; const d = new Date(ms); return `${d.getMonth() + 1}. ${d.getDate()}. ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+
+const seatEls = {}, SEAT_IDS = [], CODE = {};
+for (const el of stage.querySelectorAll('.seat')) { const id = el.dataset.seat; seatEls[id] = el; SEAT_IDS.push(id); CODE[id] = el.querySelector('.code').textContent; }
+
+// 처음 배치 (id, 직급, 이름, 내선, 자리) — '졸업 유예'는 이름이 정해지기 전인 팀원
+const ORIG_LIST = [
+  ['p01', '장학사', '김서영', '7225', 'A1'], ['p02', '장학사', '박진근', '7222', 'A2'],
+  ['p03', '장학사', '이송정', '7213', 'A3'], ['p04', '장학사', '박지은', '7214', 'A4'],
+  ['p05', '교사', '박수윤', '7218', 'A5'], ['p06', '교사', '이예지', '7216', 'A6'],
+  ['p07', '주무관', '정휘란', '7219', 'A7'], ['p08', '주무관', '조효기', '7217', 'A8'],
+  ['p09', '장학관', '김기매', '7210', 'B0'],
+  ['p10', '장학사', '임은지', '7212', 'B1'], ['p11', '장학사', '박소희', '7221', 'B2'],
+  ['p12', '장학사', '김시형', '7211', 'B3'], ['p13', '주무관', '손수지', '7224', 'B4'],
+  ['p14', '장학사', '이상규', '7220', 'C1'], ['p15', '장학사', '김은혜', '7215', 'C2'],
+  ['m01', '', '졸업 유예', '', 'C3'], ['p16', '주무관', '태미란', '7223', 'C4']
+];
+const ORIG = {people: {}, seats: {}, bench: []}, ORIG_SEAT = {};
+for (const [id, rank, name, ext, seat] of ORIG_LIST) { ORIG.people[id] = {rank, name, ext}; ORIG.seats[seat] = id; ORIG_SEAT[id] = seat; }
+
+function normalize(raw) {
+  const out = {people: {}, seats: {}, bench: []}, used = new Set();
+  const str = (v, n) => typeof v === 'string' ? v.slice(0, n) : '';
+  const ppl = raw && raw.people && typeof raw.people === 'object' ? raw.people : {};
+  for (const id of Object.keys(ppl).slice(0, 120)) {
+    const p = ppl[id];
+    if (!/^[\w-]{1,40}$/.test(id) || !p || typeof p !== 'object') continue;
+    out.people[id] = {rank: str(p.rank, 20), name: str(p.name, 20) || '이름 없음', ext: str(p.ext, 12)};
+  }
+  const seats = raw && raw.seats && typeof raw.seats === 'object' ? raw.seats : {};
+  for (const sid of SEAT_IDS) {
+    const pid = seats[sid];
+    if (typeof pid === 'string' && out.people[pid] && !used.has(pid)) { used.add(pid); out.seats[sid] = pid; } else out.seats[sid] = null;
+  }
+  for (const pid of Array.isArray(raw && raw.bench) ? raw.bench : []) if (typeof pid === 'string' && out.people[pid] && !used.has(pid)) { used.add(pid); out.bench.push(pid); }
+  for (const pid in out.people) if (!used.has(pid)) out.bench.push(pid);
+  return out;
+}
+function locOf(s, pid) { for (const id of SEAT_IDS) if (s.seats[id] === pid) return {t: 'seat', id}; const i = s.bench.indexOf(pid); return i >= 0 ? {t: 'bench', i} : null; }
+const seatOf = (s, pid) => { const l = locOf(s, pid); return l && l.t === 'seat' ? l.id : null; };
+const teamCount = s => Object.keys(s.people).length;
+function movedCount(s) { let n = 0; for (const pid in s.people) if (ORIG_SEAT[pid] && ORIG_SEAT[pid] !== seatOf(s, pid)) n++; return n; }
+function changeRows(s) {
+  const rows = [], ids = ORIG_LIST.map(r => r[0]).concat(Object.keys(s.people).filter(id => !ORIG_SEAT[id]));
+  for (const pid of ids) {
+    const here = s.people[pid], p = here || ORIG.people[pid], o = ORIG_SEAT[pid], now = here ? seatOf(s, pid) : null;
+    if (o && here && now === o) continue;
+    rows.push({pid, name: p.name, rank: p.rank, from: o ? CODE[o] : '새로 추가', to: !here ? '명단에서 뺌' : now ? CODE[now] : '대기석', gone: !here});
+  }
+  return rows;
+}
+
+let state = normalize(ORIG), past = [], future = [], sel = null, drag = null, suppress = false;
+const cardEls = new Map();
+
+function cardFor(pid) {
+  let el = cardEls.get(pid);
+  if (!el) {
+    el = document.createElement('button'); el.type = 'button'; el.className = 'card'; el.dataset.pid = pid;
+    for (const c of ['rk', 'nm', 'ex', 'fr']) { const s = document.createElement('span'); s.className = c; el.appendChild(s); }
+    cardEls.set(pid, el);
+  }
+  return el;
+}
+function fill(el, pid) {
+  const p = state.people[pid], [rk, nm, ex, fr] = el.children, o = ORIG_SEAT[pid], now = seatOf(state, pid);
+  rk.textContent = p.rank;
+  nm.textContent = p.name;
+  ex.textContent = p.ext;
+  fr.textContent = !o ? '새로' : o !== now ? CODE[o] + '에서' : '';
+  el.classList.toggle('mv', !o || o !== now);
+  el.classList.toggle('long', [...p.name].length >= 4);
+  el.classList.toggle('sel', sel === pid);
+  el.setAttribute('aria-label', `${[p.rank, p.name].filter(Boolean).join(' ')}, ${now ? CODE[now] + ' 자리' : '대기석'}${o && o !== now ? ', 원래 ' + CODE[o] : ''}`);
+}
+function render() {
+  for (const id of SEAT_IDS) {
+    const se = seatEls[id], pid = state.seats[id];
+    se.classList.toggle('full', !!pid); se.classList.toggle('empty', !pid);
+    se.querySelector('.slot').hidden = !!pid;
+    if (pid) { const c = cardFor(pid); if (c.parentNode !== se) se.appendChild(c); }
+  }
+  state.bench.forEach((pid, i) => { const c = cardFor(pid); if (benchEl.children[i] !== c) benchEl.insertBefore(c, benchEl.children[i] || null); });
+  for (const [pid, el] of cardEls) { if (!state.people[pid]) { el.remove(); cardEls.delete(pid); } else fill(el, pid); }
+  const n = teamCount(state), mv = movedCount(state);
+  $('cnt').textContent = n; $('f-ppl').textContent = n; $('f-seat').textContent = SEAT_IDS.length;
+  $('f-empty').textContent = SEAT_IDS.filter(id => !state.seats[id]).length; $('f-moved').textContent = mv;
+  $('fm').classList.toggle('hot', mv > 0);
+  $('undo').disabled = !past.length; $('redo').disabled = !future.length;
+  renderChanges();
+}
+function renderChanges() {
+  const rows = changeRows(state), ol = $('changes');
+  $('chn').textContent = rows.length; ol.textContent = '';
+  if (!rows.length) { const li = document.createElement('li'); li.className = 'nil'; li.textContent = '아직 바뀐 자리가 없어요.'; ol.appendChild(li); return; }
+  for (const r of rows) {
+    const li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button'; b.className = 'row'; b.dataset.pid = r.pid; b.disabled = r.gone;
+    b.innerHTML = '<span><b></b> <small></small></span><span class="mvv"><span></span><i>→</i><span></span></span>';
+    b.querySelector('b').textContent = r.name; b.querySelector('small').textContent = r.rank;
+    const sp = b.querySelectorAll('.mvv span'); sp[0].textContent = r.from; sp[1].textContent = r.to;
+    li.appendChild(b); ol.appendChild(li);
+  }
+}
+
+let tt = 0;
+function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2600); }
+
+function select(pid) {
+  const p = state.people[pid], l = locOf(state, pid);
+  if (!p || !l) return;
+  sel = pid; document.body.classList.add('picking');
+  for (const [id, el] of cardEls) el.classList.toggle('sel', id === pid);
+  $('selwho').textContent = p.name;
+  $('selrk').textContent = p.rank;
+  $('selwhere').textContent = `${l.t === 'seat' ? CODE[l.id] : '대기석'}에서 옮길 곳을 누르세요`;
+  $('tobench').hidden = l.t !== 'seat';
+  $('selbar').hidden = false;
+}
+function clearSel() { sel = null; document.body.classList.remove('picking'); for (const el of cardEls.values()) el.classList.remove('sel'); $('selbar').hidden = true; }
+
+const zoneOf = el => el.parentNode === benchEl ? 'b' : 's';
+function rects() { const m = new Map(); for (const [pid, el] of cardEls) if (el.isConnected) m.set(pid, {r: el.getBoundingClientRect(), z: zoneOf(el)}); return m; }
+function animate(before, ov) {
+  if (RM.matches) return;
+  for (const [pid, el] of cardEls) {
+    if (!el.animate || !el.isConnected) continue;
+    const own = ov && ov.pid === pid, b = own ? {r: ov.r, z: zoneOf(el)} : before.get(pid);
+    if (!b || b.z !== zoneOf(el)) { el.animate([{opacity: .15, transform: 'scale(.86)'}, {opacity: 1, transform: 'none'}], {duration: 260, easing: 'ease-out'}); continue; }
+    const a = el.getBoundingClientRect(), dx = b.r.left - a.left, dy = b.r.top - a.top;
+    if (Math.abs(dx) < 1 && Math.abs(dy) < 1) continue;
+    const sx = a.width ? b.r.width / a.width : 1, sy = a.height ? b.r.height / a.height : 1;
+    el.style.zIndex = 5;
+    const an = el.animate([{transformOrigin: '0 0', transform: `translate(${dx}px,${dy}px) scale(${sx},${sy})`}, {transformOrigin: '0 0', transform: 'none'}], {duration: 340, easing: 'cubic-bezier(.2,.8,.2,1)'});
+    an.onfinish = an.oncancel = () => { el.style.zIndex = ''; };
+  }
+}
+const saveDraft = () => store.set(KEY, {s: state, at: Date.now()});
+function commit(next, msg, ov) {
+  const before = rects();
+  past.push(JSON.stringify(state)); if (past.length > 200) past.shift(); future = [];
+  state = next; clearSel(); render(); animate(before, ov); saveDraft();
+  if (msg) toast(msg);
+}
+function undo() { if (!past.length) return; const before = rects(); future.push(JSON.stringify(state)); state = JSON.parse(past.pop()); clearSel(); render(); animate(before); saveDraft(); }
+function redo() { if (!future.length) return; const before = rects(); past.push(JSON.stringify(state)); state = JSON.parse(future.pop()); clearSel(); render(); animate(before); saveDraft(); }
+
+function moveTo(pid, target, ov) {
+  const s = clone(state), from = locOf(s, pid);
+  if (!from) return;
+  const nm = s.people[pid].name;
+  let msg = '';
+  if (target.t === 'seat') {
+    const q = s.seats[target.id];
+    if (from.t === 'seat' && from.id === target.id) return clearSel();
+    if (q) { if (from.t === 'seat') s.seats[from.id] = q; else s.bench[from.i] = q; msg = `${nm} ↔ ${s.people[q].name} 자리를 바꿨어요`; }
+    else if (from.t === 'seat') s.seats[from.id] = null; else s.bench.splice(from.i, 1);
+    s.seats[target.id] = pid;
+  } else if (target.t === 'bench') {
+    if (from.t !== 'seat') return clearSel();
+    s.seats[from.id] = null; s.bench.push(pid); msg = `${nm}님을 대기석에 두었어요`;
+  } else if (target.t === 'benchSwap') {
+    const qi = s.bench.indexOf(target.pid);
+    if (from.t !== 'seat' || qi < 0) return;
+    s.bench[qi] = pid; s.seats[from.id] = target.pid; msg = `${nm} ↔ ${s.people[target.pid].name} 자리를 바꿨어요`;
+  }
+  commit(s, msg, ov);
+}
+function tapCard(pid) {
+  if (!sel) return select(pid);
+  if (sel === pid) return clearSel();
+  const a = locOf(state, sel), b = locOf(state, pid);
+  if (!a || !b) return clearSel();
+  if (a.t === 'bench' && b.t === 'bench') return select(pid);
+  if (b.t === 'seat') return moveTo(sel, {t: 'seat', id: b.id});
+  moveTo(sel, {t: 'benchSwap', pid});
+}
+
+// 끌어서 옮기기: 마우스는 바로, 손가락은 잠깐 누른 뒤
+function onDown(e) {
+  const card = e.target.closest('.card');
+  if (!card || e.button > 0 || !$('modal').hidden) return;
+  drag = {pid: card.dataset.pid, el: card, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, id: e.pointerId, mouse: e.pointerType === 'mouse', on: false, timer: 0};
+  if (!drag.mouse) drag.timer = setTimeout(() => { if (drag && !drag.on) begin(); }, 230);
+}
+function begin() {
+  const r = drag.el.getBoundingClientRect();
+  clearSel();
+  drag.on = true; drag.dx = drag.x0 - r.left; drag.dy = drag.y0 - r.top;
+  const g = drag.el.cloneNode(true);
+  g.classList.add('ghost'); g.classList.remove('sel', 'lifted'); g.setAttribute('aria-hidden', 'true'); g.tabIndex = -1;
+  g.style.width = r.width + 'px'; g.style.height = r.height + 'px'; g.style.fontSize = getComputedStyle(drag.el).fontSize;
+  g.style.transformOrigin = `${drag.dx}px ${drag.dy}px`;
+  document.body.appendChild(g); drag.g = g;
+  drag.el.classList.add('lifted'); document.body.classList.add('dragging', 'picking');
+  if (!drag.mouse) { try { navigator.vibrate && navigator.vibrate(8); } catch (e) {} }
+  try { drag.el.setPointerCapture(drag.id); } catch (e) {}
+  place(); hover(); tick();
+}
+function place() { drag.g.style.transform = `translate(${drag.x - drag.dx}px,${drag.y - drag.dy}px) scale(1.06)`; }
+function targetAt(x, y) {
+  const el = document.elementFromPoint(x, y);
+  if (!el) return null;
+  const seat = el.closest('.seat');
+  if (seat && stage.contains(seat)) return state.seats[seat.dataset.seat] === drag.pid ? null : {t: 'seat', id: seat.dataset.seat, el: seat};
+  if (el.closest('#benchsec')) return state.bench.includes(drag.pid) ? null : {t: 'bench', el: benchEl};
+  return null;
+}
+function hover() {
+  const t = targetAt(drag.x, drag.y), el = t ? t.el : null;
+  if (drag.over !== el) { if (drag.over) drag.over.classList.remove('over'); if (el) el.classList.add('over'); drag.over = el; }
+  drag.t = t;
+}
+function tick() {
+  if (!drag || !drag.on) return;
+  const H = innerHeight, m = 56;
+  const v = drag.y < m ? -Math.ceil((m - drag.y) / 4) : drag.y > H - m ? Math.ceil((drag.y - H + m) / 4) : 0;
+  if (v) { scrollBy(0, v); hover(); }
+  drag.raf = requestAnimationFrame(tick);
+}
+function end() {
+  cancelAnimationFrame(drag.raf);
+  if (drag.over) drag.over.classList.remove('over');
+  if (drag.g) drag.g.remove();
+  drag.el.classList.remove('lifted');
+  document.body.classList.remove('dragging', 'picking');
+  try { drag.el.releasePointerCapture(drag.id); } catch (e) {}
+}
+function drop() {
+  const t = drag.t, pid = drag.pid, gr = drag.g.getBoundingClientRect(), dist = Math.hypot(drag.x - drag.x0, drag.y - drag.y0);
+  end();
+  if (!t) {
+    if (dist >= 12) { suppress = true; setTimeout(() => { suppress = false; }, 150); animate(new Map(), {pid, r: gr}); }
+    return;
+  }
+  suppress = true; setTimeout(() => { suppress = false; }, 150);
+  moveTo(pid, t.t === 'seat' ? {t: 'seat', id: t.id} : {t: 'bench'}, {pid, r: gr});
+}
+stage.addEventListener('pointerdown', onDown);
+benchEl.addEventListener('pointerdown', onDown);
+addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  drag.x = e.clientX; drag.y = e.clientY;
+  if (!drag.on) {
+    const d = Math.hypot(drag.x - drag.x0, drag.y - drag.y0);
+    if (drag.mouse && d > 6) begin();
+    else if (!drag.mouse && d > 10) { clearTimeout(drag.timer); drag = null; }
+    return;
+  }
+  e.preventDefault(); place(); hover();
+}, {passive: false});
+addEventListener('pointerup', e => { if (!drag || e.pointerId !== drag.id) return; clearTimeout(drag.timer); if (drag.on) drop(); drag = null; });
+addEventListener('pointercancel', e => { if (!drag || e.pointerId !== drag.id) return; clearTimeout(drag.timer); if (drag.on) end(); drag = null; });
+document.addEventListener('touchmove', e => { if (drag && drag.on) e.preventDefault(); }, {passive: false});
+addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('.card')) e.preventDefault(); });
+
+// 눌러서 옮기기
+document.addEventListener('click', e => { if (suppress) { suppress = false; e.stopPropagation(); e.preventDefault(); } }, true);
+stage.addEventListener('click', e => {
+  const card = e.target.closest('.card'), seat = e.target.closest('.seat');
+  if (card) return tapCard(card.dataset.pid);
+  if (seat && sel) return moveTo(sel, {t: 'seat', id: seat.dataset.seat});
+  if (seat && seat.classList.contains('empty')) return toast('먼저 옮길 사람 칸을 누르세요');
+  if (sel) clearSel();
+});
+stage.addEventListener('dblclick', e => { const c = e.target.closest('.card'); if (c) openEdit(c.dataset.pid); });
+$('benchsec').addEventListener('click', e => {
+  const card = e.target.closest('.card');
+  if (card) return tapCard(card.dataset.pid);
+  if (sel && e.target.closest('#bench')) moveTo(sel, {t: 'bench'});
+});
+$('tobench').onclick = () => { if (sel) moveTo(sel, {t: 'bench'}); };
+$('edit').onclick = () => { if (sel) openEdit(sel); };
+$('unsel').onclick = clearSel;
+$('undo').onclick = undo;
+$('redo').onclick = redo;
+$('reset').onclick = () => {
+  if (JSON.stringify(state) === JSON.stringify(normalize(ORIG))) return toast('이미 처음 배치 그대로예요');
+  commit(normalize(ORIG), '처음 배치로 돌렸어요. 되돌리기로 취소할 수 있어요.');
+};
+$('changes').addEventListener('click', e => {
+  const b = e.target.closest('.row');
+  if (!b || b.disabled) return;
+  const el = cardEls.get(b.dataset.pid);
+  if (!el) return;
+  select(b.dataset.pid);
+  el.scrollIntoView({block: 'center', behavior: RM.matches ? 'auto' : 'smooth'});
+  if (!RM.matches && el.animate) el.animate([{transform: 'scale(1)'}, {transform: 'scale(1.15)'}, {transform: 'scale(1)'}], {duration: 520, iterations: 2});
+});
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') { if (!$('modal').hidden) closeEdit(); else if (!$('tmodal').hidden) $('tmodal').hidden = true; else if (sel) clearSel(); return; }
+  if (/^(input|textarea)$/i.test(e.target.tagName || '') || !$('modal').hidden) return;
+  const k = (e.key || '').toLowerCase();
+  if ((e.ctrlKey || e.metaKey) && k === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); }
+  else if ((e.ctrlKey || e.metaKey) && k === 'y') { e.preventDefault(); redo(); }
+});
+
+// 사람 추가·수정
+let editing = null;
+function openEdit(pid) {
+  const p = pid ? state.people[pid] : {rank: '', name: '', ext: ''};
+  if (!p) return;
+  editing = pid || 'new';
+  $('mtitle').textContent = pid ? '정보 수정' : '사람 추가';
+  $('f-name').value = p.name; $('f-rank').value = p.rank; $('f-ext').value = p.ext;
+  $('f-del').hidden = !pid; $('f-err').hidden = true; $('modal').hidden = false;
+  setTimeout(() => $('f-name').focus(), 30);
+}
+function closeEdit() { $('modal').hidden = true; editing = null; }
+$('add').onclick = () => openEdit(null);
+$('f-cancel').onclick = closeEdit;
+$('modal').addEventListener('click', e => { if (e.target === $('modal')) closeEdit(); });
+$('pform').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('f-name').value.trim();
+  if (!name) { $('f-err').hidden = false; $('f-name').focus(); return; }
+  const s = clone(state), p = {name: name.slice(0, 20), rank: $('f-rank').value.trim().slice(0, 20), ext: $('f-ext').value.trim().slice(0, 12)};
+  const isNew = editing === 'new', id = isNew ? 'n' + newId() : editing;
+  if (!isNew && !s.people[id]) return closeEdit();
+  s.people[id] = p;
+  if (isNew) s.bench.push(id);
+  closeEdit();
+  commit(s, isNew ? `${p.name}님을 대기석에 넣었어요. 빈자리로 옮겨 주세요.` : '정보를 고쳤어요');
+});
+$('f-del').onclick = () => {
+  const pid = editing, s = clone(state), l = pid && locOf(s, pid);
+  if (!l) return closeEdit();
+  if (l.t === 'seat') s.seats[l.id] = null; else s.bench.splice(l.i, 1);
+  const nm = s.people[pid].name;
+  delete s.people[pid];
+  closeEdit();
+  commit(s, `${nm}을(를) 명단에서 뺐어요. 되돌리기로 살릴 수 있어요.`);
+};
+
+// 글로 복사
+function summary() {
+  const L = [`중등교육팀 자리 배치 (${dot()})`], names = {A: 'A 구역', B: 'B 구역', C: 'C 구역'};
+  let g = '';
+  for (const id of SEAT_IDS) {
+    if (id[0] !== g) { g = id[0]; L.push('', `[${names[g]}]`); }
+    const pid = state.seats[id], p = pid && state.people[pid];
+    L.push(`${CODE[id]}  ${p ? [p.rank, p.name, p.ext].filter(Boolean).join(' ') : '빈자리'}`);
+  }
+  L.push('', `[대기석] ${state.bench.length ? state.bench.map(pid => state.people[pid].name).join(', ') : '없음'}`);
+  const rows = changeRows(state);
+  L.push('', rows.length ? '[바뀐 자리]' : '[바뀐 자리] 없음');
+  for (const r of rows) L.push(`- ${r.name}${r.rank ? ' ' + r.rank : ''}: ${r.from} → ${r.to}`);
+  return L.join('\n');
+}
+function showText(t) { $('ttext').value = t; $('tmodal').hidden = false; setTimeout(() => { $('ttext').focus(); $('ttext').select(); }, 30); }
+$('tclose').onclick = () => { $('tmodal').hidden = true; };
+$('tmodal').addEventListener('click', e => { if (e.target === $('tmodal')) $('tmodal').hidden = true; });
+$('copy').onclick = async () => {
+  const t = summary();
+  try { await navigator.clipboard.writeText(t); toast('배치 내용을 글로 복사했어요'); } catch (e) { showText(t); }
+};
+
+// 그림 파일 (배치도 + 바뀐 자리)
+function svgDoc() {
+  const rows = changeRows(state), W = 800, base = 700, lh = 20;
+  const H = base + (rows.length ? 54 + Math.ceil(rows.length / 2) * lh : 0);
+  const T = (x, y, t, fs, fw, fill, a) => `<text x="${x}" y="${y}" font-size="${fs}" font-weight="${fw}" fill="${fill}" text-anchor="${a || 'middle'}">${esc(t)}</text>`;
+  const R = (x, y, w, h, r, fill, stroke, sw, dash) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}"${stroke ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}${dash ? ' stroke-dasharray="4 3"' : ''}/>`;
+  let o = `<svg xmlns="http://www.w3.org/2000/svg" width="${W * 2}" height="${H * 2}" viewBox="0 0 ${W} ${H}" font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, Noto Sans CJK KR, sans-serif">` + R(0, 0, W, H, 0, '#ffffff');
+  for (const el of stage.querySelectorAll('.it')) {
+    const [x, y, w, h] = ['x', 'y', 'w', 'h'].map(k => parseFloat(el.style.getPropertyValue('--' + k)) || 0), c = el.classList;
+    if (c.contains('room')) o += R(x, y, w, h, 12, 'none', '#00463c', 2);
+    else if (c.contains('wall')) o += R(x, y, w, h, 3, '#cbdad4');
+    else if (c.contains('ttl')) o += T(x + w / 2, y + h / 2 + 9, `중등교육팀 (${teamCount(state)}명)`, 25, 700, '#00463c');
+    else if (c.contains('fx')) {
+      const ls = [...el.children].map(s => s.textContent.trim()).filter(Boolean), fs = c.contains('sm') ? 11.5 : 13;
+      o += R(x, y, w, h, 7, c.contains('door') ? '#e6f5c8' : c.contains('table') ? '#f2f7ee' : '#ffffff', '#00463c', 1.2);
+      ls.forEach((t, i) => { o += T(x + w / 2, y + h / 2 + (i - (ls.length - 1) / 2) * fs * 1.4 + fs * .36, t, fs, c.contains('door') || (c.contains('boss') && i === 1) ? 700 : 400, '#24433b'); });
+    } else if (c.contains('seat')) {
+      const id = el.dataset.seat, pid = state.seats[id], p = pid && state.people[pid];
+      const cx = x + 4, cy = y + 15, cw = w - 8, ch = h - 19;
+      o += R(x + .5, y + .5, w - 1, h - 1, 8, '#f3f7f5', '#bdd0c8', 1) + T(x + 6, y + 11.5, CODE[id], 10.5, 600, '#5f7a71', 'start');
+      if (!p) { o += R(cx, cy, cw, ch, 6, 'none', '#9bb5ac', 1.2, 1) + T(cx + cw / 2, cy + ch / 2 + 4.5, '빈자리', 13, 400, '#7d958c'); continue; }
+      const o0 = ORIG_SEAT[pid], mv = o0 !== id, f = c.contains('big') ? 20 : 15.5;
+      o += R(cx, cy, cw, ch, 6, mv ? '#e6f5c8' : '#ffffff', '#00463c', 1.3);
+      const long = [...p.name].length >= 4, parts = long && /\s/.test(p.name.trim()) ? p.name.trim().split(/\s+/).slice(0, 2) : [p.name];
+      const nfs = f * (parts.length > 1 ? 1.05 : long ? .9 : 1.2);
+      const ls = [[p.rank, f * .8, 400, '#4d5f59'], ...parts.map(t => [t, nfs, 700, '#10201b']), [p.ext, f * .8, 400, '#4d5f59'], [!o0 ? '새로' : o0 !== id ? CODE[o0] + '에서' : '', f * .72, 700, '#00463c']].filter(l => l[0]);
+      let yy = cy + ch / 2 - ls.reduce((a, l) => a + l[1] * 1.22, 0) / 2;
+      for (const [t, fs, fw, col] of ls) { yy += fs * 1.22; o += T(cx + cw / 2, yy - fs * .26, t, fs, fw, col); }
+    }
+  }
+  o += T(32, 42, `자리 배치 · ${dot()}`, 13, 700, '#00463c', 'start');
+  if (rows.length) {
+    o += `<line x1="24" y1="${base}" x2="${W - 24}" y2="${base}" stroke="#00463c" stroke-width="1"/>` + T(24, base + 28, `바뀐 자리 ${rows.length}`, 15, 700, '#00463c', 'start');
+    rows.forEach((r, i) => { o += T(24 + (i % 2) * 380, base + 52 + Math.floor(i / 2) * lh, `${r.name}${r.rank ? ' ' + r.rank : ''}   ${r.from} → ${r.to}`, 13, 400, '#10201b', 'start'); });
+  }
+  return o + '</svg>';
+}
+function svgToPng(svg) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(new Blob([svg], {type: 'image/svg+xml;charset=utf-8'})), img = new Image();
+    img.onload = () => {
+      try {
+        const cv = document.createElement('canvas');
+        cv.width = img.naturalWidth || 1600; cv.height = img.naturalHeight || 1400;
+        cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+        URL.revokeObjectURL(url);
+        cv.toBlob(b => b ? res(b) : rej(new Error('png')), 'image/png');
+      } catch (e) { URL.revokeObjectURL(url); rej(e); }
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('img')); };
+    img.src = url;
+  });
+}
+$('png').hidden = false;
+$('png').onclick = async () => {
+  const svg = svgDoc();
+  let data, ext = 'png';
+  try { data = await svgToPng(svg); } catch (e) { data = new Blob([svg], {type: 'image/svg+xml'}); ext = 'svg'; }
+  const a = document.createElement('a'), url = URL.createObjectURL(data);
+  a.href = url; a.download = `중등교육팀 자리 배치 ${ymd()}.${ext}`; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+  toast('그림 파일을 다운로드 폴더에 저장했어요');
+};
+
+// 배치안: 이 기기(브라우저)에 저장
+let localPlans = (Array.isArray(store.get(PKEY)) ? store.get(PKEY) : []).filter(p => p && typeof p === 'object');
+const keepLocal = () => store.set(PKEY, localPlans);
+const planNote = n => n ? '배치안은 이 기기의 브라우저에만 저장됩니다. 다른 사람에게는 그림이나 글로 보내 주세요.' : '아직 저장한 배치안이 없어요. 이름을 붙여 저장해 두면 이 기기에서 언제든 다시 불러올 수 있어요.';
+function renderPlans() {
+  const all = localPlans.slice().sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0)), ul = $('plans');
+  ul.textContent = '';
+  for (const p of all) {
+    const li = document.createElement('li'), nm = typeof p.name === 'string' && p.name ? p.name : '이름 없는 배치안';
+    li.innerHTML = '<div class="pi"><b></b><span></span></div><div class="pa"><button type="button" class="btn">불러오기</button><button type="button" class="btn">삭제</button></div>';
+    li.querySelector('b').textContent = nm;
+    li.querySelector('span').textContent = [fmt(p.savedAt), `옮긴 사람 ${movedCount(normalize(p))}명`].filter(Boolean).join(' · ');
+    const [ld, del] = li.querySelectorAll('.pa button');
+    ld.onclick = () => commit(normalize(p), `‘${nm}’ 배치안을 불러왔어요`);
+    del.onclick = () => {
+      if (!del.classList.contains('warn')) { del.classList.add('warn'); del.textContent = '정말 삭제'; setTimeout(() => { del.classList.remove('warn'); del.textContent = '삭제'; }, 4000); return; }
+      localPlans = localPlans.filter(x => x !== p); keepLocal(); renderPlans(); toast('배치안을 지웠어요');
+    };
+    ul.appendChild(li);
+  }
+  $('planst').textContent = planNote(all.length);
+}
+$('saveform').addEventListener('submit', e => {
+  e.preventDefault();
+  const inp = $('planname');
+  const name = (inp.value.trim() || `배치안 ${localPlans.length + 1}`).slice(0, 40);
+  const seats = {};
+  for (const id of SEAT_IDS) if (state.seats[id]) seats[id] = state.seats[id];
+  localPlans.unshift({id: newId(), name, savedAt: Date.now(), people: clone(state.people), seats, bench: state.bench.slice(), v: 1});
+  keepLocal(); renderPlans(); inp.value = ''; toast(`‘${name}’ 배치안을 저장했어요`);
+});
+
+// 화면 크기와 보기 전환
+const effView = () => board.dataset.view || (NARROW.matches ? 'team' : 'full');
+const viewLabel = () => { $('view').firstElementChild.textContent = effView() === 'team' ? '전체 배치도' : '팀 자리 크게'; };
+$('view').onclick = () => { board.dataset.view = effView() === 'team' ? 'full' : 'team'; viewLabel(); };
+if (NARROW.addEventListener) NARROW.addEventListener('change', viewLabel); else if (NARROW.addListener) NARROW.addListener(viewLabel);
+const sizeU = () => { const w = stage.getBoundingClientRect().width; if (w) stage.style.setProperty('--u', (w / 800) + 'px'); };
+const stageObserver = new ResizeObserver(sizeU);
+stageObserver.observe(stage);
+
+// 시작: 하던 배치가 있으면 이어서
+const d0 = store.get(KEY);
+if (d0 && d0.s) state = normalize(d0.s);
+sizeU(); render(); viewLabel(); renderPlans();
+if (d0 && d0.s && JSON.stringify(state) !== JSON.stringify(normalize(ORIG))) setTimeout(() => toast('지난번에 옮기던 배치를 이어서 보여 드려요'), 500);
+}
+</script>
+
+<footer data-cne-footer style="margin:48px 0 0;padding:20px 16px;border-top:1px solid #ccc;font:14px/1.6 system-ui,sans-serif;color:#555;text-align:center">충청남도교육청 중등교육과 · 문의 중등교육팀 · 이상규<br>게시 2026-12-18 · 이 페이지는 Claude의 도움을 받아 만들었습니다.</footer>
+</body>
+</html>

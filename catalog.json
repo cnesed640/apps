@@ -1,5 +1,26 @@
 [
   {
+    "slug": "2027-seat",
+    "title": "2027 중등교육팀 자리배치안",
+    "team": "중등교육팀",
+    "owner": "이상규",
+    "ext": "",
+    "desc": "2027. 1. 중등교육팀 자리배치",
+    "audience": "schools",
+    "until": "",
+    "created": "2026-12-18T20:36:50+09:00",
+    "updated": "2026-12-18T20:36:50+09:00",
+    "uid": "u_X2Uj7o0OGWsKosxL0SzqWA",
+    "history": [
+      {
+        "id": "mxswwx3sdor3",
+        "kind": "new",
+        "at": "2026-12-18T20:36:50+09:00"
+      }
+    ],
+    "url": "https://cnesed640.github.io/apps/2027-seat/"
+  },
+  {
     "slug": "learn-ai-sed",
     "title": "AI와 배우는 AI — 중등교육과 3주 가이드",
     "team": "중등교육팀",
