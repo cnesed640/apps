@@ -1,20 +1,30 @@
 {
   "slug": "ai-with-ai-1223",
-  "title": "AI와 배우는 AI · 12. 23. 실습",
+  "title": "중등교육과 AI 활용 나눔 · 12. 23.",
   "team": "중등교육팀",
   "owner": "김시형",
   "ext": "내선 7211",
-  "desc": "12. 23. 중등교육과 AI 실습 연수 발표 자료(실습 문장 복사 단추 포함)",
+  "desc": "12. 23. 중등교육과 AI 활용 나눔 발표 자료(실습 문장 복사 단추 포함)",
   "audience": "schools",
   "until": "",
   "created": "2026-12-21T22:47:21+09:00",
-  "updated": "2026-12-21T22:47:21+09:00",
+  "updated": "2026-12-21T23:41:33+09:00",
   "uid": "u_X2Uj7o0OGWsKosxL0SzqWA",
   "history": [
     {
       "id": "mxxburpvis9x",
       "kind": "new",
       "at": "2026-12-21T22:47:21+09:00"
+    },
+    {
+      "id": "mxxdgin9c34p",
+      "kind": "update",
+      "at": "2026-12-21T23:41:33+09:00"
+    },
+    {
+      "id": "mxxdr82c4vs9",
+      "kind": "update",
+      "at": "2026-12-21T23:41:33+09:00"
     }
   ]
 }
