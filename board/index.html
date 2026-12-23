@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>중등교육과 웹 게시 현황</title>
+<style>
+:root{color-scheme:light dark;
+--bg:#f4f2ee;--paper:#fff;--ink:#141210;--mute:#5f5a53;--line:#d8d3cb;--soft:#ebe8e3;
+--brick:#c8371e;--sch:#2f5d8a;--pub:#c8371e;--new:#1f6b3a}
+@media(prefers-color-scheme:dark){:root{--bg:#171513;--paper:#211f1c;--ink:#eeeae4;--mute:#a7a097;--line:#3a3631;--soft:#2a2723;
+--brick:#ff7a5e;--sch:#7fb0e0;--pub:#ff7a5e;--new:#6fd08f}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:980px;margin:0 auto;padding:clamp(28px,5vw,56px) 18px 40px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brick);outline-offset:2px;border-radius:4px}
+.eyebrow{font-size:15px;font-weight:700;color:var(--brick);margin:0 0 6px;letter-spacing:.02em}
+h1{font-size:clamp(30px,5vw,42px);line-height:1.2;margin:0 0 14px}
+.lead{font-size:clamp(19px,2.4vw,22px);line-height:1.6;margin:0 0 8px;max-width:40em}
+.lead b{color:var(--brick)}
+.asof{color:var(--mute);font-size:15px;margin:0 0 32px}
+section{margin:0 0 40px}
+h2{font-size:21px;margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.kpi b{display:block;font-size:clamp(34px,5vw,46px);line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{display:block;font-size:15px;color:var(--mute);margin-top:4px}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:6.5em minmax(0,1fr) 2.5em;gap:12px;align-items:center}
+.bar .t{display:block;height:22px;border-radius:6px;background:var(--soft);overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--ink);border-radius:6px}
+.bar b{text-align:right;font-variant-numeric:tabular-nums;font-size:18px}
+.split{display:flex;height:22px;border-radius:6px;overflow:hidden;background:var(--soft);margin:4px 0 12px}
+.split i:first-child{background:var(--sch)}.split i:last-child{background:var(--pub)}
+.legend{display:grid;gap:6px;font-size:16px}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend s{display:inline-block;width:14px;height:14px;border-radius:3px;text-decoration:none}
+.legend b{margin-left:auto;font-variant-numeric:tabular-nums}
+.months{display:flex;gap:10px;align-items:flex-end;height:120px;margin-top:6px}
+.months div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:14px;color:var(--mute)}
+.months i{display:block;width:100%;max-width:56px;background:var(--brick);border-radius:6px 6px 0 0;min-height:3px}
+.months b{color:var(--ink);font-size:16px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.tools button{font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tools input{flex:1 1 220px;font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink)}
+.list{list-style:none;margin:0;padding:0;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;padding:18px 20px;border-top:1px solid var(--line)}
+.list li:first-child{border-top:0}
+.list h3{margin:0;font-size:19px;line-height:1.4}
+.list h3 a{text-decoration:none}
+.list h3 a:hover{text-decoration:underline}
+.list p{margin:2px 0 0;color:var(--mute);font-size:16px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px;color:var(--mute);margin-top:6px}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:1px 9px;border-radius:999px;border:1.5px solid currentColor;white-space:nowrap}
+.c-sch{color:var(--sch)}.c-pub{color:var(--pub)}.c-new{color:var(--new)}
+.go{align-self:center;font-weight:700;font-size:16px;color:var(--brick);text-decoration:none;white-space:nowrap;padding:8px 0}
+.go:hover{text-decoration:underline}
+.empty,.err{padding:32px 20px;text-align:center;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding-top:16px;color:var(--mute);font-size:15px}
+@media(max-width:720px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}
+.list li{grid-template-columns:minmax(0,1fr)}.go{padding:4px 0 0}}
+</style>
+</head>
+<body>
+<main>
+<p class="eyebrow">충청남도교육청 중등교육과</p>
+<h1>웹 게시 현황</h1>
+<p class="lead" id="lead">현황을 불러오는 중이에요…</p>
+<p class="asof" id="asof"></p>
+
+<section aria-labelledby="h-sum">
+<h2 id="h-sum" style="position:absolute;left:-9999px">한눈에 보기</h2>
+<div class="kpis" id="kpis"></div>
+</section>
+
+<section class="two">
+<div>
+<h2>팀별 페이지 수</h2>
+<div class="bars" id="bars"></div>
+</div>
+<div>
+<h2>누가 보나요</h2>
+<div class="split" id="split" aria-hidden="true"></div>
+<div class="legend" id="legend"></div>
+<h2 style="margin-top:28px">달마다 새로 올라온 페이지</h2>
+<div class="months" id="months"></div>
+</div>
+</section>
+
+<section aria-labelledby="h-list">
+<h2 id="h-list">게시된 페이지 <span id="count" style="color:var(--mute);font-weight:600"></span></h2>
+<div class="tools" id="tools"></div>
+<ul class="list" id="list"></ul>
+</section>
+
+<footer>새 페이지가 게시되면 이 화면에 저절로 더해져요. 문의: 중등교육과 중등교육팀 · <a href="../">전체 페이지 목록</a></footer>
+</main>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safe=u=>typeof u==='string'&&/^https:\/\//.test(u)?u:'';
+const TEAMS=['과장실','중등교육팀','국제교육팀','진로진학팀'];
+const AUD={schools:['학교·교사','c-sch'],public:['누구나','c-pub']};
+const kst=()=>new Date(Date.now()+9*3600e3).toISOString();
+const md=s=>{if(!s)return'';const[y,m,d]=String(s).slice(0,10).split('-');return `${+m}. ${+d}.`};
+const ymd=s=>{if(!s)return'';const[y,m,d]=String(s).slice(0,10).split('-');return `${y}. ${+m}. ${+d}.`};
+const time=s=>String(s||'').slice(11,16);
+let pages=[],team='',q='';
+
+fetch('../catalog.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+const today=kst().slice(0,10);
+pages=(Array.isArray(d)?d:[]).filter(p=>p&&p.slug&&(!p.until||p.until>=today));
+draw()}).catch(()=>{$('#lead').textContent='현황을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.'});
+
+function draw(){
+const now=kst(),ym=now.slice(0,7),wk=new Date(Date.now()+9*3600e3-7*864e5).toISOString().slice(0,10);
+const first=p=>String(p.created||p.updated||'');
+const people=new Set(pages.map(p=>p.uid||p.owner)).size;
+const month=pages.filter(p=>first(p).slice(0,7)===ym).length;
+const recent=pages.filter(p=>String(p.updated||'').slice(0,10)>=wk).length;
+const last=pages.map(p=>String(p.updated||p.created||'')).sort().pop()||'';
+$('#lead').innerHTML=pages.length?`지금 <b>${pages.length}개</b> 페이지가 인터넷에 공개되어 있어요. 직원 ${people}명이 만들었고, 이번 달에만 ${month}개가 새로 올라왔어요.`:'아직 게시된 페이지가 없어요.';
+$('#asof').textContent=last?`마지막 게시 ${ymd(last)} ${time(last)} · 이 화면을 연 때 기준`:'';
+
+$('#kpis').innerHTML=[[pages.length,'공개된 페이지'],[people,'만든 직원'],[month,`이번 달(${+ym.slice(5)}월) 새 페이지`],[recent,'최근 7일 동안 게시·수정']]
+.map(([n,l])=>`<div class="kpi"><b>${n}</b><span>${esc(l)}</span></div>`).join('');
+
+const teams=TEAMS.filter(t=>t!=='과장실'||pages.some(p=>p.team===t));
+const cnt=teams.map(t=>[t,pages.filter(p=>p.team===t).length]);const mx=Math.max(1,...cnt.map(c=>c[1]));
+$('#bars').innerHTML=cnt.map(([t,n])=>`<div class="bar"><span>${esc(t)}</span><span class="t" aria-hidden="true"><i style="width:${n/mx*100}%"></i></span><b>${n}</b></div>`).join('');
+
+const sc=pages.filter(p=>p.audience==='schools').length,pc=pages.length-sc,tot=Math.max(1,pages.length);
+$('#split').innerHTML=`<i style="width:${sc/tot*100}%"></i><i style="width:${pc/tot*100}%"></i>`;
+$('#legend').innerHTML=`<span><s style="background:var(--sch)"></s>학교·교사용<b>${sc}개</b></span><span><s style="background:var(--pub)"></s>누구나(학생·학부모 포함)<b>${pc}개</b></span>`;
+
+const ms={};pages.forEach(p=>{const k=first(p).slice(0,7);if(k)ms[k]=(ms[k]||0)+1});
+const keys=Object.keys(ms).sort().slice(-6);const mm=Math.max(1,...keys.map(k=>ms[k]));
+$('#months').innerHTML=keys.map(k=>`<div><b>${ms[k]}</b><i style="height:${ms[k]/mm*80}%"></i>${+k.slice(5)}월</div>`).join('');
+
+$('#tools').innerHTML=['',...teams].map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="${team===t}">${esc(t||'전체')} ${t?cnt.find(c=>c[0]===t)[1]:pages.length}</button>`).join('')
++`<input type="search" id="q" placeholder="제목·설명·담당자로 찾기" aria-label="페이지 찾기" value="${esc(q)}">`;
+list()}
+
+function list(){
+const first=p=>String(p.created||p.updated||'');
+const three=new Date(Date.now()+9*3600e3-3*864e5).toISOString().slice(0,10);
+const k=q.trim().toLowerCase();
+const shown=pages.filter(p=>(!team||p.team===team)&&(!k||[p.title,p.desc,p.owner,p.team].join(' ').toLowerCase().includes(k)))
+.sort((a,b)=>first(b).localeCompare(first(a)));
+$('#count').textContent=`${shown.length}개`;
+$('#list').innerHTML=shown.length?shown.map(p=>{const u=safe(p.url),a=AUD[p.audience]||['',''];
+const fresh=first(p).slice(0,10)>=three;const up=p.updated&&md(p.updated)!==md(first(p));
+return `<li><div><h3>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(p.title)}</a>`:esc(p.title)}</h3>
+<p>${esc(p.desc)}</p>
+<div class="meta">${fresh?'<span class="chip c-new">새로 올라옴</span>':''}${a[0]?`<span class="chip ${a[1]}">${a[0]}</span>`:''}<span>${esc(p.team)}${p.owner&&p.owner!==p.team?' · '+esc(p.owner):''}</span><span>처음 게시 ${esc(ymd(first(p)))}${up?` · 고침 ${esc(md(p.updated))}`:''}</span>${p.until?`<span>${esc(ymd(p.until))}까지</span>`:''}</div></div>
+${u?`<a class="go" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(p.title)} 열기">열기 ↗</a>`:''}</li>`}).join(''):'<li class="empty">찾는 페이지가 없어요.</li>'}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){team=b.dataset.t;document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x===b));list()}});
+document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;list()}});
+})();
+</script>
+</body>
+</html>

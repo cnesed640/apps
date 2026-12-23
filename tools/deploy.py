@@ -35,7 +35,7 @@ AUD = {"schools": "학교·교사", "public": "누구나"}
 MAX = 240_000
 BLOCK = [(re.compile(r"(?<!\d)\d{6}[- ]?[1-4]\d{6}(?!\d)"), "주민등록번호 형태"),
          (re.compile(r"(?<!\d)01[016789][-. ]?\d{3,4}[-. ]?\d{4}(?!\d)"), "휴대전화 번호")]
-RESERVED = {"tools", "assets", "apps", "index", "catalog", "readme", "admin", "api", "static", "requests", "results"}
+RESERVED = {"tools", "assets", "apps", "index", "catalog", "readme", "admin", "api", "static", "requests", "results", "board"}
 # 폴더(여러 파일) 게시 한도와 허용 확장자
 DIR_MAX_FILES = 300
 DIR_MAX_TOTAL = 100 * 1024 * 1024
