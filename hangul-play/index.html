@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한글 놀이</title>
+<style>
+:root{
+  --sky:#cfeaf5; --grass:#8cc66d; --paper:#fffdf6; --ink:#2b3a4a;
+  --red:#d9472f; --red-d:#a83220; --blue:#2470b8; --blue-d:#17508a;
+  --yellow:#ffd34d; --yellow-d:#d9a514; --green:#2f8a4c; --line:#d8d3c2;
+}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{
+  font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  color:var(--ink);background:var(--sky);min-height:100%;display:flex;flex-direction:column;
+  user-select:none;-webkit-user-select:none;touch-action:manipulation;word-break:keep-all;
+}
+body::after{content:"";position:fixed;z-index:-1;left:-10%;right:-10%;bottom:-18vh;height:38vh;background:var(--grass);border-radius:50% 50% 0 0}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
+button:focus-visible{outline:5px solid #111;outline-offset:3px}
+.emo{font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;line-height:1.15}
+
+header{display:flex;align-items:center;gap:12px;padding:14px 18px;min-height:88px}
+.round{min-width:60px;height:60px;padding:0 16px;border-radius:30px;background:var(--paper);font-size:20px;font-weight:700;box-shadow:0 4px 0 #a9cbd9}
+.round:active{transform:translateY(3px);box-shadow:0 1px 0 #a9cbd9}
+#dots{flex:1;display:flex;justify-content:center;gap:10px}
+#dots i{width:24px;height:24px;border-radius:50%;background:var(--paper);border:3px solid #a9cbd9}
+#dots i.on{background:var(--yellow);border-color:var(--yellow-d)}
+
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,2.6vh,28px);padding:6px 18px 36px;width:100%;max-width:980px;margin:0 auto;text-align:center}
+h1{display:flex;gap:10px;justify-content:center}
+.block{display:grid;place-items:center;width:clamp(62px,13vw,112px);aspect-ratio:1;border-radius:20px;color:#fff;font-size:clamp(38px,8.5vw,72px);font-weight:800;line-height:1}
+.c{background:var(--red);box-shadow:0 7px 0 var(--red-d)}
+.v{background:var(--blue);box-shadow:0 7px 0 var(--blue-d)}
+.y{background:var(--yellow);box-shadow:0 7px 0 var(--yellow-d);color:var(--ink)}
+h1 .block:nth-child(odd){transform:rotate(-4deg)} h1 .block:nth-child(even){transform:rotate(3deg)}
+
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:20px;width:100%;max-width:760px}
+.menu button{background:var(--paper);border-radius:26px;padding:18px 12px;box-shadow:0 7px 0 #6aa34d;font-size:clamp(20px,3.6vw,30px);font-weight:800}
+.menu button:active{transform:translateY(5px);box-shadow:0 2px 0 #6aa34d}
+.menu .emo{display:block;font-size:clamp(44px,8vw,68px)}
+
+.ask{font-size:clamp(22px,4vw,34px);font-weight:800}
+.pic{background:var(--paper);border-radius:32px;padding:12px 34px;box-shadow:0 7px 0 var(--line);font-size:clamp(90px,21vh,170px)}
+.pic small{display:block;font:700 18px "Malgun Gothic","Apple SD Gothic Neo",sans-serif;padding-bottom:4px}
+.reveal{min-height:1.35em;font-size:clamp(34px,6vw,56px);font-weight:800;line-height:1.35}
+.reveal b{color:var(--red)}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.choice{min-width:clamp(96px,22vw,210px);min-height:96px;padding:8px 22px;border-radius:24px;font-size:clamp(34px,6vw,58px);font-weight:800;background:var(--paper);box-shadow:0 7px 0 var(--line)}
+.choice.c,.choice.v{color:#fff;min-width:clamp(68px,13vw,108px);padding:0 10px;font-size:clamp(52px,9vw,72px);line-height:1}
+.choice.c{background:var(--red);box-shadow:0 7px 0 var(--red-d)}
+.choice.v{background:var(--blue);box-shadow:0 7px 0 var(--blue-d)}
+.choice:active{transform:translateY(5px)}
+.choice.no{opacity:.35;pointer-events:none}
+.choice.ok{background:var(--green);color:#fff;box-shadow:0 7px 0 #1d6234}
+.row.off{opacity:.3;pointer-events:none}
+
+.slots{display:flex;gap:12px;justify-content:center}
+.slot{width:clamp(72px,15vw,120px);aspect-ratio:1;display:grid;place-items:center;border-radius:20px;background:var(--paper);border:5px dashed #9fb4bf;font-size:clamp(46px,10vw,82px);font-weight:800;line-height:1}
+.slot.now{border:5px solid var(--yellow-d)}
+.slot.full{border:5px solid var(--green)}
+.model{font-size:clamp(34px,6vw,54px);font-weight:800;letter-spacing:.12em;margin-right:-.12em}
+.top{display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap}
+.top .pic{font-size:clamp(64px,13vh,110px);padding:8px 24px}
+
+.cards{display:grid;gap:14px;width:100%;max-width:720px;grid-template-columns:repeat(var(--n),1fr)}
+.card{height:clamp(110px,23vh,180px);border-radius:22px;background:var(--blue);color:#fff;font-size:clamp(40px,8vw,64px);font-weight:800;box-shadow:0 7px 0 var(--blue-d)}
+.card.up{background:var(--paper);color:var(--ink);box-shadow:0 7px 0 var(--line)}
+.card.up.word{font-size:clamp(24px,5vw,44px)}
+.card.done{background:#d9f2c8;box-shadow:0 7px 0 #6aa34d}
+
+.big{padding:18px 40px;border-radius:28px;font-size:clamp(24px,4vw,34px);font-weight:800}
+.prize{font-size:clamp(120px,28vh,210px)}
+.book{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;background:var(--paper);border-radius:28px;padding:22px;box-shadow:0 7px 0 #6aa34d}
+.book span{width:clamp(58px,14vw,100px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;font-size:clamp(34px,8vw,60px)}
+.book .none{border:4px dashed #c3c0b2;font-size:30px;font-weight:800;color:#77746a}
+#conf{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#conf i{position:absolute;top:-40px;width:18px;height:18px;border-radius:4px;animation:fall 2.6s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(600deg)}}
+.shake{animation:shake .4s}
+@keyframes shake{25%{translate:-9px}50%{translate:9px}75%{translate:-6px}}
+.pop{animation:pop .4s}
+@keyframes pop{50%{scale:1.12}}
+/* 바닥글은 첫 화면에만 보인다 */
+header:has(#home:not([hidden]))~footer{display:none}
+@media (max-width:480px){header{gap:6px;padding:10px}.round{font-size:17px;padding:0 12px}#dots{gap:5px}#dots i{width:16px;height:16px}.menu{gap:14px}}
+@media (max-height:760px){
+  header{min-height:68px;padding:8px 18px}.round{height:50px}
+  main{gap:12px;padding-bottom:18px}
+  .block{width:min(18vw,clamp(56px,13vh,84px));font-size:min(11vw,clamp(34px,8vh,54px))}
+  .menu{gap:16px}.menu button{padding:10px}.menu .emo{font-size:clamp(36px,8vh,52px)}
+  .big{padding:12px 34px}
+  .choice{min-height:84px}.choice.c,.choice.v{min-height:76px;font-size:52px}
+  .slot{width:clamp(60px,13vh,84px);font-size:clamp(38px,8vh,54px)}
+  .top .pic{font-size:clamp(52px,11vh,76px);padding:4px 22px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}#conf{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <button class="round" id="home" hidden>처음</button>
+  <div id="dots" aria-hidden="true"></div>
+  <button class="round" id="snd"></button>
+</header>
+<main id="main"></main>
+<div id="conf" aria-hidden="true"></div>
+
+<script>
+"use strict";
+/* ── 낱말 목록: 여기에 "낱말", "그림"을 더하면 게임에 나와요 ── */
+const WORDS=[["나비","🦋"],["포도","🍇"],["바나나","🍌"],["토끼","🐰"],["오리","🦆"],["기차","🚂"],["사자","🦁"],["모자","🧢"],["버스","🚌"],["구두","👠"],["고래","🐳"],["사과","🍎"],["딸기","🍓"],["수박","🍉"],["곰","🐻"],["별","⭐"],["우산","☂️"],["강아지","🐶"],["고양이","🐱"],["돼지","🐷"],["거북이","🐢"],["물고기","🐟"],["자동차","🚗"],["비행기","✈️"],["당근","🥕"],["코끼리","🐘"],["원숭이","🐵"],["호랑이","🐯"],["치즈","🧀"],["피자","🍕"],["여우","🦊"],["나무","🌳"],["문어","🐙"],["달","🌙"],["집","🏠"],["책","📖"],["시계","⏰"],["케이크","🎂"],["로봇","🤖"],["토마토","🍅"],["눈사람","⛄"],["개구리","🐸"],["병아리","🐥"],["사탕","🍬"]];
+/* 글자 만들기에 쓰는 받침 없는 쉬운 낱말 */
+const EASY=["나비","포도","바나나","오리","기차","사자","모자","버스","구두","피자","토마토","나무","여우","치즈"];
+const STICKERS=["🦄","🚀","🌈","🦖","🍦","🎈","🐬","👑","🎠","🪁","🚒","🏆"];
+const CHO=[..."ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ"], JUNG=[..."ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ"];
+const EASY_C=[..."ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ"], EASY_V=[..."ㅏㅑㅓㅕㅗㅛㅜㅠㅡㅣ"];
+const CNAME={ㄱ:"기역",ㄲ:"쌍기역",ㄴ:"니은",ㄷ:"디귿",ㄸ:"쌍디귿",ㄹ:"리을",ㅁ:"미음",ㅂ:"비읍",ㅃ:"쌍비읍",ㅅ:"시옷",ㅆ:"쌍시옷",ㅇ:"이응",ㅈ:"지읒",ㅉ:"쌍지읒",ㅊ:"치읓",ㅋ:"키읔",ㅌ:"티읕",ㅍ:"피읖",ㅎ:"히읗"};
+const PRAISE=["딩동댕! 잘했어요!","와, 맞았어요!","정말 멋져요!","최고예요!"];
+
+const $=id=>document.getElementById(id), main=$("main");
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=(a,n)=>shuffle(a).slice(0,n);
+const split=s=>{const n=s.charCodeAt(0)-0xAC00;return[CHO[n/588|0],JUNG[(n%588)/28|0]]};
+const join=(c,v)=>String.fromCharCode(0xAC00+CHO.indexOf(c)*588+JUNG.indexOf(v)*28);
+const picOf=w=>WORDS.find(x=>x[0]===w)[1];
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function btn(cls,text,fn){const b=el("button",cls,text);b.type="button";b.onclick=()=>fn(b);return b}
+function anim(e,name){e.classList.remove(name);void e.offsetWidth;e.classList.add(name)}
+
+/* 저장 (막혀 있어도 게임은 됩니다) */
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let sound=load("hangul-sound",true), got=load("hangul-stickers",0);
+
+/* 소리 */
+let voice=null,ac=null;
+function findVoice(){if(window.speechSynthesis)voice=speechSynthesis.getVoices().find(v=>/^ko/i.test(v.lang))||null}
+findVoice(); if(window.speechSynthesis)speechSynthesis.onvoiceschanged=findVoice;
+function say(t){
+  if(!sound||!window.speechSynthesis)return;
+  speechSynthesis.cancel();
+  if(!voice)return;
+  const u=new SpeechSynthesisUtterance(t);u.lang="ko-KR";u.voice=voice;u.rate=.85;u.pitch=1.15;speechSynthesis.speak(u);
+}
+function beep(notes){
+  if(!sound)return;
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+    notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.11;
+      o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.14,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);
+      o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.26)});
+  }catch{}
+}
+const good=()=>beep([523,659,784]), oops=()=>beep([260,220]);
+function drawSound(){$("snd").textContent=sound?"🔊 소리 켜짐":"🔇 소리 꺼짐"}
+$("snd").onclick=()=>{sound=!sound;save("hangul-sound",sound);if(!sound&&window.speechSynthesis)speechSynthesis.cancel();drawSound()};
+drawSound();
+
+/* 화면 이동: 옮기면 예약된 일을 모두 취소 */
+let timers=[];
+const later=(f,ms)=>timers.push(setTimeout(f,ms));
+function clear(isHome){timers.forEach(clearTimeout);timers=[];main.replaceChildren();$("conf").replaceChildren();$("home").hidden=!!isHome;if(isHome)$("dots").replaceChildren()}
+function dots(done,total){$("dots").replaceChildren(...Array.from({length:total},(_,i)=>el("i",i<done?"on":"")))}
+$("home").onclick=()=>{say("");home()};
+
+const GAMES=[
+  {name:"낱말 찾기",pic:"🔍",say:"그림에 맞는 낱말을 찾아요",make:()=>pick(WORDS,5),play:wordGame},
+  {name:"첫소리 찾기",pic:"👂",say:"첫소리를 찾아요",make:()=>pick(WORDS,5),play:firstGame},
+  {name:"글자 만들기",pic:"🧱",say:"똑같이 글자를 만들어요",make:()=>pick(EASY,4).map(w=>[w,picOf(w)]),play:buildGame},
+  {name:"짝 맞추기",pic:"🃏",say:"그림과 낱말의 짝을 찾아요",make:()=>{const w=shuffle(WORDS);return[w.slice(0,3),w.slice(3,7)]},play:pairGame}
+];
+
+function home(){
+  clear(true);
+  const h=el("h1");h.setAttribute("aria-label","한글 놀이");
+  [["한","c"],["글","v"],["놀","y"],["이","c"]].forEach(([t,c])=>h.append(el("span","block "+c,t)));
+  const m=el("div","menu");
+  GAMES.forEach(g=>{const b=btn("","",()=>start(g));b.append(el("span","emo",g.pic),g.name);m.append(b)});
+  main.append(h,m,btn("big block-btn y",`스티커 모음 ${got}개`,book));
+}
+function start(g){
+  const list=g.make();let i=0;
+  const next=()=>{clear();dots(i,list.length);if(i===list.length)return finish(g);
+    g.play(list[i],()=>{i++;dots(i,list.length);later(next,1900)},i===0?g.say+". ":"")};
+  next();
+}
+function picture(w,p,intro){
+  const b=btn("pic emo",p,()=>say(w));b.setAttribute("aria-label","그림 소리 듣기");
+  if(voice)b.append(el("small","","누르면 소리가 나요"));
+  say(intro+w);return b;
+}
+/* 틀려도 벌점 없이 다시 고르기 */
+function choices(items,answer,cls,onRight,nameOf){
+  const row=el("div","row");let over=false;
+  items.forEach(t=>row.append(btn("choice "+cls,t,b=>{
+    if(over)return;
+    if(t===answer){over=true;b.classList.add("ok");anim(b,"pop");good();onRight()}
+    else{b.classList.add("no");anim(b,"shake");oops();say((nameOf?nameOf(t):t)+". 다시 골라 봐요")}
+  })));
+  return row;
+}
+function wordGame([w,p],done,intro){
+  const others=pick(WORDS.filter(x=>x[0]!==w),2).map(x=>x[0]), r=el("div","reveal");
+  main.append(el("p","ask","무엇일까요? 낱말을 골라요"),picture(w,p,intro),
+    choices(shuffle([w,...others]),w,"",()=>{const m=pick(PRAISE,1)[0];r.textContent=m;say(w+"! "+m);done()}),r);
+}
+function firstGame([w,p],done,intro){
+  const c=split(w[0])[0], r=el("div","reveal",[...w].map(()=>"○").join(" "));
+  /* 소리가 비슷해 헷갈리는 자음은 보기에서 뺀다 */
+  const near=["ㄱㄲㅋ","ㄷㄸㅌ","ㅂㅃㅍ","ㅅㅆ","ㅈㅉㅊ"].find(g=>g.includes(c))||c;
+  const others=pick(EASY_C.filter(x=>!near.includes(x)),2);
+  main.append(el("p","ask","어떤 소리로 시작할까요?"),picture(w,p,intro),r,
+    choices(shuffle([c,...others]),c,"c",()=>{
+      r.replaceChildren(el("b","",w[0]),w.slice(1));say(`${CNAME[c]}! ${w}! 잘했어요`);done();
+    },t=>CNAME[t]));
+}
+function buildGame([w,p],done,intro){
+  const top=el("div","top");top.append(picture(w,p,intro),el("div","model",w));
+  const slots=el("div","slots"), cells=[...w].map(()=>{const s=el("div","slot");slots.append(s);return s});
+  const ask=el("p","ask"), rows=el("div");rows.style.cssText="display:grid;gap:20px";
+  main.append(top,slots,ask,rows);
+  let i=0;
+  const step=()=>{
+    const [c,v]=split(w[i]);
+    cells.forEach((s,k)=>s.classList.toggle("now",k===i));
+    ask.textContent=`'${w[i]}' 만들기: 빨간 블록을 눌러요`;
+    const vow=choices(shuffle([v,...pick(EASY_V.filter(x=>x!==v),3)]),v,"v",()=>{
+      cells[i].textContent=w[i];cells[i].classList.remove("now");cells[i].classList.add("full");anim(cells[i],"pop");
+      vow.classList.add("off");
+      if(++i<w.length){say(w[i-1]);later(step,800)}
+      else{ask.textContent="완성!";say(w+"! 잘 만들었어요");done()}
+    },t=>join("ㅇ",t));
+    const con=choices(shuffle([c,...pick(EASY_C.filter(x=>x!==c),3)]),c,"c",()=>{
+      cells[i].textContent=c;say(CNAME[c]);con.classList.add("off");vow.classList.remove("off");vow.inert=false;
+      ask.textContent=`'${w[i]}' 만들기: 파란 블록을 눌러요`;
+    },t=>CNAME[t]);
+    vow.classList.add("off");vow.inert=true;
+    rows.replaceChildren(con,vow);
+  };
+  step();
+}
+function pairGame(words,done,intro){
+  const grid=el("div","cards");grid.style.setProperty("--n",words.length===3?3:4);
+  let open=[],left=words.length;
+  if(intro)say(intro);
+  shuffle(words.flatMap(([w,p])=>[{w,t:p,k:"emo"},{w,t:w,k:"word"}])).forEach(c=>{
+    const b=btn("card","?",()=>{
+      if(open.length===2||b.classList.contains("up"))return;
+      b.textContent=c.t;b.classList.add("up",c.k);say(c.w);open.push({b,c});
+      if(open.length<2)return;
+      const [x,y]=open;
+      if(x.c.w===y.c.w){
+        [x,y].forEach(o=>{o.b.classList.add("done");anim(o.b,"pop")});good();open=[];
+        if(--left===0){say(c.w+"! 모두 찾았어요");done()}
+      }else later(()=>{[x,y].forEach(o=>{o.b.textContent="?";o.b.classList.remove("up","emo","word")});open=[]},1500);
+    });
+    b.setAttribute("aria-live","polite");grid.append(b);
+  });
+  main.append(el("p","ask","그림과 낱말의 짝을 찾아요"),grid);
+}
+function finish(g){
+  const fresh=got<STICKERS.length, s=fresh?STICKERS[got]:"🎉";
+  if(fresh){got++;save("hangul-stickers",got)}
+  const msg=fresh?"참 잘했어요! 스티커를 받았어요":"참 잘했어요!";
+  const row=el("div","row");row.append(btn("big y","한 번 더",()=>start(g)),btn("big y","다른 놀이",home));
+  main.append(el("div","prize emo pop",s),el("p","ask",msg),row);
+  beep([523,659,784,1047]);say(msg);
+  for(let i=0;i<40;i++){const c=el("i");c.style.cssText=`left:${Math.random()*100}%;animation-delay:${Math.random()}s;background:${["#d9472f","#2470b8","#ffd34d","#2f8a4c"][i%4]}`;$("conf").append(c)}
+}
+function book(){
+  clear();$("dots").replaceChildren();
+  const b=el("div","book");
+  STICKERS.forEach((s,i)=>b.append(i<got?el("span","emo",s):el("span","none",i+1)));
+  main.append(el("p","ask",got===STICKERS.length?"스티커를 모두 모았어요!":"놀이를 끝내면 스티커를 받아요"),b);
+}
+home();
+</script>
+<footer data-cne-footer style="padding:10px 16px;font-size:14px;line-height:1.6;color:#1f2d3a;text-align:center">
+충청남도교육청 중등교육과 · 문의 진로진학팀<br>
+이 페이지는 Claude의 도움을 받아 만들었습니다.
+</footer>
+</body>
+</html>

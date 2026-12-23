@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인기곡 50 노래방</title>
+<style>
+:root{
+  --desk:#dfe6e1; --paper:#fbfcf8; --ink:#1a2338; --soft:#59637a; --line:#cbd4cd;
+  --red:#c4202b; --red-d:#9d1822; --stripe:#f0f4ee;
+  --body:#20293f; --key:#34405c; --key-h:#435173; --led:#ffd84d; --led-bg:#0d1220; --pale:#cdd5e6;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.5 "Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #1d6fd8;outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 20px 90px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:24px;align-items:start}
+
+/* 노래책 */
+.book{background:var(--paper);border-top:8px solid var(--red);min-width:0}
+.head{padding:22px 24px 16px}
+h1{margin:0;font-size:32px;line-height:1.2;font-weight:800;letter-spacing:-.03em}
+.src{margin:8px 0 0;color:var(--soft);font-size:14px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.link{background:none;border:0;padding:4px 0;color:#175bb5;text-decoration:underline;font-size:14px}
+.link:disabled{color:var(--soft);text-decoration:none;cursor:default}
+.find{display:block;width:100%;margin-top:14px;padding:11px 14px;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:4px}
+.find::placeholder{color:#6a7387}
+ol{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.song{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:14px;align-items:center;padding:9px 24px;border-bottom:1px solid var(--line)}
+.song:nth-child(even){background:var(--stripe)}
+.song.on{background:#fff1b8}
+.no{font:800 27px/1 Consolas,"Courier New",monospace;color:var(--red);text-align:right;font-variant-numeric:tabular-nums}
+.t{font-weight:700;overflow-wrap:anywhere;line-height:1.35}
+.a{color:var(--soft);font-size:14px;overflow-wrap:anywhere}
+.acts{display:flex;gap:6px;align-items:center}
+.acts button,.acts a{min-height:40px;padding:0 13px;border-radius:4px;font-size:14px;font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;text-decoration:none}
+.sing{background:var(--red);border:1px solid var(--red);color:#fff}
+.sing:hover{background:var(--red-d)}
+.book-it{background:#fff;border:1px solid var(--ink);color:var(--ink)}
+.book-it:hover{background:#e6ebe6}
+.acts a{color:var(--soft);padding:0 6px;font-weight:400;text-decoration:underline}
+.acts a:hover{color:var(--ink)}
+.none{padding:36px 24px;color:var(--soft)}
+
+/* 리모컨 */
+.remote{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;background:var(--body);color:#fff;border-radius:22px;padding:18px}
+.led{background:var(--led-bg);border-radius:8px;padding:12px 14px;min-height:104px;color:var(--led)}
+.led b{display:block;font:700 40px/1 Consolas,"Courier New",monospace;font-variant-numeric:tabular-nums}
+.led span{display:block;margin-top:8px;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.pad button{height:46px;border:0;border-radius:10px;background:var(--key);color:#fff;font-size:19px;font-weight:700}
+.pad button:hover{background:var(--key-h)}
+.pad button.go{background:var(--red);font-size:16px}
+.pad button.go:hover{background:var(--red-d)}
+.pad button.w{font-size:16px}
+.remote :focus-visible{outline-color:var(--led)}
+.q{margin-top:18px}
+.q h2{font-size:16px;margin:0;display:flex;justify-content:space-between;align-items:center;min-height:32px}
+.q .link{color:var(--pale)}
+.q ul{list-style:none;margin:6px 0 0;padding:0}
+.q li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px;align-items:center;border-top:1px solid #3c4865;padding:5px 0;font-size:14px}
+.q li span{overflow-wrap:anywhere;line-height:1.35}
+.q li button{min-width:34px;height:34px;border:0;border-radius:6px;background:transparent;color:var(--pale)}
+.q li button:hover{background:var(--key)}
+.q li button:disabled{visibility:hidden}
+.q p{color:var(--pale);font-size:14px;margin:6px 0 0}
+.all{width:100%;height:46px;margin-top:10px;border:0;border-radius:10px;background:var(--led);color:#1a2338;font-weight:800}
+.all:hover{background:#ffe685}
+[hidden]{display:none!important}
+
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:6px;border:1px solid #fff;font-size:15px}
+.toast a{color:var(--led)}
+
+@media (max-width:920px){
+  .wrap{grid-template-columns:minmax(0,1fr);padding:0 0 90px;gap:16px}
+  .remote{position:static;max-height:none;margin:0 12px}
+}
+@media (max-width:600px){
+  .head{padding:18px 16px 14px} h1{font-size:27px}
+  .song{grid-template-columns:40px minmax(0,1fr);padding:11px 16px;gap:4px 12px}
+  .no{font-size:24px;align-self:start;padding-top:2px}
+  .acts{grid-column:2}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <main class="book">
+    <div class="head">
+      <h1>인기곡 50 노래방</h1>
+      <div class="src"><span id="src"></span><button class="link" id="reload">순위 새로 불러오기</button></div>
+      <input class="find" id="find" type="search" placeholder="곡명이나 가수로 찾기" aria-label="곡명이나 가수로 찾기" autocomplete="off">
+    </div>
+    <ol id="list"></ol>
+    <p class="none" id="none" hidden>찾는 곡이 50위 안에 없습니다. 다른 말로 찾아보세요.</p>
+  </main>
+
+  <aside class="remote" aria-label="리모컨">
+    <div class="led" aria-live="polite"><b id="num">--</b><span id="name"></span></div>
+    <div class="pad" id="pad">
+      <button>1</button><button>2</button><button>3</button>
+      <button>4</button><button>5</button><button>6</button>
+      <button>7</button><button>8</button><button>9</button>
+      <button class="w" data-k="clear">취소</button><button>0</button><button class="w" data-k="random">아무거나</button>
+      <button class="w" data-k="book">예약</button><button class="go" data-k="sing" style="grid-column:span 2">시작</button>
+    </div>
+    <section class="q">
+      <h2><span id="qh">예약곡</span><button class="link" id="qclear" hidden>모두 비우기</button></h2>
+      <p id="qempty">예약한 곡이 없습니다. 여러 곡을 예약하면 한 창에서 이어서 부를 수 있습니다.</p>
+      <ul id="qlist"></ul>
+      <button class="all" id="qall" hidden>예약곡 이어서 부르기</button>
+    </section>
+  </aside>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+'use strict';
+/* 멜론 TOP100 2026-12-23 17:00 기준 1~50위. 형식: 멜론 곡번호|곡명|가수|유튜브 MR 영상 */
+const SAVED_AT = '2026-12-23 17:00';
+const SAVED = `602290711|꿈꾸던 어른이 되었나요?|머무르|FmgDEp5RH2s
+4277838|연애의 조건 (Love Options)|베스티|iivMWrz48B4
+603709840|체포하겠어|아일릿(ILLIT)|PrV2BPXLpSc
+603382333|NEON|A2O|9UGbjwsbN6w
+603712834|With|RESCENE (리센느)|tMgF8_x8TFQ
+37928381|LOVE ATTACK|RESCENE (리센느)|Hp6VNKQzHLI
+36985781|생각을 멈추다 보면|최유리|DfhuCzAsqI0
+602862199|퇴사할게여 (Narr. 기안84)|소연 (SOYEON)|wbvKbwhIRG0
+604165914|Love is Blind (Feat. Jung Kook of BTS)|코드 쿤스트 (CODE KUNST)|yVVA9DcVSMQ
+603712835|백화요란 (Inside Out)|RESCENE (리센느)|assqK84vHuk
+39231685|Deja Vu|RESCENE (리센느)|Id5ip2S5uN4
+602024048|갑자기|아이오아이 (I.O.I)|eEZ2G2hhWW0
+4352438|첫 눈|EXO|KmPRkyqP3hw
+36397952|Drowning|WOODZ|BPr-NdAkmgY
+601807965|REDRED|CORTIS (코르티스)|x0onK7WRdvM
+602322595|BAD|ATEEZ(에이티즈)|l9TmBcFOq6I
+601983813|외사랑 (feat. 최유리)|진영 (GOT7)|sxYyHf4e52Q
+602450078|Pretty Girl|RESCENE (리센느)|PRmlvCG4xsI
+603448999|Looks Can Kill|IVE (아이브)|WwhyKUtlgxQ
+604028779|기립 (GiiiRIP)|BIGBANG (빅뱅)|m01zMSCPTBk
+602377105|만찬가|태연 (TAEYEON)|w6laoIz-e1g
+601879407|Heavy Serenade|NMIXX|qZAZurVITAA
+14776|All I Want for Christmas Is You|Mariah Carey|p9Q3HKc5Rp0
+32061975|어떻게 이별까지 사랑하겠어, 널 사랑하는 거지|AKMU (악뮤)|PSnlLbTFEqI
+4446485|너의 모든 순간|성시경|ctDkycFqA5Y
+600287375|Good Goodbye|화사 (HWASA)|civ_7pTOlCs
+603538665|삐그덕 (Feat. 아이유)|Crush|yFtyvF8A9Ts
+601899271|It′s Me|아일릿(ILLIT)|HqompcQZSxQ
+38104031|내게 사랑이 뭐냐고 물어본다면|로이킴|V2X6_ZKCiNk
+36730261|사랑하게 될 거야|한로로|DWIiJJLPFNs
+601719416|기쁨, 슬픔, 아름다운 마음|AKMU (악뮤)|sxiuU1gXR3o
+38733032|어제보다 슬픈 오늘|우디 (Woody)|6Dg4-MQUORU
+34360855|눈이 오잖아(Feat.헤이즈)|이무진|tjgXYHxTngM
+37473973|Popcorn|도경수(D.O.)|-DJGFs_Q-1I
+601479669|캐치 캐치|YENA (최예나)|O33kzpp0mxY
+600299706|타임캡슐|다비치|-TGAJZgAWa4
+33411344|봄 내음보다 너를|김나영|HDj00g35nGA
+601332163|RUDE!|Hearts2Hearts (하츠투하츠)|-gWo4wuSRVk
+39504779|0+0|한로로|tq5ot3EvzMU
+601719493|Runaway|RESCENE (리센느)|xxrOw03gJoQ
+602115220|LEMONADE|aespa|5H6im1RsqeE
+37228861|천상연|이창섭|k9QvUzisLEI
+600243411|Blue Valentine|NMIXX|FHWTnJGGz54
+30962526|모든 날, 모든 순간 (Every day, Every Moment)|폴킴|cp1-o4_H4qM
+34061322|사랑은 늘 도망가|임영웅|d5HrBgR0-94
+36699489|그대만 있다면 (여름날 우리 X 너드커넥션 (Nerd Connection))|너드커넥션 (Nerd Connection)|nxZE2fWiEKw
+38242510|HOME SWEET HOME (feat. 태양, 대성)|G-DRAGON|E84K5X25DwM
+38429074|모르시나요(PROD.로코베리)|조째즈|bFzi2pwH-t0
+602839323|BiiiG|BIGBANG (빅뱅)|sYQenbulSAg
+31666417|주저하는 연인들을 위해|잔나비|1gmleC0dOYY`.split('\n').map(l => { const [id,title,artist,mr] = l.split('|'); return {id,title,artist,mr}; });
+
+/* 브라우저는 다른 사이트를 직접 읽지 못하므로 공개 중계 서비스를 거친다. 멜론·유튜브 주소와 곡명만 보낸다. */
+const RELAY = 'https://r.jina.ai/';
+const MELON = 'https://www.melon.com/chart/index.htm';
+
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d){ try { return JSON.parse(localStorage.getItem('norebang.' + k)) ?? d; } catch { return d; } },
+  set(k, v){ try { localStorage.setItem('norebang.' + k, JSON.stringify(v)); } catch {} }
+};
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+const mrOf = {};                       // 멜론 곡번호 → 유튜브 영상
+Object.assign(mrOf, store.get('mr', {}));
+SAVED.forEach(s => mrOf[s.id] = s.mr);
+
+let chart = SAVED, queue = store.get('queue', []), typed = '', current = null, searching = null;
+
+/* ---------- 유튜브 ---------- */
+const plain = t => t.replace(/\s*[(\[].*$/, '').trim() || t;
+const searchUrl = s => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(plain(s.title) + ' ' + plain(s.artist) + ' 노래방 MR');
+
+function openPlayer(url, msg){
+  const w = Math.min(1100, screen.availWidth - 80), h = Math.min(760, screen.availHeight - 80);
+  const win = window.open(url, '_blank', `popup,width=${w},height=${h},left=40,top=40`);
+  if (win) toast(msg);
+  else toast('브라우저가 새 창을 막았습니다. ', {href:url, text:'여기를 눌러 반주 열기'});
+}
+function sing(s){
+  current = s.id; typed = '';
+  if (mrOf[s.id]) openPlayer('https://www.youtube.com/watch?v=' + mrOf[s.id], '반주 창을 열었습니다. 다음 곡을 부르기 전에 이 창을 닫아 주세요.');
+  else openPlayer(searchUrl(s), '아직 찾아 둔 반주가 없어 유튜브 검색 결과를 열었습니다.');
+  drawLed(); mark();
+}
+function book(s){
+  if (!mrOf[s.id]) return toast('이 곡은 찾아 둔 반주가 없어 예약할 수 없습니다. 부르기를 누르면 유튜브에서 찾아 줍니다.');
+  if (queue.length >= 50) return toast('예약은 50곡까지 할 수 있습니다.');
+  queue.push({id:s.id, title:s.title, artist:s.artist}); typed = '';
+  saveQueue(); drawLed(); toast(`예약했습니다: ${s.title}`);
+}
+
+/* ---------- 멜론 순위 ---------- */
+function parseMelon(md){
+  const out = [];
+  for (const line of md.split('\n')){
+    const r = line.match(/^\|[^|]*\|\s*(\d+)\s*위/), s = line.match(/songId=(\d+) "(.*?) 곡정보"/);
+    if (!r || !s || +r[1] !== out.length + 1) continue;
+    const artists = [...line.matchAll(/artistId=\d+ "(.*?) - 페이지 이동"/g)].map(m => m[1]);
+    if (!artists.length) continue;
+    out.push({id:s[1], title:s[2], artist:[...new Set(artists)].join(', ')});
+    if (out.length === 50) return out;
+  }
+  throw new Error('50곡을 다 읽지 못함');
+}
+async function relay(url){
+  const r = await fetch(RELAY + url, {signal: AbortSignal.timeout(40000)});
+  if (!r.ok) throw new Error('응답 ' + r.status);
+  return r.text();
+}
+const stamp = ms => { const d = new Date(ms), p = n => String(n).padStart(2,'0'); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+
+async function loadChart(force){
+  const old = store.get('chart', null);
+  if (old && old.songs?.length === 50){
+    chart = old.songs; $('src').textContent = `멜론 TOP100, ${stamp(old.at)}에 불러옴`; draw();
+    if (!force && Date.now() - old.at < 3600e3) return findMissing();
+  }
+  const before = old ? `멜론 TOP100, ${stamp(old.at)}에 불러옴` : `멜론 TOP100, ${SAVED_AT} 저장본`;
+  const b = $('reload'); b.disabled = true; b.textContent = '최신 순위를 불러오는 중…';
+  $('src').textContent = before;
+  try {
+    chart = parseMelon(await relay(MELON));
+    const at = Date.now(); store.set('chart', {at, songs:chart});
+    $('src').textContent = `멜론 TOP100, ${stamp(at)}에 불러옴`;
+    draw(); if (force) toast('최신 순위로 바꿨습니다.');
+  } catch (e) {
+    console.warn('멜론 불러오기 실패', e);
+    toast('최신 순위를 불러오지 못해 저장된 순위를 보여 줍니다. 잠시 뒤 다시 눌러 주세요.');
+  }
+  b.disabled = false; b.textContent = '순위 새로 불러오기';
+  findMissing();
+}
+
+/* 새로 순위에 든 곡의 반주를 한 곡씩 찾는다 */
+const norm = t => t.toLowerCase().replace(/[^0-9a-z가-힣]/g, '');
+function pickMr(md, s){
+  const want = norm(plain(s.title)), who = s.artist.split(/[(),]/).map(norm).filter(Boolean);
+  const c = [...md.matchAll(/^### \[(.*?)\]\(https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})/gm)]
+    .map(m => ({t:m[1], n:norm(m[1]), v:m[2]}))
+    .filter(x => (!want || x.n.includes(want)) && who.some(w => x.n.includes(w)) && /노래방|karaoke|\bMR\b|inst/i.test(x.t) && !/남자키|여자키|키내림|키올림|MR Live/i.test(x.t));
+  return (c.find(x => /^\[TJ노래방\]/.test(x.t)) || c[0])?.v;
+}
+async function findMissing(){
+  if (searching) return;
+  searching = true;
+  let fails = 0;
+  for (const s of chart.filter(s => !mrOf[s.id])){
+    if (mrOf[s.id]) continue;
+    try {
+      const v = pickMr(await relay(searchUrl(s)), s);
+      if (v){ mrOf[s.id] = v; const m = store.get('mr', {}); m[s.id] = v; store.set('mr', m); }
+      fails = 0;
+    } catch (e) { console.warn('반주 찾기 실패', s.title, e); if (++fails === 3) break; }
+    await new Promise(r => setTimeout(r, 3500));   // 중계 서비스에 무리를 주지 않게
+  }
+  searching = null;
+}
+
+/* ---------- 화면 ---------- */
+function draw(){
+  const key = $('find').value.trim().toLowerCase().replace(/\s/g, '');
+  const list = $('list'); list.textContent = '';
+  chart.forEach((s, i) => {
+    if (key && !(s.title + '|' + s.artist).toLowerCase().replace(/\s/g, '').includes(key)) return;
+    const li = el('li', 'song'); li.dataset.id = s.id;
+    const info = el('div'); info.append(el('div', 't', s.title), el('div', 'a', s.artist));
+    const acts = el('div', 'acts');
+    const go = el('button', 'sing', '부르기'); go.setAttribute('aria-label', s.title + ' 부르기'); go.onclick = () => sing(s);
+    const bk = el('button', 'book-it', '예약'); bk.setAttribute('aria-label', s.title + ' 예약'); bk.onclick = () => book(s);
+    const more = el('a', '', '다른 MR'); more.href = searchUrl(s); more.target = '_blank'; more.rel = 'noopener'; more.setAttribute('aria-label', s.title + ' 다른 MR 찾기');
+    acts.append(go, bk, more);
+    li.append(el('div', 'no', i + 1), info, acts); list.append(li);
+  });
+  $('none').hidden = list.children.length > 0;
+  mark(); drawLed();
+}
+function mark(){ document.querySelectorAll('.song').forEach(li => li.classList.toggle('on', li.dataset.id === current)); }
+function picked(){ return typed ? chart[+typed - 1] : null; }
+function drawLed(){
+  const i = chart.findIndex(s => s.id === current), p = picked();
+  $('num').textContent = typed || (i >= 0 ? i + 1 : '--');
+  $('name').textContent = typed ? (p ? `${p.title} / ${p.artist}` : '1부터 50까지 눌러 주세요')
+    : i >= 0 ? `${chart[i].title} / ${chart[i].artist}` : '순위 번호를 누르고 시작을 누르세요';
+}
+function saveQueue(){ store.set('queue', queue); drawQueue(); }
+function drawQueue(){
+  $('qh').textContent = queue.length ? `예약곡 ${queue.length}` : '예약곡';
+  $('qempty').hidden = queue.length > 0; $('qclear').hidden = $('qall').hidden = !queue.length;
+  const ul = $('qlist'); ul.textContent = '';
+  queue.forEach((s, i) => {
+    const li = el('li'), up = el('button', '', '▲'), del = el('button', '', '✕');
+    up.disabled = i === 0; up.setAttribute('aria-label', s.title + ' 앞으로'); del.setAttribute('aria-label', s.title + ' 예약 취소');
+    up.onclick = () => { queue.splice(i - 1, 0, queue.splice(i, 1)[0]); saveQueue(); };
+    del.onclick = () => { queue.splice(i, 1); saveQueue(); };
+    li.append(el('span', '', `${i + 1}. ${s.title}`), up, del); ul.append(li);
+  });
+}
+let timer;
+function toast(msg, link){
+  const t = $('toast'); t.textContent = msg;
+  if (link){ const a = el('a', '', link.text); a.href = link.href; a.target = '_blank'; a.rel = 'noopener'; t.append(a); }
+  t.hidden = false; clearTimeout(timer); timer = setTimeout(() => t.hidden = true, link ? 15000 : 5000);
+}
+function press(k){
+  if (/^\d$/.test(k)){ typed = (typed.length >= 2 ? '' : typed) + k; if (typed === '0') typed = ''; return drawLed(); }
+  if (k === 'clear'){ typed = ''; return drawLed(); }
+  if (k === 'random'){ typed = String(1 + Math.floor(Math.random() * chart.length)); return drawLed(); }
+  const s = picked();
+  if (!s) return toast('먼저 1부터 50까지 순위 번호를 눌러 주세요.');
+  k === 'sing' ? sing(s) : book(s);
+}
+$('pad').onclick = e => { const b = e.target.closest('button'); if (b) press(b.dataset.k || b.textContent); };
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.altKey || e.metaKey || e.target.tagName === 'INPUT') return;
+  if (/^\d$/.test(e.key)) press(e.key);
+  else if (e.key === 'Escape' || e.key === 'Backspace') press('clear');
+  else if (e.key === 'Enter' && typed && !e.target.closest('.song, .q, a, #reload, [data-k]')) { e.preventDefault(); press('sing'); }
+});
+$('find').oninput = draw;
+$('reload').onclick = () => loadChart(true);
+$('qclear').onclick = () => { queue = []; saveQueue(); };
+$('qall').onclick = () => {
+  const ids = queue.map(s => mrOf[s.id]).filter(Boolean);
+  openPlayer(ids.length === 1 ? 'https://www.youtube.com/watch?v=' + ids[0] : 'https://www.youtube.com/watch_videos?video_ids=' + ids.join(','), `예약한 ${ids.length}곡을 이어서 재생합니다.`);
+};
+
+$('src').textContent = `멜론 TOP100, ${SAVED_AT} 저장본`;
+draw(); drawQueue(); loadChart(false);
+</script>
+<footer data-cne-footer style="margin:0;padding:20px 16px 80px;border-top:1px solid #b9c4bc;font:14px/1.6 system-ui,sans-serif;color:#4b5468;text-align:center">
+충청남도교육청 중등교육과 · 문의 진로진학팀<br>
+이 페이지는 Claude의 도움을 받아 만들었습니다.
+</footer>
+</body>
+</html>

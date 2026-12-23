@@ -1,0 +1,20 @@
+{
+  "slug": "hangul-play",
+  "title": "한글 놀이",
+  "team": "진로진학팀",
+  "owner": "진로진학팀",
+  "ext": "",
+  "desc": "6살 어린이가 그림과 소리로 한글을 익히는 놀이 네 가지",
+  "audience": "public",
+  "until": "",
+  "created": "2026-12-23T17:51:51+09:00",
+  "updated": "2026-12-23T17:51:51+09:00",
+  "uid": "u_Hm6OghCMsOisejG7VuJPwQ",
+  "history": [
+    {
+      "id": "mxzvjcxep80t",
+      "kind": "new",
+      "at": "2026-12-23T17:51:51+09:00"
+    }
+  ]
+}

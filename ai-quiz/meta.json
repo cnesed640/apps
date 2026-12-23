@@ -1,0 +1,20 @@
+{
+  "slug": "ai-quiz",
+  "title": "AI 기초 상식 퀴즈",
+  "team": "국제교육팀",
+  "owner": "국제교육팀",
+  "ext": "",
+  "desc": "생성형 AI의 기본 개념과 안전한 활용법을 묻는 10문제 퀴즈",
+  "audience": "schools",
+  "until": "",
+  "created": "2026-12-23T17:51:51+09:00",
+  "updated": "2026-12-23T17:51:51+09:00",
+  "uid": "u_YLZBXmBiohrS9DR4CuQ85Q",
+  "history": [
+    {
+      "id": "mxzvrkoppau5",
+      "kind": "new",
+      "at": "2026-12-23T17:51:51+09:00"
+    }
+  ]
+}

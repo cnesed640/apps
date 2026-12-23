@@ -1,0 +1,20 @@
+{
+  "slug": "karaoke-50",
+  "title": "인기곡 50 노래방",
+  "team": "진로진학팀",
+  "owner": "진로진학팀",
+  "ext": "",
+  "desc": "멜론 인기곡 1~50위를 골라 유튜브 노래방 반주로 부르는 페이지",
+  "audience": "public",
+  "until": "",
+  "created": "2026-12-23T17:51:51+09:00",
+  "updated": "2026-12-23T17:51:51+09:00",
+  "uid": "u_4qf0hiRYMl04bYjvBJs7cA",
+  "history": [
+    {
+      "id": "mxzviwrssasd",
+      "kind": "new",
+      "at": "2026-12-23T17:51:51+09:00"
+    }
+  ]
+}

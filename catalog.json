@@ -1,5 +1,89 @@
 [
   {
+    "slug": "ai-quiz",
+    "title": "AI 기초 상식 퀴즈",
+    "team": "국제교육팀",
+    "owner": "국제교육팀",
+    "ext": "",
+    "desc": "생성형 AI의 기본 개념과 안전한 활용법을 묻는 10문제 퀴즈",
+    "audience": "schools",
+    "until": "",
+    "created": "2026-12-23T17:51:51+09:00",
+    "updated": "2026-12-23T17:51:51+09:00",
+    "uid": "u_YLZBXmBiohrS9DR4CuQ85Q",
+    "history": [
+      {
+        "id": "mxzvrkoppau5",
+        "kind": "new",
+        "at": "2026-12-23T17:51:51+09:00"
+      }
+    ],
+    "url": "https://cnesed640.github.io/apps/ai-quiz/"
+  },
+  {
+    "slug": "hangul-play",
+    "title": "한글 놀이",
+    "team": "진로진학팀",
+    "owner": "진로진학팀",
+    "ext": "",
+    "desc": "6살 어린이가 그림과 소리로 한글을 익히는 놀이 네 가지",
+    "audience": "public",
+    "until": "",
+    "created": "2026-12-23T17:51:51+09:00",
+    "updated": "2026-12-23T17:51:51+09:00",
+    "uid": "u_Hm6OghCMsOisejG7VuJPwQ",
+    "history": [
+      {
+        "id": "mxzvjcxep80t",
+        "kind": "new",
+        "at": "2026-12-23T17:51:51+09:00"
+      }
+    ],
+    "url": "https://cnesed640.github.io/apps/hangul-play/"
+  },
+  {
+    "slug": "karaoke-50",
+    "title": "인기곡 50 노래방",
+    "team": "진로진학팀",
+    "owner": "진로진학팀",
+    "ext": "",
+    "desc": "멜론 인기곡 1~50위를 골라 유튜브 노래방 반주로 부르는 페이지",
+    "audience": "public",
+    "until": "",
+    "created": "2026-12-23T17:51:51+09:00",
+    "updated": "2026-12-23T17:51:51+09:00",
+    "uid": "u_4qf0hiRYMl04bYjvBJs7cA",
+    "history": [
+      {
+        "id": "mxzviwrssasd",
+        "kind": "new",
+        "at": "2026-12-23T17:51:51+09:00"
+      }
+    ],
+    "url": "https://cnesed640.github.io/apps/karaoke-50/"
+  },
+  {
+    "slug": "korean-class-quiz-2026",
+    "title": "한국어학급 운영 퀴즈",
+    "team": "국제교육팀",
+    "owner": "다문화교육",
+    "ext": "",
+    "desc": "2026년 한국어학급 운영 도움자료로 풀어 보는 선생님용 10문항 퀴즈",
+    "audience": "schools",
+    "until": "",
+    "created": "2026-12-23T17:51:51+09:00",
+    "updated": "2026-12-23T17:51:51+09:00",
+    "uid": "u_v9H1JgqiyrzbqWDHrWnIcQ",
+    "history": [
+      {
+        "id": "mxzvvhsi2jhj",
+        "kind": "new",
+        "at": "2026-12-23T17:51:51+09:00"
+      }
+    ],
+    "url": "https://cnesed640.github.io/apps/korean-class-quiz-2026/"
+  },
+  {
     "slug": "flower-snap",
     "title": "꽃밭 찰칵",
     "team": "중등교육팀",
