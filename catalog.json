@@ -1,5 +1,26 @@
 [
   {
+    "slug": "snow-blocks",
+    "title": "눈 내리는 블록 쌓기",
+    "team": "중등교육팀",
+    "owner": "중등교육팀",
+    "ext": "",
+    "desc": "떨어지는 블록을 돌려 가로줄을 채워 지우는 퍼즐 게임",
+    "audience": "public",
+    "until": "",
+    "created": "2026-12-23T18:04:02+09:00",
+    "updated": "2026-12-23T18:04:02+09:00",
+    "uid": "u_KJCUZUmI5g1juNKnVz4dbw",
+    "history": [
+      {
+        "id": "mxzw88tos0lk",
+        "kind": "new",
+        "at": "2026-12-23T18:04:02+09:00"
+      }
+    ],
+    "url": "https://cnesed640.github.io/apps/snow-blocks/"
+  },
+  {
     "slug": "ai-quiz",
     "title": "AI 기초 상식 퀴즈",
     "team": "국제교육팀",
