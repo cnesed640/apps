@@ -105,27 +105,6 @@
     "url": "https://cnesed640.github.io/apps/korean-class-quiz-2026/"
   },
   {
-    "slug": "flower-snap",
-    "title": "꽃밭 찰칵",
-    "team": "중등교육팀",
-    "owner": "중등교육팀",
-    "ext": "",
-    "desc": "꽃밭에서 튀어나오는 주인공을 찍는 45초 순발력 게임",
-    "audience": "public",
-    "until": "",
-    "created": "2026-12-23T17:26:27+09:00",
-    "updated": "2026-12-23T17:26:27+09:00",
-    "uid": "u_lXjv4vIUQAygHIQ_jDjJQQ",
-    "history": [
-      {
-        "id": "mxzv9ay0a36t",
-        "kind": "new",
-        "at": "2026-12-23T17:26:27+09:00"
-      }
-    ],
-    "url": "https://cnesed640.github.io/apps/flower-snap/"
-  },
-  {
     "slug": "ai-with-ai-1223",
     "title": "중등교육과 AI 활용 나눔 · 12. 23.",
     "team": "중등교육팀",
