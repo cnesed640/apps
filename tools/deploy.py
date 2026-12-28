@@ -92,7 +92,7 @@ def footer(m):
         '\n<footer data-cne-footer style="margin:48px 0 0;padding:20px 16px;border-top:1px solid #ccc;'
         'font:14px/1.6 system-ui,sans-serif;color:#555;text-align:center">'
         f"충청남도교육청 중등교육과 · 문의 {H.escape(contact)}<br>"
-        f"게시 {H.escape(m['updated'][:10])} · 이 페이지는 Claude의 도움을 받아 만들었습니다."
+        f"게시 {H.escape(m['updated'][:10])}"
         "</footer>\n"
     )
 

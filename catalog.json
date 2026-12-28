@@ -1,5 +1,26 @@
 [
   {
+    "slug": "student-books-2026",
+    "title": "학생 책 온라인 전시관",
+    "team": "중등교육팀",
+    "owner": "박지은",
+    "ext": "",
+    "desc": "충남 학생들이 저자로 참여해 펴낸 책 53권을 서가에서 골라 소개를 읽고 PDF로 펼쳐 보는 온라인 전시관",
+    "audience": "public",
+    "until": "",
+    "created": "2026-12-28T09:24:37+09:00",
+    "updated": "2026-12-28T09:24:37+09:00",
+    "uid": "unclaimed-park-jieun",
+    "history": [
+      {
+        "id": "manual-20261228",
+        "kind": "new",
+        "at": "2026-12-28T09:24:37+09:00"
+      }
+    ],
+    "url": "https://cnesed640.github.io/apps/student-books-2026/"
+  },
+  {
     "slug": "snow-blocks",
     "title": "눈 내리는 블록 쌓기",
     "team": "중등교육팀",
